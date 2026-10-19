@@ -1,0 +1,44 @@
+# FAQ
+
+## Allay doesn't answer. What now?
+
+Ask as an operator: the hint under the error says what to fix. Then:
+
+1. Run `/allay status`. It shows whether a key, a subscription, or a self-hosted backend serves the server.
+2. With your own key, check that the model can call tools. Allay looks into the game through tools, so a model without them won't work.
+3. With a subscription, check that it's paid and under its limit. `/allay link` pays again with the same license.
+4. With your own backend, check `server.url` and that the backend runs with `SELFHOSTED=1`.
+
+When the backend restarts or is busy, a question goes again up to 3 times, 15 seconds apart, and the asker sees “Allay is restarting or busy; trying again…”.
+
+## Players get “Allay is set up wrong on this server”
+
+The quota config is wrong: a weight in `quota.tiers` isn't a number above 0. Admins see what's wrong when they join. See [Paying for the model](Paying-for-the-model#limits-per-player).
+
+## Can a regular player get items through Allay?
+
+No. Tools that give items or change the world go to operators only, and the plugin checks three times. Automation agents only move a player's own things between containers they could open, and craft only from real ingredients. The one exception is **[Take the book]**: the written book with Allay's own long answer, once per book.
+
+## What does Allay know about other players?
+
+Only what the asker's locator bar shows: a name, a distance, and a direction. Never their coordinates or inventories. Whoever hides from the bar by crouching, a pumpkin, or invisibility is hidden from Allay too, and vanished players stay hidden. See [Integrations](Integrations#vanish-plugins).
+
+## Is my key or license safe?
+
+Neither ever goes to the log or into chat, and `/allay status` shows a key masked. `license.key` stays out of `config.yml`, so you can share your config when asking for help. Don't share `license.key` itself: whoever has it uses your subscription.
+
+## A player gets the wrong language
+
+Run `/allay locale <player>` to see why. Players behind a proxy or a relay get the relay's country. The player can pick their own with `/allay language`. See [Languages](Languages).
+
+## Why doesn't the agent use my furnace?
+
+It must be within `automation.radius` (32 blocks), in plain sight from where you stand, and in a place you could open. When something doesn't fit, the agent says why. See [Automation agents](Automation-agents#what-agents-may-touch).
+
+## Does Allay run on Spigot?
+
+Yes. It builds against the Spigot API, so it runs on Spigot, Paper, and their forks. Furnace experience goes to the player only on Paper. On Spigot it stays in the furnace.
+
+## Where does Allay keep its data?
+
+In `plugins/Allay/`: `config.yml`, `lang/`, `license.key`, `players.json` (each player's settings), `quota.json`, `notes/`, `goals/`, `timezones.json`, and `geoip/`.
