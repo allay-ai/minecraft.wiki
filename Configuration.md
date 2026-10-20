@@ -123,6 +123,8 @@ Times are in seconds.
 
 | Key | Default | What it sets |
 |---|---|---|
+| `privacy.consent` | `true` | Before a player's first question, Allay shows what it sends and keeps and asks them to agree, with buttons; nothing about them reaches the backend before they do. The backend keeps the answer (Allay Server 6.1 and newer; an older one can't, and Allay asks nobody) |
+| `privacy.policy_url` | empty | The privacy policy the notice links to. Empty: allay.chat's, or no link with `server.token` (a backend of your own) |
 | `askall.cooldown_seconds` | `30` | How long a player waits between two public questions |
 | `time.zone` | `Europe/Moscow` | The players' default IANA time zone; each can tell Allay theirs |
 | `blocked_commands` | `ban`, `op`, `stop`, `reload`… | Commands `/askx` never runs, whatever the request |

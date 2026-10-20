@@ -31,6 +31,10 @@ Neither ever goes to the log or into chat, and `/allay status` shows a key maske
 
 On the backend, per server: each player's conversation for a day after their last question, the facts it remembers until they forget them or a year after their last question, and the numbers of their questions for 400 days under a pseudonym instead of their name. Other servers never see any of it. `/allay privacy` tells a player the same, and `/allay privacy erase` erases it; an admin exports or erases a player's data on request with `/allay privacy export|erase <player>`. The backend's [Security and privacy](https://github.com/allay-ai/server/wiki/Security-and-privacy) page has the details.
 
+## Can players say no?
+
+Yes. Before a player's first question, Allay shows what it sends and keeps, and where, and asks them to agree. Until they do, nothing about them reaches the backend and Allay doesn't answer them. The backend keeps the agreement per server (Allay Server 6.1 and newer), so each player is asked once; `/allay privacy withdraw` takes it back. On allay.chat, the notice names the GDPR and Spain's LOPDGDD and links the [privacy policy](https://allay.chat/privacy/). With your own backend it says that you keep the data; link your policy in `privacy.policy_url`. `privacy.consent: false` turns the notice off, for servers that ask their players another way.
+
 ## A player gets the wrong language
 
 Run `/allay locale <player>` to see why. Players behind a proxy or a relay get the relay's country. The player can pick their own with `/allay language`. See [Languages](Languages).

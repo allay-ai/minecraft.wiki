@@ -22,7 +22,9 @@
 | `/allay memory <text>` | `allay.ask` | Remembers the text without asking Allay. With coordinates (`x y z` or `x z`), it's a note in your notebook, in the dimension the text names or the one you stand in |
 | `/allay forget <number\|all>` | `allay.ask` | Erases one remembered fact, or all |
 | `/allay privacy` | none | What Allay keeps about you on this server and for how long |
-| `/allay privacy erase` | none | Erases everything Allay keeps about you on this server, after a confirmation: memories, the conversation, your agents' threads. Your questions stay only as anonymous numbers |
+| `/allay privacy agree` | none | Agrees to the notice Allay shows before your first question (Allay Server 6.1 and newer); the notice's **[I agree]** button runs it |
+| `/allay privacy withdraw` | none | Takes your agreement back: Allay stops answering you and your agents stop. What's kept stays until `/allay privacy erase` |
+| `/allay privacy erase` | none | Erases everything Allay keeps about you on this server, after a confirmation: memories, the conversation, your agents' threads. Your questions stay only as anonymous numbers. Your agreement goes too, so Allay asks again |
 | `/allay recipe <item>` | `allay.ask` | Opens the recipe window |
 | `/allay enchants` | `allay.ask` | Opens the enchanting window for the item in your hand |
 | `/allay villagers` | `allay.ask` | Opens the villagers around and their trades |
