@@ -21,6 +21,8 @@
 | `/allay memory` | `allay.ask` | Shows what Allay remembers about you |
 | `/allay memory <text>` | `allay.ask` | Remembers the text without asking Allay. With coordinates (`x y z` or `x z`), it's a note in your notebook, in the dimension the text names or the one you stand in |
 | `/allay forget <number\|all>` | `allay.ask` | Erases one remembered fact, or all |
+| `/allay privacy` | none | What Allay keeps about you on this server and for how long |
+| `/allay privacy erase` | none | Erases everything Allay keeps about you on this server, after a confirmation: memories, the conversation, your agents' threads. Your questions stay only as anonymous numbers |
 | `/allay recipe <item>` | `allay.ask` | Opens the recipe window |
 | `/allay enchants` | `allay.ask` | Opens the enchanting window for the item in your hand |
 | `/allay villagers` | `allay.ask` | Opens the villagers around and their trades |
@@ -37,6 +39,8 @@ Buttons under answers run `/allay do <id>`. An id works only for the player who 
 | `/allay status` | `allay.admin` | Who pays for the model: your key, masked, or the subscription with its plan, paid-until date, and limit |
 | `/allay link` | `allay.admin` | A one-time link to pay for the subscription in Telegram, valid for 24 hours |
 | `/allay locale [player]` | `allay.admin` | Which language a player reads Allay in, and why: their IP's country, their game's language, or the default |
+| `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: saves everything Allay keeps about them to `plugins/Allay/exports/<uuid>-<time>.json`, readable by the server's owner only. Hand it over, then delete it |
+| `/allay privacy erase <player\|uuid>` | `allay.admin` | For a player who asks to be forgotten: erases it all, as their own `/allay privacy erase` does. Only players this server has seen, or a UUID |
 | `/allay init` | `allay.admin` | On a self-hosted backend (Allay Server 5.7+), a one-time link to its web admin panel, where you create the first account. Once the panel has one (Allay Server 5.10+), a link that sets a new password for a forgotten one. Either link works once, for 30 minutes, and goes only to you |
 
 ## Permissions

@@ -12,6 +12,7 @@ A `config.yml` from MCBuddy 2.3 or 2.4 still loads, and a 2.3 config's texts are
 | Key | Default | What it sets |
 |---|---|---|
 | `server.url` | `https://allay.chat` | The Allay backend that answers questions |
+| `server.token` | empty | A self-hosted backend's `PLUGIN_TOKEN` (Allay Server 6.0+). Leave it empty for `allay.chat`, which knows your server by its license. It never goes to the log |
 
 ## Who pays
 

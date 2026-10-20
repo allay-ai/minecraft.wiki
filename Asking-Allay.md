@@ -55,7 +55,7 @@ When you ask for detail, Allay may write a long answer as a book. **[Take the bo
 
 ## Memory and conversations
 
-- Allay remembers facts about you across conversations. `/allay memory` lists them, `/allay forget <number|all>` erases them.
+- Allay remembers facts about you across conversations. `/allay memory` lists them, `/allay forget <number|all>` erases them, and `/allay privacy` says what else is kept and erases all of it.
 - `/allay memory <text>` remembers the text without asking Allay. With coordinates in it (`x y z` or `x z`), it becomes a note in your notebook, in the dimension the text names (“nether”, «ад») or the one you stand in.
 - Each answer keeps what the tools found, so “and how many were in that chest?” or “what dropped when I died?” needs no second look (Allay Server 5.5 and newer).
 - A long talk folds into a short summary, and a talk left alone expires. `/allay new` starts over; what Allay remembers about you stays.

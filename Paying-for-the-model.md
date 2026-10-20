@@ -21,7 +21,7 @@ Bring a key from [OpenRouter](https://openrouter.ai) or any other OpenAI-compati
 
 Allay looks into the game through tools, so a model that can't call them won't work. When a question fails, the note under it tells an operator what to change.
 
-On `allay.chat` your own key costs nothing extra, up to 20 questions a minute and 2000 a day per server. A key from before 5.0 in `http.custom_headers` (`X-OpenRouter-Token`) keeps working as your own OpenRouter key.
+On `allay.chat` your own key costs nothing extra, up to 20 questions a minute and 2000 a day per server. Since 6.0 `allay.chat` still wants to know which server asks: on the first question Allay gets a free license as the server's identity and keeps it in `license.key`. It pays for nothing, and `/allay status` shows it. A key from before 5.0 in `http.custom_headers` (`X-OpenRouter-Token`) keeps working as your own OpenRouter key.
 
 ## A subscription (`hosted`, the default)
 
@@ -50,7 +50,7 @@ When the subscription lapses, players get a short, friendly note instead of an a
 
 ## Your own backend
 
-An [Allay Server](https://github.com/allay-ai/server) started with `SELFHOSTED=1` has no billing: it answers every plugin on its own key. Point `server.url` at it, as [Installation](Installation#your-own-backend-allay-server) shows, and there's nothing to pay or link. `/allay status` says so.
+An [Allay Server](https://github.com/allay-ai/server) started with `SELFHOSTED=1` has no billing: it answers every plugin that sends its `PLUGIN_TOKEN` on its own key. Point `server.url` at it and put the token in `server.token`, as [Installation](Installation#your-own-backend-allay-server) shows, and there's nothing to pay or link. `/allay status` says so.
 
 ## Limits per player
 

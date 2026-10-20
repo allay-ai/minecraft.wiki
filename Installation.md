@@ -53,11 +53,12 @@ Nothing to set up: `server.url` already points at `https://allay.chat`. You pay 
 
 Run [Allay Server](https://github.com/allay-ai/server) next to Minecraft, and there's no billing at all.
 
-1. Start Allay Server with `SELFHOSTED=1`, as its [self-hosting guide](https://github.com/allay-ai/server/wiki/Self-hosting-with-Docker) shows. Without that variable the backend wants a license.
-2. In `plugins/Allay/config.yml`, point `server.url` at it. In the same compose file that's the service name and port:
+1. Start Allay Server with `SELFHOSTED=1` and a `PLUGIN_TOKEN` of 24 characters or more, as its [self-hosting guide](https://github.com/allay-ai/server/wiki/Self-hosting-with-Docker) shows. Without `SELFHOSTED` the backend wants a license; without the token it answers no plugin.
+2. In `plugins/Allay/config.yml`, point `server.url` at it and put the same token in `server.token`. In the same compose file that's the service name and port:
    ```yaml
    server:
      url: "http://allay:3000"
+     token: "the backend's PLUGIN_TOKEN"
    ```
 3. Run `/allay reload`.
 4. Run `/allay init` as an operator. It gives you a one-time link, valid for 30 minutes, to the backend's admin panel, where you create the first account and set the model key.

@@ -7,7 +7,7 @@ Ask as an operator: the hint under the error says what to fix. Then:
 1. Run `/allay status`. It shows whether a key, a subscription, or a self-hosted backend serves the server.
 2. With your own key, check that the model can call tools. Allay looks into the game through tools, so a model without them won't work.
 3. With a subscription, check that it's paid and under its limit. `/allay link` pays again with the same license.
-4. With your own backend, check `server.url` and that the backend runs with `SELFHOSTED=1`.
+4. With your own backend, check `server.url`, that the backend runs with `SELFHOSTED=1`, and that `server.token` matches its `PLUGIN_TOKEN`. Allay Server 6.0 refuses a plugin without it.
 
 When the backend restarts or is busy, a question goes again up to 3 times, 15 seconds apart, and the asker sees “Allay is restarting or busy; trying again…”.
 
@@ -25,7 +25,11 @@ Only what the asker's locator bar shows: a name, a distance, and a direction. Ne
 
 ## Is my key or license safe?
 
-Neither ever goes to the log or into chat, and `/allay status` shows a key masked. `license.key` stays out of `config.yml`, so you can share your config when asking for help. Don't share `license.key` itself: whoever has it uses your subscription.
+Neither ever goes to the log or into chat, and `/allay status` shows a key masked. `license.key` stays out of `config.yml`, so you can share your config when asking for help. Don't share `license.key` itself: whoever has it uses your subscription. `server.token` is a secret too: blank it before you share the config. The key and the token go only to the backend's own address, never along a redirect to another one.
+
+## What does Allay keep about players?
+
+On the backend, per server: each player's conversation for a day after their last question, the facts it remembers until they forget them or a year after their last question, and the numbers of their questions for 400 days under a pseudonym instead of their name. Other servers never see any of it. `/allay privacy` tells a player the same, and `/allay privacy erase` erases it; an admin exports or erases a player's data on request with `/allay privacy export|erase <player>`. The backend's [Security and privacy](https://github.com/allay-ai/server/wiki/Security-and-privacy) page has the details.
 
 ## A player gets the wrong language
 
@@ -41,4 +45,4 @@ Yes. It builds against the Spigot API, so it runs on Spigot, Paper, and their fo
 
 ## Where does Allay keep its data?
 
-In `plugins/Allay/`: `config.yml`, `lang/`, `license.key`, `players.json` (each player's settings), `quota.json`, `notes/`, `goals/`, `timezones.json`, and `geoip/`.
+In `plugins/Allay/`: `config.yml`, `lang/`, `license.key`, `players.json` (each player's settings), `quota.json`, `notes/`, `goals/`, `timezones.json`, `geoip/`, and `exports/` once an admin exports a player's data.
