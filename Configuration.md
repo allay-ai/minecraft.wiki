@@ -12,6 +12,7 @@ A `config.yml` from MCBuddy 2.3 or 2.4 still loads, and a 2.3 config's texts are
 | Key | Default | What it sets |
 |---|---|---|
 | `server.url` | `https://allay.chat` | The Allay backend that answers questions |
+| `server.address` | empty | Where players join, like `mc.example.com`. Allay sends it with the game port, and the backend's admin panel shows it next to your server (Allay Server 6.6+). Empty: the game's `server-ip`, if set |
 | `server.token` | empty | A self-hosted backend's `PLUGIN_TOKEN` (Allay Server 6.0+). Leave it empty for `allay.chat`, which knows your server by its license. It never goes to the log |
 
 ## Who pays
