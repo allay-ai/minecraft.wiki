@@ -12,7 +12,7 @@
 
 | Command | Permission | What it does |
 |---|---|---|
-| `/allay` | `allay.ask` | Opens the settings window: chat mode and its tip, your language, your time zone, memory, starting over, and the recipe, enchanting, and villager windows |
+| `/allay` | `allay.ask` | Opens the settings window: chat mode and its tip, your time zone and language, memory, starting over, full privacy, and “My data” |
 | `/allay chat [on\|off]` | `allay.chat` | Chat mode: what you write in chat goes to Allay. Without `on` or `off`, it switches |
 | `/allay hints [on\|off]` | `allay.chat` | The tip about chat mode under answers |
 | `/allay language [code\|auto]` | none | Picks the language Allay speaks to you, or `auto` to have it picked again; with no code, a window to choose in. `/allay lang` works too |
@@ -24,6 +24,7 @@
 | `/allay privacy` | none | What Allay keeps about you on this server and for how long |
 | `/allay privacy agree` | none | Agrees to the notice Allay shows before your first question (Allay Server 6.1 and newer); the notice's **[I agree]** button runs it |
 | `/allay privacy withdraw` | none | Takes your agreement back: Allay stops answering you and your agents stop. What's kept stays until `/allay privacy erase` |
+| `/allay privacy full [on\|off]` | none | Full privacy: the backend's admin panel knows you by a pseudonym instead of your name, UUID, and skin (Allay Server 6.5 and newer). Memories and the conversation work as before. Without `on` or `off` it says whether it's on; the `/allay` window has the same switch |
 | `/allay privacy erase` | none | Erases everything Allay keeps about you on this server, after a confirmation: memories, the conversation, your agents' threads. Your questions stay only as anonymous numbers. Your agreement goes too, so Allay asks again |
 | `/allay recipe <item>` | `allay.ask` | Opens the recipe window |
 | `/allay enchants` | `allay.ask` | Opens the enchanting window for the item in your hand |

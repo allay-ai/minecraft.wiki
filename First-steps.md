@@ -9,7 +9,7 @@ You installed Allay and picked how to pay. Now check that it answers.
    ```
    The action bar shows a spinner and a changing verb while Allay looks things up, and a chat line appears for each tool it uses. The answer comes in the chat with buttons under it.
 3. **Try chat mode.** Run `/allay chat`, then write a question in chat without any command. Run `/allay chat` again to turn it off.
-4. **Open the window.** `/allay` opens the settings window: chat mode and its tip, your language, your time zone, memory, starting over, and the recipe, enchanting, and villager windows.
+4. **Open the window.** `/allay` opens the settings window: chat mode and its tip, your time zone and language, memory, starting over, full privacy, and “My data”.
 5. **Tell your players.** They need nothing but `/ask`. Asking “what can you do?” makes Allay explain its own commands and settings, as this player has them.
 
 If an answer doesn't come, an operator gets a hint under the error with what to fix. See the [FAQ](FAQ) for the common cases.

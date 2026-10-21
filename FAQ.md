@@ -29,7 +29,7 @@ Neither ever goes to the log or into chat, and `/allay status` shows a key maske
 
 ## What does Allay keep about players?
 
-On the backend, per server: each player's conversation for a day after their last question, the facts it remembers until they forget them or a year after their last question, and the numbers of their questions for 400 days under a pseudonym instead of their name. Other servers never see any of it. `/allay privacy` tells a player the same, and `/allay privacy erase` erases it; an admin exports or erases a player's data on request with `/allay privacy export|erase <player>`. The backend's [Security and privacy](https://github.com/allay-ai/server/wiki/Security-and-privacy) page has the details.
+On the backend, per server: each player's conversation for a day after their last question, the facts it remembers until they forget them or a year after their last question, and the numbers of their questions for 400 days, with their name and UUID for the backend's admin panel unless they turn on full privacy (`/allay privacy full on`), which leaves only a pseudonym. Other servers never see any of it. `/allay privacy` tells a player the same, and `/allay privacy erase` erases it; an admin exports or erases a player's data on request with `/allay privacy export|erase <player>`. The backend's [Security and privacy](https://github.com/allay-ai/server/wiki/Security-and-privacy) page has the details.
 
 ## Can players say no?
 
