@@ -79,6 +79,7 @@ Times are in seconds.
 | `tools.reminders.max_pending` | `10` | Reminders one player can have waiting |
 | `tools.notes.max_per_player` | `200` | Notes in one player's notebook |
 | `tools.goals.max_per_player` | `5` | Goals one player can have at once |
+| `tools.deaths.max_per_player` | `100` | The newest deaths one player keeps in `deaths/` for `get_death_info`; older ones drop off (since 6.6) |
 | `tools.point_to.default_seconds` | `30` | How long a way trail lasts when nobody says |
 | `tools.point_to.follow_seconds` | `180` | The same for a trail to another player |
 | `tools.point_to.max_seconds` | `600` | The longest trail (10–3600) |

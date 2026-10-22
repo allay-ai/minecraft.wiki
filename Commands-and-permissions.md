@@ -42,7 +42,7 @@ Buttons under answers run `/allay do <id>`. An id works only for the player who 
 | `/allay status` | `allay.admin` | Who pays for the model: your key, masked, or the subscription with its plan, paid-until date, and limit |
 | `/allay link` | `allay.admin` | A one-time link to pay for the subscription in Telegram, valid for 24 hours |
 | `/allay locale [player]` | `allay.admin` | Which language a player reads Allay in, and why: their IP's country, their game's language, or the default |
-| `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: saves everything Allay keeps about them to `plugins/Allay/exports/<uuid>-<time>.json`, readable by the server's owner only. Hand it over, then delete it |
+| `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: saves everything Allay keeps about them to `plugins/Allay/exports/<uuid>-<time>.json`, readable by the server's owner only: the backend's data, and the player's notes and deaths under `plugin` (since 6.6). Hand it over, then delete it |
 | `/allay privacy erase <player\|uuid>` | `allay.admin` | For a player who asks to be forgotten: erases it all, as their own `/allay privacy erase` does. Only players this server has seen, or a UUID |
 | `/allay init` | `allay.admin` | On a self-hosted backend (Allay Server 5.7+), a one-time link to its web admin panel, where you create the first account. Once the panel has one (Allay Server 5.10+), a link that sets a new password for a forgotten one. Either link works once, for 30 minutes, and goes only to you |
 
