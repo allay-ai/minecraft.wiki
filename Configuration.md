@@ -35,7 +35,7 @@ The subscription's license lives in `license.key`, not here. See [Paying for the
 | `locales.default` | `en` | The language for players nothing else matches, and for the console |
 | `locales.sources` | `[ ip, client ]` | Where a player's language comes from, in order |
 | `locales.countries` | ru, es, pt, de lists | Language → the ISO 3166 country codes that get it |
-| `geoip.enabled` | `true` | Look up the country by IP. Since 6.7 it also tells which players are in the US: they confirm they're 13 or older before agreeing to the notice (COPPA). `false` turns that question off too |
+| `geoip.enabled` | `true` | Look up the country by IP. Since 6.7 the country also sets how old a player must be to agree to the notice (13 to 16 in the EU, 14 in Spain, 13 in the US; 16 when unknown). With allay.chat (no `server.token`) countries are looked up even with `false` |
 | `geoip.url` | DB-IP's free country database | Where to download it; `{year}` and `{month}` fill in |
 | `geoip.refresh_days` | `30` | Download a fresh one once it's this old |
 
@@ -124,7 +124,7 @@ Times are in seconds.
 
 | Key | Default | What it sets |
 |---|---|---|
-| `privacy.consent` | `true` | Before a player's first question, Allay shows what it sends and keeps and asks them to agree, with buttons; nothing about them reaches the backend before they do. The backend keeps the answer (Allay Server 6.1 and newer; an older one can't, and Allay asks nobody) |
+| `privacy.consent` | `true` | Before a player's first question, Allay shows what it sends and keeps and asks them to agree, with buttons; nothing about them reaches the backend before they do. The backend keeps the answer (Allay Server 6.1 and newer; an older one can't, and Allay asks nobody). `false` works only with a backend of your own (`server.token`): allay.chat's players always get the age question and the notice |
 | `privacy.policy_url` | empty | The privacy policy the notice links to. Empty: allay.chat's, or no link with `server.token` (a backend of your own) |
 | `askall.cooldown_seconds` | `30` | How long a player waits between two public questions |
 | `time.zone` | `Europe/Moscow` | The players' default IANA time zone; each can tell Allay theirs |
