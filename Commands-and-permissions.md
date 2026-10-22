@@ -19,10 +19,12 @@
 | `/allay cancel` | `allay.ask` | Stops the question it's working on; with none, hides the way trail and the marks |
 | `/allay new` | `allay.ask` | Starts the conversation over; what Allay remembers about you stays |
 | `/allay memory` | `allay.ask` | Shows what Allay remembers about you |
-| `/allay memory <text>` | `allay.ask` | Remembers the text without asking Allay. With coordinates (`x y z` or `x z`), it's a note in your notebook, in the dimension the text names or the one you stand in |
+| `/allay memory <text>` | `allay.ask` | Remembers the text without asking Allay. With coordinates (`x y z` or `x z`), the memory keeps that place, in the dimension the text names or the one you stand in |
 | `/allay forget <number\|all>` | `allay.ask` | Erases one remembered fact, or all |
 | `/allay privacy` | none | What Allay keeps about you on this server and for how long |
-| `/allay privacy agree` | none | Agrees to the notice Allay shows before your first question (Allay Server 6.1 and newer); the notice's **[I agree]** button runs it |
+| `/allay privacy export` | none | A link to download everything Allay keeps about you, good for 24 hours and shown only to you (Allay 6.7 with Allay Server 6.9) |
+| `/allay privacy agree` | none | Agrees to the notice Allay shows before your first question (Allay Server 6.1 and newer); the notice's **[I agree]** button runs it. Since 6.7 a player asked again after the notice changed agrees the same way |
+| `/allay privacy age yes\|no` | none | The answer to “Are you 13 or older?”, which players in the US get before the notice (Allay 6.7); its buttons run it. No keeps everything, as declining does |
 | `/allay privacy withdraw` | none | Takes your agreement back: Allay stops answering you and your agents stop. What's kept stays until `/allay privacy erase` |
 | `/allay privacy full [on\|off]` | none | Full privacy: the backend's admin panel knows you by a pseudonym instead of your name, UUID, and skin (Allay Server 6.5 and newer). Memories and the conversation work as before. Without `on` or `off` it says whether it's on; the `/allay` window has the same switch |
 | `/allay privacy erase` | none | Erases everything Allay keeps about you on this server, after a confirmation: memories, the conversation, your agents' threads. Your questions stay only as anonymous numbers. Your agreement goes too, so Allay asks again |
@@ -42,7 +44,7 @@ Buttons under answers run `/allay do <id>`. An id works only for the player who 
 | `/allay status` | `allay.admin` | Who pays for the model: your key, masked, or the subscription with its plan, paid-until date, and limit |
 | `/allay link` | `allay.admin` | A one-time link to pay for the subscription in Telegram, valid for 24 hours |
 | `/allay locale [player]` | `allay.admin` | Which language a player reads Allay in, and why: their IP's country, their game's language, or the default |
-| `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: saves everything Allay keeps about them to `plugins/Allay/exports/<uuid>-<time>.json`, readable by the server's owner only: the backend's data, and under `plugin` what the server keeps: settings, time zone, notes, goals, and deaths (since 6.6). Hand it over, then delete it |
+| `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: a link to everything Allay keeps about them, good for 24 hours and shown only to you; hand it to them (Allay 6.7 with Allay Server 6.9; before, a file in `exports/`) |
 | `/allay privacy erase <player\|uuid>` | `allay.admin` | For a player who asks to be forgotten: erases it all, as their own `/allay privacy erase` does. Only players this server has seen, or a UUID |
 | `/allay init` | `allay.admin` | On a self-hosted backend (Allay Server 5.7+), a one-time link to its web admin panel, where you create the first account. Once the panel has one (Allay Server 5.10+), a link that sets a new password for a forgotten one. Either link works once, for 30 minutes, and goes only to you |
 

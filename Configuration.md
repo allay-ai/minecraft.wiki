@@ -5,7 +5,7 @@ Allay keeps its settings in `plugins/Allay/config.yml`. Every key has a default,
 1. Edit `plugins/Allay/config.yml`.
 2. Run `/allay reload`. No restart needed.
 
-A `config.yml` from MCBuddy 2.3 or 2.4 still loads, and a 2.3 config's texts are skipped, since they live in `lang/` now.
+A `config.yml` from MCBuddy 2.3 or 2.4 still loads, and a 2.3 config's texts are skipped, since they live in `lang/` now. Since 6.7 `tools.notes.*`, `tools.deaths.*`, and the switches `add_note`, `find_notes`, and `delete_note` do nothing: the backend keeps memories with places and deaths.
 
 ## Backend
 
@@ -35,7 +35,7 @@ The subscription's license lives in `license.key`, not here. See [Paying for the
 | `locales.default` | `en` | The language for players nothing else matches, and for the console |
 | `locales.sources` | `[ ip, client ]` | Where a player's language comes from, in order |
 | `locales.countries` | ru, es, pt, de lists | Language → the ISO 3166 country codes that get it |
-| `geoip.enabled` | `true` | Look up the country by IP |
+| `geoip.enabled` | `true` | Look up the country by IP. Since 6.7 it also tells which players are in the US: they confirm they're 13 or older before agreeing to the notice (COPPA). `false` turns that question off too |
 | `geoip.url` | DB-IP's free country database | Where to download it; `{year}` and `{month}` fill in |
 | `geoip.refresh_days` | `30` | Download a fresh one once it's this old |
 
@@ -77,9 +77,7 @@ Times are in seconds.
 | `tools.operator.enabled` | `true` | `false`: Allay changes nothing, even for operators |
 | `tools.operator.<tool>` | `true` | `give_item`, `teleport`, `set_gamemode`, `heal`, `apply_effect`, `set_time`, `set_weather`; operators only |
 | `tools.reminders.max_pending` | `10` | Reminders one player can have waiting |
-| `tools.notes.max_per_player` | `200` | Notes in one player's notebook |
 | `tools.goals.max_per_player` | `5` | Goals one player can have at once |
-| `tools.deaths.max_per_player` | `100` | The newest deaths one player keeps in `deaths/` for `get_death_info`; older ones drop off (since 6.6) |
 | `tools.point_to.default_seconds` | `30` | How long a way trail lasts when nobody says |
 | `tools.point_to.follow_seconds` | `180` | The same for a trail to another player |
 | `tools.point_to.max_seconds` | `600` | The longest trail (10–3600) |

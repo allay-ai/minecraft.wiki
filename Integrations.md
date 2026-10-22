@@ -30,7 +30,7 @@ Allay fills only the tags the text itself holds: a `%` or a `{papi:…}` in a pl
 
 With [Plan](https://modrinth.com/plugin/plan), Allay adds its own block to Plan's pages:
 
-- **Each player's page:** whether chat mode is on (also a column in the players table), the language Allay talks to them in, their goals with progress, and how many notes and waiting reminders they have.
+- **Each player's page:** whether chat mode is on (also a column in the players table), the language Allay talks to them in, their goals with progress, and how many reminders they have waiting.
 - **The server's “Plugins Overview”:** who pays for the model, how many players use chat mode, and a pie of chat mode on and off. With a subscription, its plan, the paid-until date, and how much of the limit is used, as a percentage.
 
 Plan's labels are in English, since its panel is for admins. Allay never shows a key, a license, or prices there. Graphs and statistics need Plan 5.9 or newer.

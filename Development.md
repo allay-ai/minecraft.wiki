@@ -12,7 +12,7 @@
 
 ## Tests
 
-`./gradlew build` runs both modules' tests. They cover the planners (chests, inventory layouts, crafting, brewing, the anvil), the game's formulas, the protocol and its stream parser, billing, quotas, languages (`LangTest` checks that every language file has every English key), the MCBuddy migration, the locator rules, vanish, and drafts. See [Building from source](Building-from-source) for the check on a real Paper.
+`./gradlew build` runs both modules' tests. They cover the planners (chests, inventory layouts, crafting, brewing, the anvil), the game's formulas, the protocol and its stream parser, billing, quotas, languages (`LangTest` checks that every language file has every English key), consents with the notice's hash and the age question, players' state on the backend and the sealed files, the locator rules, vanish, and drafts. See [Building from source](Building-from-source) for the check on a real Paper.
 
 ## Texts
 

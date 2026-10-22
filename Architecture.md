@@ -11,7 +11,7 @@ The protocol is [docs/protocol-v2.md](https://github.com/allay-ai/server/blob/ma
 
 ## Two modules
 
-- **`core`** holds everything that doesn't touch a game platform: the backend client, billing, languages, settings, the tool registry, items as the model reads them, the game's formulas, notes, goals, chest and inventory planners, and quotas. It never imports `org.bukkit` or `net.minecraft`.
+- **`core`** holds everything that doesn't touch a game platform: the backend client, billing, languages, settings, the tool registry, items as the model reads them, the game's formulas, players' state on the backend (`PlayerData`) and the sealed files, consents, goals, chest and inventory planners, and quotas. It never imports `org.bukkit` or `net.minecraft`.
 - **`spigot`** is the adapter for Spigot, Paper, and their forks: commands, events, windows, and the tools that read the world through Bukkit. Its entry point is `Zygote`.
 
 A Fabric or NeoForge port would be another adapter next to `spigot`, not a second copy of the plugin.

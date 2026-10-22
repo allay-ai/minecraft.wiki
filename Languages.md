@@ -4,7 +4,7 @@ Each player reads Allay in their own language. English, Russian, Spanish, Portug
 
 ## How a player gets their language
 
-1. **Their own choice.** A language picked with `/allay language <code>` or in the `/allay` window comes first. It stays in `players.json` until they pick `auto`.
+1. **Their own choice.** A language picked with `/allay language <code>` or in the `/allay` window comes first. It stays with the player's settings on the backend (in `players.json` before 6.7) until they pick `auto`.
 2. **`ip`:** the country of the player's IP address. `locales.countries` maps languages to country codes: Russia, Belarus, and Kazakhstan get Russian; Spain and Latin America get Spanish; Brazil and Portugal get Portuguese; Germany, Austria, and Switzerland get German.
 3. **`client`:** the language set in the player's game, when a file in `lang/` matches it.
 4. **The default:** `locales.default`, English out of the box. The console reads it too.

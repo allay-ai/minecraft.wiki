@@ -32,7 +32,7 @@ Allay looks only into containers you could open yourself. See [Integrations](Int
 
 ## It shows the way
 
-Ask for the way to a death point, a village, a cherry grove, or a place from your notebook. The compass points there and a particle trail leads you.
+Ask for the way to a death point, a village, a cherry grove, or a place Allay remembers for you. The compass points there and a particle trail leads you.
 
 - The trail lasts as long as you ask or the walk needs, and goes out once you arrive.
 - It comes in a dozen looks, from flames to hearts.
@@ -80,9 +80,9 @@ Bigger builds come in parts. Ask to turn or move the draft, or to check it again
 
 Allay scans the farm around you: crops by stage, farmland, animals, and spawners.
 
-## A notebook, goals, and reminders
+## Places, goals, and reminders
 
-- **Notes:** “remember there's an arrow trader here” saves a note with coordinates. Allay knows the dimension, so a bastion noted in the Nether stays in the Nether. Up to 200 notes per player.
+- **Places:** “remember there's an arrow trader here” keeps a memory with the spot. Allay knows the dimension, so a bastion remembered in the Nether stays in the Nether, and finds places nearest first. Since 6.7 the backend keeps them with the rest of the player's memories (Allay Server 6.9).
 - **Goals:** “set a goal to collect 16 diamonds” shows a boss bar at the top of the screen. Up to 5 goals at once.
 - **Reminders:** “remind me in 5 minutes”, from 1 to 120 minutes. Up to 10 at once; a restart or leaving the server drops them.
 - **A ping:** a sound and particles over you that everyone nearby sees and hears.
