@@ -11,10 +11,18 @@ The protocol is [docs/protocol-v2.md](https://github.com/allay-ai/server/blob/ma
 
 ## Two modules
 
-- **`core`** holds everything that doesn't touch a game platform: the backend client, billing, languages, settings, the tool registry, items as the model reads them, the game's formulas, players' state on the backend (`PlayerData`) and the sealed files, consents, goals, chest and inventory planners, and quotas. It never imports `org.bukkit` or `net.minecraft`.
-- **`spigot`** is the adapter for Spigot, Paper, and their forks: commands, events, windows, and the tools that read the world through Bukkit. Its entry point is `Zygote`.
+- **`core`** holds everything that doesn't touch a game platform: the whole flow of a question (`Handler`, the live status, buttons in answers), the commands (`Commands`), chat mode, languages, billing, memory, privacy and consent, quotas, the automation agents' wakes (`Agents`), the tools that need no world (`get_allay_guide`, `allay_settings`, the agents' own), the backend client, settings, items as the model reads them, the game's formulas, players' state on the backend (`PlayerData`) and the sealed files, goals, and the chest and inventory planners. It never imports `org.bukkit` or `net.minecraft`.
+- **`spigot`** is the adapter for Spigot, Paper, and their forks. Its entry point `Zygote` builds the core's `Allay` from two pieces: `BukkitPlatform`, which wraps senders, chat lines, the scheduler, and sounds, and `SpigotGame`, the tools that read the world, goals' boss bars, deaths, marks, drafts, automation's work, and the chest windows. It then hands Bukkit's commands and events to the core.
 
-A Fabric or NeoForge port would be another adapter next to `spigot`, not a second copy of the plugin.
+## Porting to Fabric and NeoForge
+
+A mod is a third and fourth adapter next to `spigot`, `fabric/` and `neoforge/`, built from the same version. Each brings:
+
+1. **A `Platform`:** its logger, config folder (`config/allay/` on a dedicated server, the world's save in singleplayer), the jar's resources, a `Scheduler` on the server thread, players as `PlayerAudience`, the console, running a command as a player, vanish if a mod provides it, and `Line` drawn as the game's components (`Legacy` colors work through the game's own legacy parser).
+2. **An `Allay.Game`:** its client tools with the same names, schemas, and results as on Bukkit, so the model can't tell where it runs; its tool context, built on the core's `ToolScope`; the buttons that reach into the world (`Clicks.Game`); its windows; `Effects`; and `loader` (`fabric` or `neoforge`) and `side`: `server`, `integrated` for a singleplayer or LAN world, `client` for a mod on a server without Allay.
+3. **Its events:** login, join, quit, a change of the game's language, and chat, each to the core's piece that wants it, as `spigot/…/Events.kt` does.
+
+What stays per platform is what touches the world: blocks, items, entities, containers, display entities, boss bars, and recipes. The integrations stay optional: GriefPrevention becomes a claims mod's API if one is there, PlaceholderAPI becomes Text Placeholder API on Fabric, and Plan its Fabric build. A license made in a player's own game becomes Solo (Allay Server 6.12): it answers one player.
 
 ## Rules the code keeps
 
