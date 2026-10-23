@@ -39,25 +39,19 @@ Chat mode stays on between visits, and the plugin reminds you when you join. Aft
 
 ## Buttons and windows
 
-Answers end with buttons: a follow-up question, the way to a spot, coordinates to copy, a note, a recipe, the brewing steps, the anvil plan, enchantments, the villagers around. A button belongs to the player who got it and works for an hour.
+Allay puts buttons right into its answer, where they belong in the text (Allay 6.9 with Allay Server 6.11): a follow-up question, the way to a spot, coordinates to copy, a note, a window, a command you could type yourself, or a message to send. A button belongs to the player who got it and works for an hour. One Allay can't use, such as a recipe the server doesn't have, shows as plain text.
 
-Some buttons open windows. You can open them by hand too:
+Ask Allay to write something to the others (“ask politely in chat for 12 diamonds for me”, “ask in Spanish for help with the monsters in the cave”) and it shows the message with a **[Send]** button. Nothing goes out until you press it, and it goes to the chat as you. Command buttons and send buttons come only in your own answers, never in one everyone reads.
 
-- `/allay recipe <item>`: the recipe.
-- `/allay brewing <potion> [splash_potion|lingering_potion]`: every brewing step from a water bottle to the potion, from the game's own brewing recipes.
-- `/allay anvil`: the cheapest order to merge your enchanted books and items onto the item in your hand, with the books and items you really have: which goes left, which right, and what each step costs.
-- `/allay enchants`: enchantments for the item in your hand.
-- `/allay villagers`: the villagers around and their trades.
-
-The windows show pictures only, so nothing can be taken from them.
+Some buttons open windows: the recipe; every brewing step from a water bottle to the potion, from the game's own recipes; the cheapest order to merge your enchanted books and items onto the item in your hand; enchantments for the item in your hand; the villagers around and their trades. Allay offers them when they help, so there are no commands for them since Allay 6.9. The windows show pictures only, so nothing can be taken from them.
 
 When you ask for detail, Allay may write a long answer as a book. **[Take the book]** gives you that written book, once.
 
 ## Memory and conversations
 
 - Before your first question on a server, Allay says what it sends to its backend, where your data is kept, and that AI providers write the answers, and asks you to agree. Press **[I agree]** and your question goes on; **[No, thanks]** and Allay neither answers nor keeps anything. `/allay privacy withdraw` takes the agreement back.
-- Allay remembers facts about you across conversations. `/allay memory` lists them, `/allay forget <number|all>` erases them, and `/allay privacy` says what else is kept and erases all of it. **Full privacy** (`/allay privacy full on`, or the switch in `/allay`) keeps your name, UUID, and skin out of the backend's admin panel, which then knows you by a pseudonym; Allay still remembers what you told it.
-- `/allay memory <text>` remembers the text without asking Allay. With coordinates in it (`x y z` or `x z`), the memory keeps that place, in the dimension the text names (“nether”, «ад») or the one you stand in (Allay 6.7 with Allay Server 6.9).
+- Allay remembers facts about you across conversations. `/allay memory` (or “What Allay remembers” in `/allay`) opens a window of them: open one to see its place, get the way there, or forget it; add one by hand, with the place you stand at if you like; or forget everything. `/allay privacy` (or “My data”) opens a window of what else is kept, with buttons to download it, take your agreement back, or erase it all. **Full privacy** (`/allay privacy full on`, or the switch in `/allay`) keeps your name, UUID, and skin out of the backend's admin panel, which then knows you by a pseudonym; Allay still remembers what you told it.
+- Coordinates in a memory you add by hand (`x y z` or `x z`) give it that place, in the dimension the text names (“nether”, «ад») or the one you stand in (Allay 6.7 with Allay Server 6.9).
 - Each answer keeps what the tools found, so “and how many were in that chest?” or “what dropped when I died?” needs no second look (Allay Server 5.5 and newer).
 - A long talk folds into a short summary, and a talk left alone expires. `/allay new` starts over; what Allay remembers about you stays.
 
