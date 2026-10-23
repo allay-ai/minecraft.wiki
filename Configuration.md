@@ -1,8 +1,8 @@
 # Configuration
 
-Allay keeps its settings in `plugins/Allay/config.yml`. Every key has a default, so you can delete the ones you don't change. Texts players read don't live here: they're in `lang/`, see [Languages](Languages).
+Allay keeps its settings in `plugins/Allay/config.yml`; the Fabric mod in `config/allay/config.yml`, one file for every singleplayer world. Wherever this manual says `plugins/Allay/`, the mod uses `config/allay/`. Every key has a default, so you can delete the ones you don't change. Texts players read don't live here: they're in `lang/`, see [Languages](Languages).
 
-1. Edit `plugins/Allay/config.yml`.
+1. Edit `config.yml`.
 2. Run `/allay reload`. No restart needed.
 
 A `config.yml` from MCBuddy 2.3 or 2.4 still loads, and a 2.3 config's texts are skipped, since they live in `lang/` now. Since 6.7 `tools.notes.*`, `tools.deaths.*`, and the switches `add_note`, `find_notes`, and `delete_note` do nothing: the backend keeps memories with places and deaths.
@@ -65,7 +65,7 @@ Times are in seconds.
 | `ui.chat_status.enabled` | `false` | Also say “asking the assistant…” in chat |
 | `ui.book_author` | `Allay` | The author of the books Allay writes |
 | `ui.sounds.enabled` | `true` | Sounds at all |
-| `ui.sounds.success_*`, `error_*`, `thinking_*` | the allay's own sounds | `_sound`, `_volume`, and `_pitch` for the answer, an error, and thinking. Any Bukkit sound name; 1.0 is the mob's own volume |
+| `ui.sounds.success_*`, `error_*`, `thinking_*` | the allay's own sounds | `_sound`, `_volume`, and `_pitch` for the answer, an error, and thinking. Any of the game's sounds, by its Bukkit name (`ENTITY_ALLAY_ITEM_GIVEN`) or its id (`entity.allay.item_given`); 1.0 is the mob's own volume |
 | `ui.sounds.pitch_variation` | `0.1` | Each sound's pitch moves by up to this, so answers don't all sound the same |
 | `ui.sounds.public_answer` | `true` | Everyone who reads an `/askall` answer hears a quiet chortle |
 
@@ -87,7 +87,7 @@ Times are in seconds.
 | `tools.locate_biome_radius` | `2048` | The biome search radius in blocks (64–6400); it runs on the main thread |
 | `tools.villager_radius` | `32` | How far to look for villagers (8–64) |
 | `tools.locate_structure_radius` | `64` | The structure search radius in chunks; it runs on the main thread, so keep it small |
-| `tools.server.hidden_plugins` | `[]` | Plugins `get_server` leaves out, such as an anti-cheat |
+| `tools.server.hidden_plugins` | `[]` | Plugins or mods `get_server` leaves out, by name or mod id, such as an anti-cheat |
 
 `scan_nearby_containers`, `find_item`, `look_at`, and `show_marks` see only containers the player could open. See [Integrations](Integrations#griefprevention).
 
