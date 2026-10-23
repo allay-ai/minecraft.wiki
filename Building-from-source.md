@@ -30,8 +30,8 @@ The Fabric mod has its own, with the server from meta.fabricmc.net and the mods 
 
 ```shell
 python3 -I .claude/scripts/fabric_smoke.py --game 26.3 --mod fabric/build/libs/allay-fabric-dev.jar \
-  --modrinth fabric-api --modrinth placeholder-api --modrinth plan \
-  --expect "Allay dev is on" --expect "Registered extension: Allay" --command "allay status"
+  --modrinth fabric-api --modrinth placeholder-api --modrinth luckperms \
+  --expect "Allay dev is on" --command "allay status"
 ```
 
 `./gradlew :fabric:runClientGameTest` opens a game window, creates a singleplayer world, and checks Allay there; `./gradlew :fabric:runClient` opens the game to try it by hand.
