@@ -63,6 +63,15 @@ Put both jars into the `mods/` folder of your game with Fabric Loader for 26.3, 
 - You own the world, so `/allay link`, `/allay status`, and `/allay reload` work for you with cheats off. Operator tools, like giving items, need cheats on.
 - A license made in your own game is a Solo license once Allay sells those: it answers you alone.
 
+### With the mod on other servers
+
+Allay runs where its server runs it. With the mod in your game:
+
+- **A server with Allay**, the plugin or the mod: `/ask` and the rest go to that server, as for everyone else there.
+- **A server without Allay:** `/ask`, `/askall`, `/askx`, and `/allay` answer with one line that Allay can't work there. The world and its chests belong to that server, so Allay has nothing to read or move. Ask the owner to add it.
+
+The mod adds no blocks or items, so your game joins any server with it, and players without it join a server that has it.
+
 ## Pick a backend
 
 The backend runs the AI model, and the plugin runs the game tools. Choose one of two:
