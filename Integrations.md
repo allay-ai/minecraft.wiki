@@ -1,6 +1,6 @@
 # Integrations
 
-Allay works alone. Each plugin or mod below is optional. With it installed, Allay does more. The plugin for Spigot and Paper and the Fabric mod each have their own; [On Fabric](#on-fabric) lists the mod's.
+Allay works alone. Each plugin or mod below is optional. With it installed, Allay does more. The plugin for Spigot and Paper and the mods each have their own; [On Fabric](#on-fabric) and [On NeoForge](#on-neoforge) list the mods'.
 
 ## GriefPrevention
 
@@ -49,10 +49,24 @@ Their `/askall` or `?` question stays private, with a line telling them why: eve
 
 The mod works with these mods, each optional:
 
-- **Claims: [Flan](https://modrinth.com/mod/flan), and any claims mod behind [Common Protection API](https://github.com/Patbox/common-protection-api)**, like GOML. They play GriefPrevention's part: containers need the right to open containers in a claim, redstone and drafts the right to build. On a dedicated server the game's spawn protection counts for building too. Without one, nothing is claimed, and an unopened structure chest still stays closed. A claims mod with neither, like Open Parties and Claims, isn't seen yet.
+- **Claims: [Flan](https://modrinth.com/mod/flan), [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims), and any claims mod behind [Common Protection API](https://github.com/Patbox/common-protection-api)**, like GOML. They play GriefPrevention's part: containers need the right to open containers in a claim, redstone and drafts the right to build. On a dedicated server the game's spawn protection counts for building too. [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims) counts the same way, through its own check of a hand on the block. Without one, nothing is claimed, and an unopened structure chest still stays closed.
 - **[Text Placeholder API](https://modrinth.com/mod/placeholder-api)** plays PlaceholderAPI's part. Allay adds `%allay:chat_mode%`, `%allay:thinking%`, `%allay:goals%`, and `%allay:language%`, with the same values, chat mode and thinking as `yes` or `no`. `{papi:…}` in `lang/` takes Text Placeholder API's ids, like `{papi:player:name}`; a name without a colon reads its first `_` as one, so `{papi:player_name}` works too.
 - **[Plan](https://modrinth.com/plugin/plan)** for Fabric shows the same block as on Bukkit.
 - **[LuckPerms](https://modrinth.com/mod/luckperms)**, or any mod behind fabric-permissions-api, gives Allay's permissions as on Bukkit. Without one, operators (level 2) get everything and everyone else what the plugin gives by default; the owner of a singleplayer world also links and reloads.
 - **[Vanish](https://modrinth.com/mod/vanish)** hides a vanished player through Allay as the vanish plugins do. Without it, nobody is vanished.
+
+## On NeoForge
+
+The mod works with these mods, each optional. What each does matches [On Fabric](#on-fabric):
+
+- **Claims: [Flan](https://modrinth.com/mod/flan) and [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims).** Common Protection API has no NeoForge build, so GOML and other mods behind it aren't seen.
+- **[Placeholder API NeoForge](https://modrinth.com/mod/placeholder-api-neoforge)**, the NeoForge port of Text Placeholder API, with the same `%allay:…%` and `{papi:…}`.
+- **[LuckPerms](https://modrinth.com/mod/luckperms)**, or any mod behind NeoForge's own PermissionAPI. NeoForge asks only about permissions named when the server starts: Allay names all of its own and the tiers in `quota.tiers` and `models`, so a tier you add to `config.yml` reaches LuckPerms after a restart. Without a permissions mod, it's as on Fabric.
+- **[Vanishmod](https://modrinth.com/mod/vanishmod)** hides a vanished player through Allay. Without it, nobody is vanished.
+
+Not there yet, since these have no NeoForge build for 26.3 on Modrinth:
+
+- **Plan:** no NeoForge build at all, so Allay's block in Plan is Bukkit and Fabric only.
+- **FTB Chunks:** not on Modrinth; use Flan or Open Parties and Claims for claims.
 
 **Next:** [FAQ](FAQ)

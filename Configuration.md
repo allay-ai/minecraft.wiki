@@ -1,6 +1,6 @@
 # Configuration
 
-Allay keeps its settings in `plugins/Allay/config.yml`; the Fabric mod in `config/allay/config.yml`, one file for every singleplayer world. Wherever this manual says `plugins/Allay/`, the mod uses `config/allay/`. Every key has a default, so you can delete the ones you don't change. Texts players read don't live here: they're in `lang/`, see [Languages](Languages).
+Allay keeps its settings in `plugins/Allay/config.yml`; the mods in `config/allay/config.yml`, one file for every singleplayer world. Wherever this manual says `plugins/Allay/`, the mods use `config/allay/`. Every key has a default, so you can delete the ones you don't change. Texts players read don't live here: they're in `lang/`, see [Languages](Languages).
 
 1. Edit `config.yml`.
 2. Run `/allay reload`. No restart needed.

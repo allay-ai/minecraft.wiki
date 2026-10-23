@@ -2,10 +2,10 @@
 
 ## What you need
 
-- Spigot or Paper 26.3, or a fork of them, like Purpur, for the plugin. Or Fabric 26.3 with [Fabric API](https://modrinth.com/mod/fabric-api) for the mod, on a dedicated server or in your own game.
+- Spigot or Paper 26.3, or a fork of them, like Purpur, for the plugin. Or Fabric 26.3 with [Fabric API](https://modrinth.com/mod/fabric-api), or NeoForge 26.3, for the mod, on a dedicated server or in your own game.
 - Java 25.
 - An Allay backend. Allay talks to `https://allay.chat` out of the box; you can also run your own [Allay Server](https://github.com/allay-ai/server).
-- Optional on Spigot and Paper: [GriefPrevention](https://modrinth.com/plugin/griefprevention), [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), and [Plan](https://modrinth.com/plugin/plan). On Fabric: [Flan](https://modrinth.com/mod/flan) or another claims mod behind Common Protection API, [Text Placeholder API](https://modrinth.com/mod/placeholder-api), [LuckPerms](https://modrinth.com/mod/luckperms), [Plan](https://modrinth.com/plugin/plan), and [Vanish](https://modrinth.com/mod/vanish). See [Integrations](Integrations).
+- Optional on Spigot and Paper: [GriefPrevention](https://modrinth.com/plugin/griefprevention), [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), and [Plan](https://modrinth.com/plugin/plan). On Fabric: [Flan](https://modrinth.com/mod/flan) or another claims mod behind Common Protection API, [Text Placeholder API](https://modrinth.com/mod/placeholder-api), [LuckPerms](https://modrinth.com/mod/luckperms), [Plan](https://modrinth.com/plugin/plan), and [Vanish](https://modrinth.com/mod/vanish). On NeoForge: [Flan](https://modrinth.com/mod/flan) or [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims), [Placeholder API NeoForge](https://modrinth.com/mod/placeholder-api-neoforge), [LuckPerms](https://modrinth.com/mod/luckperms), and [Vanishmod](https://modrinth.com/mod/vanishmod). See [Integrations](Integrations).
 
 Allay is on GitHub only for now, not on Modrinth or Hangar.
 
@@ -41,23 +41,24 @@ services:
 
 On its first start Allay writes `plugins/Allay/config.yml` and the texts in `plugins/Allay/lang/`, and downloads the country database into `plugins/Allay/geoip/`.
 
-## Install the Fabric mod
+## Install a mod: Fabric or NeoForge
 
-The same Allay as a mod, with every tool, window, and automation agent the plugin has.
+The same Allay as a mod, with every tool, window, and automation agent the plugin has. Pick the jar for your loader; both behave alike.
 
 ### On a dedicated server
 
-1. Download [`allay-fabric.jar`](https://github.com/allay-ai/minecraft/releases/latest/download/allay-fabric.jar) and [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3.
-2. Put both into `mods/` of a Fabric 26.3 server. Kotlin is inside Allay's jar; players need nothing on their side.
-3. Restart the server.
+- **Fabric 26.3:** put [`allay-fabric.jar`](https://github.com/allay-ai/minecraft/releases/latest/download/allay-fabric.jar) and [Fabric API](https://modrinth.com/mod/fabric-api) into `mods/`.
+- **NeoForge 26.3:** put [`allay-neoforge.jar`](https://github.com/allay-ai/minecraft/releases/latest/download/allay-neoforge.jar) into `mods/`; it needs nothing else.
 
-With [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), use `TYPE: FABRIC`, `MODRINTH_PROJECTS: fabric-api`, and the jar's URL in `MODS`.
+Kotlin is inside Allay's jar, and players need nothing on their side. Restart the server.
+
+With [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), use `TYPE: FABRIC` with `MODRINTH_PROJECTS: fabric-api`, or `TYPE: NEOFORGE`, and the jar's URL in `MODS`.
 
 Allay keeps its files in `config/allay/`: `config.yml`, `lang/`, `license.key`, the country database, and the sealed lists of who agreed.
 
 ### In singleplayer
 
-Put both jars into the `mods/` folder of your game with Fabric Loader for 26.3, and open a world. Allay runs on your game's own server, also when you open the world to LAN, and answers there as it does on a dedicated server.
+Put the jars into the `mods/` folder of your game with Fabric Loader or NeoForge for 26.3, and open a world. Allay runs on your game's own server, also when you open the world to LAN, and answers there as it does on a dedicated server.
 
 - `config/allay/` in your game folder holds the settings and the license for every world, so you link once. A world keeps only its own server id in its save.
 - You own the world, so `/allay link`, `/allay status`, and `/allay reload` work for you with cheats off. Operator tools, like giving items, need cheats on.
@@ -67,10 +68,10 @@ Put both jars into the `mods/` folder of your game with Fabric Loader for 26.3, 
 
 Allay runs where its server runs it. With the mod in your game:
 
-- **A server with Allay**, the plugin or the mod: `/ask` and the rest go to that server, as for everyone else there.
+- **A server with Allay**, the plugin or a mod: `/ask` and the rest go to that server, as for everyone else there.
 - **A server without Allay:** `/ask`, `/askall`, `/askx`, and `/allay` answer with one line that Allay can't work there. The world and its chests belong to that server, so Allay has nothing to read or move. Ask the owner to add it.
 
-The mod adds no blocks or items, so your game joins any server with it, and players without it join a server that has it.
+The mods add no blocks or items, so your game joins any server with one, and players without it join a server that has it.
 
 ## Pick a backend
 
