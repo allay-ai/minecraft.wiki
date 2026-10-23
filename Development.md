@@ -3,16 +3,17 @@
 ## Stack
 
 - Kotlin and Gradle Kotlin DSL, Java 25.
-- Spigot API 26.3, so the jar runs on Spigot and Paper.
+- Spigot API 26.3, so the plugin runs on Spigot and Paper.
+- Fabric Loader, Fabric API, and Loom for the Fabric mod, on the game's own names (26.3 ships unobfuscated); a few narrow mixins where Fabric has no event.
 - kotlinx-coroutines and kotlinx-serialization.
 - OkHttp for the backend's Server-Sent Events.
 - MaxMind DB reader for the country database.
 - SnakeYAML, so `core` reads YAML without Bukkit.
-- Optional, compile only: GriefPrevention, PlaceholderAPI, and the Plan API.
+- Optional, compile only: GriefPrevention, PlaceholderAPI, and the Plan API for the plugin; fabric-permissions-api, Text Placeholder API, Common Protection API, Flan, and the Plan API for the mod.
 
 ## Tests
 
-`./gradlew build` runs both modules' tests. They cover the planners (chests, inventory layouts, crafting, brewing, the anvil), the game's formulas, the protocol and its stream parser, billing, quotas, languages (`LangTest` checks that every language file has every English key), consents with the notice's hash and the age question, players' state on the backend and the sealed files, the locator rules, vanish, and drafts. See [Building from source](Building-from-source) for the check on a real Paper.
+`./gradlew build` runs every module's tests, and the Fabric mod's game tests: a real server with real survival players who ask every tool, open the windows, press the buttons, and run automation agents against real chests, furnaces, stands, and tables. They cover the planners (chests, inventory layouts, crafting, brewing, the anvil), the game's formulas, the protocol and its stream parser, billing, quotas, languages (`LangTest` checks that every language file has every English key), consents with the notice's hash and the age question, players' state on the backend and the sealed files, the locator rules, vanish, and drafts. See [Building from source](Building-from-source) for the check on a real Paper.
 
 ## Texts
 
