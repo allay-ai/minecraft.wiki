@@ -13,7 +13,7 @@ Allay is on GitHub only for now, not on Modrinth or Hangar.
 
 ### With Docker (recommended)
 
-If your server runs in [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), it fetches Allay itself. Give `PLUGINS` the jar's URL:
+If your server runs in [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), it fetches Allay itself. Give `PLUGINS` the jar's address on allay.chat:
 
 ```yaml
 services:
@@ -24,14 +24,16 @@ services:
       TYPE: PAPER
       VERSION: "26.3"
       PLUGINS: |
-        https://github.com/allay-ai/minecraft/releases/latest/download/allay-spigot.jar
+        https://allay.chat/download/allay-spigot.jar
     ports: ["25565:25565"]
     volumes: ["./data:/data"]
 ```
 
 1. Start the stack with `docker compose up -d`.
-2. To pin a version, use its own jar instead, like `https://github.com/allay-ai/minecraft/releases/download/v5.14.3/allay-spigot-5.14.3.jar`.
+2. To pin a version, add it to the name, like `https://allay.chat/download/allay-spigot-6.11.0.jar`.
 3. To add the optional plugins, list them in `MODRINTH_PROJECTS`, one per line: `placeholderapi`, `griefprevention`, `plan`.
+
+allay.chat hands over the jar from the GitHub release. The release's own link doesn't work here: GitHub answers it with a redirect whose headers are larger than the image's downloader accepts ([itzg/mc-image-helper#913](https://github.com/itzg/mc-image-helper/issues/913)).
 
 ### By hand
 
@@ -52,7 +54,40 @@ The same Allay as a mod, with every tool, window, and automation agent the plugi
 
 Kotlin is inside Allay's jar, and players need nothing on their side. Restart the server.
 
-With [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), use `TYPE: FABRIC` with `MODRINTH_PROJECTS: fabric-api`, or `TYPE: NEOFORGE`, and the jar's URL in `MODS`.
+With [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), put the jar's address on allay.chat in `MODS`. On Fabric, `MODRINTH_PROJECTS` brings Fabric API:
+
+```yaml
+services:
+  minecraft:
+    image: itzg/minecraft-server:java25
+    environment:
+      EULA: "TRUE"
+      TYPE: FABRIC
+      VERSION: "26.3"
+      MODRINTH_PROJECTS: fabric-api
+      MODS: |
+        https://allay.chat/download/allay-fabric.jar
+    ports: ["25565:25565"]
+    volumes: ["./data:/data"]
+```
+
+On NeoForge, Allay needs nothing else:
+
+```yaml
+services:
+  minecraft:
+    image: itzg/minecraft-server:java25
+    environment:
+      EULA: "TRUE"
+      TYPE: NEOFORGE
+      VERSION: "26.3"
+      MODS: |
+        https://allay.chat/download/allay-neoforge.jar
+    ports: ["25565:25565"]
+    volumes: ["./data:/data"]
+```
+
+The optional mods go into `MODRINTH_PROJECTS` too: `luckperms`, `flan`, `open-parties-and-claims`, and the rest from the list above. With `MODRINTH_DOWNLOAD_DEPENDENCIES: required` the image also fetches what they need, like Forge Config API Port for Open Parties and Claims on Fabric.
 
 Allay keeps its files in `config/allay/`: `config.yml`, `lang/`, `license.key`, the country database, and the sealed lists of who agreed.
 
