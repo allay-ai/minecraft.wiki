@@ -14,6 +14,19 @@ The workflow builds with `-PreleaseVersion`, runs the tests, tags `vX.Y.Z`, and 
 
 Never delete or re-tag a published release.
 
+## The expansion API
+
+`chat.allay:allay-expansion` has its own version and goes to Maven Central from its own workflow:
+
+1. Raise `AllayApi.VERSION` to the new version and add a “## X.Y.Z” section to `expansion/CHANGELOG.md`. Within a major the API only grows, and every new interface method comes with a default.
+2. Run it:
+   ```shell
+   gh workflow run expansion.yml -R allay-ai/minecraft -f version=X.Y.Z
+   ```
+3. It builds, tests, and signs the library (the `MAVEN_SIGNING_KEY` and `MAVEN_SIGNING_PASSWORD` secrets), uploads it to the Central Portal to be published at once (`tools/central.py`, with the `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` secrets), waits until the Portal says it's published and repo1.maven.org serves it, and tags `expansion-vX.Y.Z`.
+
+A version goes to Maven Central once and stays: check everything before you run it. The key that signs it is “Allay AI (Maven Central signing)”, fingerprint `ED7DA123BAE8F8D49C0C52EE2065C249DCF7E3FD`, on keys.openpgp.org.
+
 ## Modrinth and Hangar
 
 The build is ready for both stores, where the project is called “Allay AI”. The projects don't exist yet. Once they do, `-f modrinth=true -f hangar=true` also publishes there, and the Modrinth upload syncs `MODRINTH.md` as the project's description. The tokens are the `MODRINTH_TOKEN` and `HANGAR_TOKEN` secrets.

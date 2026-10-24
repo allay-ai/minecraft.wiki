@@ -5,8 +5,8 @@ Allay answers by looking into the game through tools, instead of guessing. Each 
 ## It knows the game and the server
 
 - **What to do next, which sword is better, how many hits for this creeper.** Allay reads your status, inventory, statistics, and advancements, and knows the game's formulas.
-- **This server's recipes and rules.** Recipes come from the server, game rules from the world.
-- **The server's plugins.** Questions about graves, claims, or AFK get answers for the plugin and version that really run. `tools.server.hidden_plugins` leaves some out, such as an anti-cheat.
+- **This server's recipes and rules.** Recipes come from the server, game rules from the world. Mods' items, data packs' recipes and brews, and plugins' own items count too, found by name in any language the game has or by id (“How do I brew the Potion of Infestation?”, «как сделать банку Red Bull?»). Allay never says a thing doesn't exist until it looked on this server.
+- **The server's plugins, mods, and data packs.** Questions about graves, claims, or AFK get answers for the plugin and version that really run. `tools.server.hidden_plugins` leaves some out, such as an anti-cheat. Plugins and mods with an [expansion](Expansions) add tools and advice of their own.
 - **It explains itself.** “What can you do?” or “how do I turn off chat mode?”: Allay reads the commands and settings this player really has, and switches chat mode when asked in words.
 - **Web search**, when the backend has a search model.
 
@@ -89,7 +89,7 @@ Allay scans the farm around you: crops by stage, farmland, animals, and spawners
 
 ## Brewing, enchanting, and the anvil
 
-Allay reads potions from the game's own brewing recipes, checks what you have for brewing, and plans the anvil with the books and items you really have. The windows under the answer show it step by step. See [Asking Allay](Asking-Allay#buttons-and-windows). To have the brewing or the anvil done for you, ask an [automation agent](Automation-agents).
+Allay reads potions from the server's brewing recipes, the game's, data packs', and mods' alike, checks what you have for brewing, and plans the anvil with the books and items you really have, for the item you name or the one your books improve, wherever it lies: no need to take it in hand. The windows under the answer show it step by step. See [Asking Allay](Asking-Allay#buttons-and-windows). To have the brewing or the anvil done for you, ask an [automation agent](Automation-agents).
 
 ## Operator tools
 

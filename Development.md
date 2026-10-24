@@ -1,5 +1,7 @@
 # Development
 
+Plugins and mods that want to extend Allay: see [Expansions](Expansions).
+
 ## Stack
 
 - Kotlin and Gradle Kotlin DSL, Java 25.

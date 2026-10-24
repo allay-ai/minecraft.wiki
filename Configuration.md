@@ -91,6 +91,15 @@ Times are in seconds.
 
 `scan_nearby_containers`, `find_item`, `look_at`, and `show_marks` see only containers the player could open. See [Integrations](Integrations#griefprevention).
 
+## Expansions and finding things
+
+| Key | Default | What it sets |
+|---|---|---|
+| `expansions.enabled` | `true` | `false`: Allay takes no [expansions](Expansions) at all: no other plugin's or mod's tools, items, or prompt lines |
+| `expansions.disabled` | `[]` | Expansions to leave out, by id, like `mana`; the log names each one as it comes |
+| `catalog.download` | `true` | Allay downloads the game's names in the languages below once per game version from Mojang, as the game's launcher does, into `cache/lang/`, so players find things by what they call them. `false`: names in other languages come only from mods, plugins, and expansions; English ships with the server |
+| `catalog.languages` | `ru_ru`, `de_de`, `es_es`, `es_mx`, `pt_br`, `pt_pt` | The game's languages to download, as the game names them |
+
 ## Automation
 
 | Key | Default | What it sets |
