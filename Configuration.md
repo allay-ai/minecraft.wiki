@@ -87,7 +87,7 @@ Times are in seconds.
 | `tools.locate_biome_radius` | `2048` | The biome search radius in blocks (64–6400); it runs on the main thread |
 | `tools.villager_radius` | `32` | How far to look for villagers (8–64) |
 | `tools.locate_structure_radius` | `64` | The structure search radius in chunks; it runs on the main thread, so keep it small |
-| `tools.server.hidden_plugins` | `[]` | Plugins or mods `get_server` leaves out, by name or mod id, such as an anti-cheat |
+| `tools.server.hidden_plugins` | `[]` | Plugins or mods `get_server` and `search_commands` leave out, by name or mod id, such as an anti-cheat: their commands never reach Allay, and `/askx` treats them as unknown |
 
 `scan_nearby_containers`, `find_item`, `look_at`, and `show_marks` see only containers the player could open. See [Integrations](Integrations#griefprevention).
 
@@ -137,6 +137,6 @@ Times are in seconds.
 | `privacy.policy_url` | empty | The privacy policy the notice links to. Empty: allay.chat's, or no link with `server.token` (a backend of your own) |
 | `askall.cooldown_seconds` | `30` | How long a player waits between two public questions |
 | `time.zone` | `Europe/Moscow` | The players' default IANA time zone; each can tell Allay theirs |
-| `blocked_commands` | `ban`, `op`, `stop`, `reload`… | Commands `/askx` never runs, whatever the request |
+| `blocked_commands` | `ban`, `op`, `stop`, `reload`… | Commands `/askx` and command buttons never run, whatever the request; `search_commands` shows them with `may_run: false` |
 
 **Next:** [Languages](Languages)

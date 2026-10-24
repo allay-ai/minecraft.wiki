@@ -6,7 +6,8 @@ Allay answers by looking into the game through tools, instead of guessing. Each 
 
 - **What to do next, which sword is better, how many hits for this creeper.** Allay reads your status, inventory, statistics, and advancements, and knows the game's formulas.
 - **This server's recipes and rules.** Recipes come from the server, game rules from the world. Mods' items, data packs' recipes and brews, and plugins' own items count too, found by name in any language the game has or by id (“How do I brew the Potion of Infestation?”, «как сделать банку Red Bull?»). Allay never says a thing doesn't exist until it looked on this server.
-- **The server's plugins, mods, and data packs.** Questions about graves, claims, or AFK get answers for the plugin and version that really run. `tools.server.hidden_plugins` leaves some out, such as an anti-cheat. Plugins and mods with an [expansion](Expansions) add tools and advice of their own.
+- **The server's plugins, mods, and data packs.** Questions about graves, claims, or AFK get answers for the plugin and version that really run. `tools.server.hidden_plugins` leaves some out, such as an anti-cheat.
+- **The server's commands.** “What commands do the plugins have?” or “how do I set a home?”: since 6.16 Allay reads the commands you may run here, the game's, plugins', and mods', with the plugin or mod each comes from and its usage, and gives you a button for one you can run. Commands you can't run, and hidden plugins' commands, never reach it. `/askx` takes a plugin's command only from that list, and checks every command before it runs any (see [Asking Allay](Asking-Allay#three-ways-to-ask)). Plugins and mods with an [expansion](Expansions) add tools and advice of their own.
 - **It explains itself.** “What can you do?” or “how do I turn off chat mode?”: Allay reads the commands and settings this player really has, and switches chat mode when asked in words.
 - **Web search**, when the backend has a search model.
 

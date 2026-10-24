@@ -8,6 +8,8 @@
 | `/askall <question>` | A question everyone online sees, with the answer |
 | `/askx <what to do>` | Allay turns the request into commands and runs them as you, minus `blocked_commands`. Operators only by default |
 
+Before `/askx` runs anything, Allay checks every command (since 6.16): it must exist on this server and be yours to run, and in the mods its arguments must parse. When one fails, Allay Server 6.18 or newer gives the model the reason once to fix it; if it still fails, nothing runs and you hear why. A plugin's command comes only from the server's own list of commands you may run, so Allay writes it as the plugin says, not from memory.
+
 Public questions share one thread per server, so a friend can follow up on someone else's question. Everyone who reads a public answer gets its buttons and hears a quiet chortle. Between two public questions a player waits `askall.cooldown_seconds` (30 by default), and `allay.askall.nocooldown` skips the wait.
 
 Allay answers in the language of the question.
