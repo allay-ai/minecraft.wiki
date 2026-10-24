@@ -6,7 +6,7 @@ Allay finds most things by itself. It reads the server's registries and recipes,
 
 ## What you get
 
-- **Tools.** The model calls `x_<your id>_<tool name>` with arguments from your schema; your code runs on the server thread and returns data. A player sees a line “Asking Your Plugin” and your short summary under it.
+- **Tools.** The model calls `x_<your id>_<tool name>` with arguments from your schema; your code runs on the server thread and returns data, now or, for work on the network or a database, later from its own thread. A player sees a line “Asking Your Plugin” and your short summary under it.
 - **Items and recipes.** Names in every language the game has, a description, and crafting, cooking, stonecutting, and brewing recipes. `search_items`, `get_recipes`, and `get_brewing_recipe` answer with them.
 - **Prompt lines.** Up to 2000 characters the model reads under “## Your Plugin's plugin prompt”: what your plugin adds and how to help players with it.
 
@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly("chat.allay:allay-expansion:1.0.0")
+  compileOnly("chat.allay:allay-expansion:1.1.0")
 }
 ```
 
@@ -32,7 +32,7 @@ Maven:
 <dependency>
   <groupId>chat.allay</groupId>
   <artifactId>allay-expansion</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -201,13 +201,29 @@ Allay reads your tools, items, and prompt when you register and on `/allay reloa
 |---|---|
 | `name()` | 1–32 lower-case letters, digits, and underscores. The model sees `x_<id>_<name>`; your expansion's `id()` is 1–24 of the same |
 | `description()` | 1–1000 characters of English for the model: what it does, what the result holds, and when to call it. The model reads only this before it calls |
-| `parameters()` | A `Schema`: `Schema.arguments().string("can", "The can's id", true).integer("count", "How many, 1 to 64", false, 1, 64)`, or `Schema.json("{…}")` with a JSON Schema object, up to 4000 characters. `Schema.none()` for no arguments |
+| `parameters()` | A `Schema`: `Schema.arguments().string("can", "The can's id", true).integer("count", "How many, 1 to 64", false, 1, 64)`, with `number` and `string` bounds, `object` and `objects` (a list of objects, read back with `call.args().objects(…)`) since 1.1, or `Schema.json("{…}")` with a JSON Schema object, up to 4000 characters. `Schema.none()` for no arguments |
 | `access()` | `READ` (reads the game; the default), `OWN` (changes only the asker's own things), or `OPERATOR` (anything else; operators only) |
 | `permission()` | A permission the asker must also have, like `mana.allay`; where no permissions plugin or mod answers, everyone has it |
 | `inPublic()` | Whether the tool may run in a question everyone online reads (`/askall`); false by default |
-| `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language (`call.asker().locale()`), at most 60 characters. Throw `ToolException("…")` with a short reason the model can act on |
+| `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language (`call.asker().locale()`), at most 60 characters. Throw `ToolException("…")` with a short reason the model can act on. Return `ToolResult.later(stage)` for an answer that comes later (since 1.1, below) |
 
 Keep results small: the model pays for every character on every step, and Allay cuts a result over 8000 characters. Use ids (`redbull:original`), absolute coordinates, and numbers rather than prose. Keep the call quick: it holds the server thread, and Allay gives up after `http.tool_timeout` seconds.
+
+### Answers that come later
+
+A tool that asks a database, a web service, or a file returns `ToolResult.later(stage)` (since 1.1): it reads what it needs from the game on the server thread, hands the rest to its own thread, and completes the stage there. The server goes on at once, and Allay waits for the stage off the server thread, up to the same `http.tool_timeout`, then cancels it.
+
+```java
+@Override public ToolResult run(ToolCall call) {
+  UUID player = call.asker().uuid();
+  return ToolResult.later(CompletableFuture.supplyAsync(() -> {
+    int mana = database.mana(player);
+    return ToolResult.of(Map.of("mana", mana)).summary("mana " + mana);
+  }, executor));
+}
+```
+
+Off the server thread a tool may read the asker's `uuid`, `name`, `locale`, `isOperator`, `dimension`, and coordinates (taken when the call starts) and its arguments. `hasPermission`, `unwrap`, `nameOf`, and `canSee` read the game: call them before you hand work away. Complete the stage exceptionally with a `ToolException` to refuse.
 
 The arguments come as the model wrote them. `call.args()` answers null for a missing argument or one of the wrong type, so check what you need.
 
@@ -255,7 +271,7 @@ Describe only what Allay can't see. A mod's registered items and its data recipe
 
 Within a major version the API only grows, and new methods come with defaults:
 
-- An expansion built against 1.0 runs on every Allay with API 1.x.
+- An expansion built against 1.0 runs on every Allay with API 1.x. One that uses 1.1's `ToolResult.later`, nested arguments, or bounds needs Allay 6.14 or newer.
 - An expansion that needs a newer minor than the Allay it meets is refused, with a line in the log that names the version it needs, rather than failing on a missing method.
 - `AllayExpansions.apiVersion()` tells the version of the Allay running now, for a feature check.
 
