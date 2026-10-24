@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly("chat.allay:allay-expansion:1.1.0")
+  compileOnly("chat.allay:allay-expansion:1.2.0")
 }
 ```
 
@@ -32,7 +32,7 @@ Maven:
 <dependency>
   <groupId>chat.allay</groupId>
   <artifactId>allay-expansion</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -204,6 +204,7 @@ Allay reads your tools, items, and prompt when you register and on `/allay reloa
 | `parameters()` | A `Schema`: `Schema.arguments().string("can", "The can's id", true).integer("count", "How many, 1 to 64", false, 1, 64)`, with `number` and `string` bounds, `object` and `objects` (a list of objects, read back with `call.args().objects(…)`) since 1.1, or `Schema.json("{…}")` with a JSON Schema object, up to 4000 characters. `Schema.none()` for no arguments |
 | `access()` | `READ` (reads the game; the default), `OWN` (changes only the asker's own things), or `OPERATOR` (anything else; operators only) |
 | `permission()` | A permission the asker must also have, like `mana.allay`; where no permissions plugin or mod answers, everyone has it |
+| `offeredTo(asker)` | Whether to offer the tool to this asker now, beyond access and permission: only in your worlds, only while they hold your item. Asked on the server thread when a question starts and before each call; keep it quick. An exception counts as no. True by default; since 1.2 |
 | `inPublic()` | Whether the tool may run in a question everyone online reads (`/askall`); false by default |
 | `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language (`call.asker().locale()`), at most 60 characters. Throw `ToolException("…")` with a short reason the model can act on. Return `ToolResult.later(stage)` for an answer that comes later (since 1.1, below) |
 
@@ -231,7 +232,7 @@ The arguments come as the model wrote them. `call.args()` answers null for a mis
 
 - A tool runs only inside a question, after the player agreed to Allay's notice, and only when the backend offered it in that question.
 - `OPERATOR` tools are offered to operators only and checked again before each call; automation agents never get them. Only `READ` tools run in `/askx`, and none run for the console or an automation agent.
-- Your `permission()` is checked before the tool is offered and again before it runs.
+- Your `permission()` and `offeredTo(asker)` are checked before the tool is offered and again before it runs.
 - An exception other than `ToolException` reaches the model as “failed”, and the server's log names your tool.
 
 ### What you check yourself
@@ -271,7 +272,7 @@ Describe only what Allay can't see. A mod's registered items and its data recipe
 
 Within a major version the API only grows, and new methods come with defaults:
 
-- An expansion built against 1.0 runs on every Allay with API 1.x. One that uses 1.1's `ToolResult.later`, nested arguments, or bounds needs Allay 6.14 or newer.
+- An expansion built against 1.0 runs on every Allay with API 1.x. One that uses 1.1's `ToolResult.later`, nested arguments, or bounds needs Allay 6.14 or newer, and 1.2's `offeredTo` Allay 6.15.
 - An expansion that needs a newer minor than the Allay it meets is refused, with a line in the log that names the version it needs, rather than failing on a missing method.
 - `AllayExpansions.apiVersion()` tells the version of the Allay running now, for a feature check.
 
