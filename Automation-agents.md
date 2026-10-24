@@ -61,6 +61,7 @@ Every change is planned, checked, and written in one tick, or nothing moves. **[
 - It fills stands three bottles at a time, brews several potions at once, and runs more than the stands hold in rounds.
 - It takes only what's needed and turns a blaze rod into powder.
 - It fills your glass bottles at water or a cauldron nearby, once nothing else is missing. A cauldron loses a level per bottle, as in the game.
+- “Three water bottles” needs no stand at all: the agent fills them at once (since 6.18).
 - Potions go by any name: “speed”, “healing II”, “splash healing”, “extended night vision”.
 - When a stand doesn't fit, the agent says why: still brewing, a reagent left in its top slot, or finished potions to collect.
 
@@ -72,7 +73,9 @@ Taking the bottles out of a stand mid-brew stops the agent.
 
 - 2×2 recipes need nothing; 3×3 ones need a real crafting table nearby. A stonecutter in sight cuts what it can there.
 - A smithing table turns diamond gear into netherite in place, keeping its enchantments, name, and wear.
-- Ingredients come from your inventory, bundles, the ender chest, and the chests around, never from inside shulker boxes. Only server recipes with plain ingredients count; nothing comes from nowhere.
+- Ingredients come from your inventory, bundles, the ender chest, and the chests around, never from inside shulker boxes. Only server recipes count, and only plain ingredients, or a plugin's own items where its recipe asks for them; nothing comes from nowhere.
+- Plugins', mods', and data packs' items craft by their ids from their own recipes, such as Red Bull's empty can (`redbull:empty_can`) or a whole can, its parts made on the way (since 6.18).
+- Water bottles fill from glass bottles at water or a cauldron within 8 blocks, a level a bottle, as in the game; glass bottles are crafted from glass when there are none. A recipe that wants a water bottle gets one the same way (since 6.18).
 - What's left over goes back.
 
 ## The anvil
