@@ -45,7 +45,7 @@ Allay puts buttons right into its answer, where they belong in the text (Allay 6
 
 Ask Allay to write something to the others (“ask politely in chat for 12 diamonds for me”, “ask in Spanish for help with the monsters in the cave”) and it shows the message with a **[Send]** button. Nothing goes out until you press it, and it goes to the chat as you. Command buttons and send buttons come only in your own answers, never in one everyone reads.
 
-Some buttons open windows: the recipe; every brewing step from a water bottle to the potion, from the game's own recipes; the cheapest order to merge your enchanted books and items onto the item in your hand; enchantments for the item in your hand; the villagers around and their trades. Allay offers them when they help, so there are no commands for them since Allay 6.9. The windows show pictures only, so nothing can be taken from them.
+Some buttons open windows: the recipe, a plugin's or data pack's own item's too (a Red Bull can, since Allay 6.16.1); every brewing step from a water bottle to the potion, from the game's own recipes; the cheapest order to merge your enchanted books and items onto the item in your hand; enchantments for the item in your hand; the villagers around and their trades. Allay offers them when they help, so there are no commands for them since Allay 6.9. The windows show pictures only, so nothing can be taken from them.
 
 When you ask for detail, Allay may write a long answer as a book. **[Take the book]** gives you that written book, once.
 
