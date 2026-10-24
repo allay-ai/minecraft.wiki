@@ -48,6 +48,18 @@ When the subscription lapses, players get a short, friendly note instead of an a
 
 ⚠️ **Keep `license.key` to yourself.** Whoever has it uses your subscription. Back it up with the server, but don't share it or commit it to a public repository. It never goes into the log, and `config.yml` doesn't hold it, so you can share your config when asking for help.
 
+### Solo, for your own world
+
+With the Fabric or NeoForge mod in your own game, a singleplayer world or a LAN world you host, `/allay link` works without cheats and makes a Solo license. It answers you alone, with a smaller limit for a smaller price:
+
+| Plan | Stars | Period | Limit |
+|---|---|---|---|
+| Solo week | 50 ⭐ | 7 days | $0.25 |
+| Solo month | 150 ⭐ | 30 days, renews by itself | $1 |
+| Solo year | 3000 ⭐ | 365 days | $2 every 30 days |
+
+The license lives in `config/allay/license.key` of your game, so every world uses it. Whoever pays can hand it to another player in the bot's `/status` once every 30 days. Another player in your LAN world gets a note that the license is taken.
+
 ## Your own backend
 
 An [Allay Server](https://github.com/allay-ai/server) started with `SELFHOSTED=1` has no billing: it answers every plugin that sends its `PLUGIN_TOKEN` on its own key. Point `server.url` at it and put the token in `server.token`, as [Installation](Installation#your-own-backend-allay-server) shows, and there's nothing to pay or link. `/allay status` says so.

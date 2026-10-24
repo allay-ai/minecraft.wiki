@@ -97,7 +97,7 @@ Put the jars into the `mods/` folder of your game with Fabric Loader or NeoForge
 
 - `config/allay/` in your game folder holds the settings and the license for every world, so you link once. A world keeps only its own server id in its save.
 - You own the world, so `/allay link`, `/allay status`, and `/allay reload` work for you with cheats off. Operator tools, like giving items, need cheats on.
-- A license made in your own game is a Solo license once Allay sells those: it answers you alone.
+- A license made in your own game is a Solo license: it answers you alone and buys the cheaper Solo plans, as [Paying for the model](Paying-for-the-model#solo-for-your-own-world) says.
 
 ### With the mod on other servers
 
