@@ -193,6 +193,8 @@ if (getServer().getPluginManager().getPlugin("Allay") != null) AllayExpansions.r
 
 An expansion registered once stays for every Allay the game starts: in singleplayer, each world starts its own.
 
+Allay reads your tools, items, and prompt when you register and on `/allay reload`, and keeps them. When your items change while the server runs (a config of your own reloaded), call `AllayExpansions.register` again with the same id: Allay reads it anew and rebuilds its catalog.
+
 ## Tools
 
 | Part | What Allay takes |
