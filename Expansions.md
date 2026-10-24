@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly("chat.allay:allay-expansion:1.2.0")
+  compileOnly("chat.allay:allay-expansion:1.3.0")
 }
 ```
 
@@ -32,7 +32,7 @@ Maven:
 <dependency>
   <groupId>chat.allay</groupId>
   <artifactId>allay-expansion</artifactId>
-  <version>1.2.0</version>
+  <version>1.3.0</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -206,7 +206,7 @@ Allay reads your tools, items, and prompt when you register and on `/allay reloa
 | `permission()` | A permission the asker must also have, like `mana.allay`; where no permissions plugin or mod answers, everyone has it |
 | `offeredTo(asker)` | Whether to offer the tool to this asker now, beyond access and permission: only in your worlds, only while they hold your item. Asked on the server thread when a question starts and before each call; keep it quick. An exception counts as no. True by default; since 1.2 |
 | `inPublic()` | Whether the tool may run in a question everyone online reads (`/askall`); false by default |
-| `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language (`call.asker().locale()`), at most 60 characters. Throw `ToolException("…")` with a short reason the model can act on. Return `ToolResult.later(stage)` for an answer that comes later (since 1.1, below) |
+| `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language, at most 60 characters. Name things in the result in `call.asker().language()` (since 1.3), the language Allay answers in, like `ru_ru`; `locale()` is their game's, which may differ. Throw `ToolException("…")` with a short reason the model can act on. Return `ToolResult.later(stage)` for an answer that comes later (since 1.1, below) |
 
 Keep results small: the model pays for every character on every step, and Allay cuts a result over 8000 characters. Use ids (`redbull:original`), absolute coordinates, and numbers rather than prose. Keep the call quick: it holds the server thread, and Allay gives up after `http.tool_timeout` seconds.
 
@@ -224,7 +224,7 @@ A tool that asks a database, a web service, or a file returns `ToolResult.later(
 }
 ```
 
-Off the server thread a tool may read the asker's `uuid`, `name`, `locale`, `isOperator`, `dimension`, and coordinates (taken when the call starts) and its arguments. `hasPermission`, `unwrap`, `nameOf`, and `canSee` read the game: call them before you hand work away. Complete the stage exceptionally with a `ToolException` to refuse.
+Off the server thread a tool may read the asker's `uuid`, `name`, `locale`, `language`, `isOperator`, `dimension`, and coordinates (taken when the call starts) and its arguments. `hasPermission`, `unwrap`, `nameOf`, and `canSee` read the game: call them before you hand work away. Complete the stage exceptionally with a `ToolException` to refuse.
 
 The arguments come as the model wrote them. `call.args()` answers null for a missing argument or one of the wrong type, so check what you need.
 
@@ -272,7 +272,7 @@ Describe only what Allay can't see. A mod's registered items and its data recipe
 
 Within a major version the API only grows, and new methods come with defaults:
 
-- An expansion built against 1.0 runs on every Allay with API 1.x. One that uses 1.1's `ToolResult.later`, nested arguments, or bounds needs Allay 6.14 or newer, and 1.2's `offeredTo` Allay 6.15.
+- An expansion built against 1.0 runs on every Allay with API 1.x. One that uses 1.1's `ToolResult.later`, nested arguments, or bounds needs Allay 6.14 or newer, 1.2's `offeredTo` Allay 6.15, and 1.3's `Asker.language` Allay 6.17. An expansion that requires an older version calls a newer method only where `AllayApi.satisfies(AllayExpansions.apiVersion(), "1.3.0")`.
 - An expansion that needs a newer minor than the Allay it meets is refused, with a line in the log that names the version it needs, rather than failing on a missing method.
 - `AllayExpansions.apiVersion()` tells the version of the Allay running now, for a feature check.
 
