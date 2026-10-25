@@ -29,6 +29,6 @@ A version goes to Maven Central once and stays: check everything before you run 
 
 ## Modrinth and Hangar
 
-The build is ready for both stores, where the project is called “Allay AI”. The projects don't exist yet. Once they do, `-f modrinth=true -f hangar=true` also publishes there, and the Modrinth upload syncs `MODRINTH.md` as the project's description. The tokens are the `MODRINTH_TOKEN` and `HANGAR_TOKEN` secrets.
+Both stores call the project “Allay AI”: [`allay-ai`](https://modrinth.com/project/allay-ai) on Modrinth since 6.18.1, and `AllayAI` on Hangar, Paper only. `-f modrinth=true -f hangar=true` publishes there after the GitHub release, and each upload syncs `MODRINTH.md` as the project's description. The tokens are the `MODRINTH_TOKEN` and `HANGAR_TOKEN` secrets, which MairwunNx/infrastructure sets from its `secrets.toml`. A store that failed in the workflow takes the same version by hand: check out the tag, then run `./gradlew :spigot:modrinth` or `./gradlew publishPluginPublicationToHangar` with `-PreleaseVersion=X.Y.Z -PchangelogFile=<notes>` and the token in the environment.
 
 **Next:** [Development](Development)
