@@ -7,7 +7,7 @@
 - An Allay backend. Allay talks to `https://allay.chat` out of the box; you can also run your own [Allay Server](https://github.com/allay-ai/server).
 - Optional on Spigot and Paper: [GriefPrevention](https://modrinth.com/plugin/griefprevention), [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), and [Plan](https://modrinth.com/plugin/plan). On Fabric: [Flan](https://modrinth.com/mod/flan) or another claims mod behind Common Protection API, [Text Placeholder API](https://modrinth.com/mod/placeholder-api), [LuckPerms](https://modrinth.com/mod/luckperms), [Plan](https://modrinth.com/plugin/plan), and [Vanish](https://modrinth.com/mod/vanish). On NeoForge: [Flan](https://modrinth.com/mod/flan) or [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims), [Placeholder API NeoForge](https://modrinth.com/mod/placeholder-api-neoforge), [LuckPerms](https://modrinth.com/mod/luckperms), and [Vanishmod](https://modrinth.com/mod/vanishmod). See [Integrations](Integrations).
 
-Allay is on GitHub only for now, not on Modrinth or Hangar.
+Every release is on [GitHub](https://github.com/allay-ai/minecraft/releases/latest). The plugin for Paper is also on [Hangar](https://hangar.papermc.io/MairwunNx/AllayAI), and the plugin and both mods go on Modrinth as [Allay AI](https://modrinth.com/project/allay-ai) once its review there ends.
 
 ## Install the plugin
 
