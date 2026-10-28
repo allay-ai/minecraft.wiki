@@ -14,6 +14,7 @@ A `config.yml` from MCBuddy 2.3 or 2.4 still loads, and a 2.3 config's texts are
 | `server.url` | `https://allay.chat` | The Allay backend that answers questions |
 | `server.name` | empty | Your server's name in the backend's admin panel, like `Moonlands`: 2–32 letters, digits, spaces, or `. _ ' -` (Allay Server 6.7+). No two servers on a backend share one; a taken name shows as an error in the log. Empty: the panel shows the server's random id |
 | `server.address` | empty | Where players join, like `mc.example.com`. Allay sends it with the game port, and the backend's admin panel shows it next to your server (Allay Server 6.6+). Empty: the game's `server-ip`, if set |
+| `server.about` | empty | A few lines about your server for Allay: what it is, its rules and places, your site and map, and how you'd like Allay to talk with players. Answers to questions use it; Allay's own rules still come first (Allay Server 6.20+). Every question sends it to the model, so the log warns past 2,000 characters; the backend reads at most 10,000. Write it as a YAML block (`about: |`) to keep line breaks |
 | `server.token` | empty | A self-hosted backend's `PLUGIN_TOKEN` (Allay Server 6.0+). Leave it empty for `allay.chat`, which knows your server by its license. It never goes to the log |
 
 ## Who pays
