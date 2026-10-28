@@ -41,7 +41,7 @@ Run `/allay locale <player>` to see why. Players behind a proxy or a relay get t
 
 ## Why doesn't the agent use my furnace?
 
-It must be within `automation.radius` (32 blocks), in plain sight from where you stand, and in a place you could open. When something doesn't fit, the agent says why. See [Automation agents](Automation-agents#what-agents-may-touch).
+It must be within `automation.radius` (32 blocks), in plain sight from where you stand or a step aside, and in a place you could open. When something doesn't fit, the agent says why. See [Automation agents](Automation-agents#what-agents-may-touch).
 
 ## Does Allay run on Spigot?
 

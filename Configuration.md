@@ -115,7 +115,7 @@ Times are in seconds.
 | `automation.max_wait_seconds` | `600` | The longest an agent sleeps before it looks again |
 | `automation.radius` | `32` | How far its furnaces, stands, tables, and chests may be (4–52) |
 | `automation.pause_distance` | `64` | It pauses while its player is farther than this from where it started |
-| `automation.line_of_sight` | `true` | Furnaces, stands, and tables must be in plain sight |
+| `automation.line_of_sight` | `true` | Furnaces, stands, and tables must be in plain sight, from where you stand or a step aside (up to 2 blocks, around a pillar) |
 
 ## Spending
 

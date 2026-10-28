@@ -19,7 +19,7 @@ A step of another kind goes to a helper agent. A brewing agent short of glass bo
 
 - Only your own things, in containers you could open yourself (see [Integrations](Integrations#griefprevention)).
 - Blocks within 32 blocks (`automation.radius`, at most 52).
-- Furnaces, brewing stands, and crafting tables in plain sight: a wall of opaque blocks hides one; glass, leaves, and slabs don't.
+- Furnaces, brewing stands, and crafting tables in plain sight: a wall of opaque blocks hides one; glass, leaves, and slabs don't. Since 6.19 a step aside counts: a pillar or post you could walk around, up to 2 blocks, hides nothing.
 - Never the inside of a shulker box item. A placed shulker box is a chest like any other.
 - A chest someone has open stays out. A chest a hopper feeds, like a sorter's input, only takes things in.
 
@@ -72,7 +72,9 @@ Taking the bottles out of a stand mid-brew stops the agent.
 “Craft me a set of diamond tools.”
 
 - 2×2 recipes need nothing; 3×3 ones need a real crafting table nearby. A stonecutter in sight cuts what it can there.
-- A smithing table turns diamond gear into netherite in place, keeping its enchantments, name, and wear.
+- Parts are made on the way, four levels deep (since 6.19; three before): sticks from planks, planks from logs, ingots from iron blocks.
+- What needs a furnace first, like iron armor from raw iron, goes to a furnaces agent: the crafting agent breaks raw ore blocks into raw ore, hands the smelting over, and crafts the rest when it's done (since 6.19). Tools and armor are never melted down.
+- A smithing table turns diamond gear into netherite in place, keeping its enchantments, name, and wear. Without a diamond piece, the agent crafts one from diamonds first (since 6.19).
 - Ingredients come from your inventory, bundles, the ender chest, and the chests around, never from inside shulker boxes. Only server recipes count, and only plain ingredients, or a plugin's own items where its recipe asks for them; nothing comes from nowhere.
 - Plugins', mods', and data packs' items craft by their ids from their own recipes, such as Red Bull's empty can (`redbull:empty_can`) or a whole can, its parts made on the way (since 6.18).
 - Water bottles fill from glass bottles at water or a cauldron within 8 blocks, a level a bottle, as in the game; glass bottles are crafted from glass when there are none. A recipe that wants a water bottle gets one the same way (since 6.18).
@@ -81,6 +83,12 @@ Taking the bottles out of a stand mid-brew stops the agent.
 ## The anvil
 
 The crafting agent puts enchanted books and items of the same kind onto an item in the cheapest order, and renames it. It finds the books in your inventory, bundles, the ender chest, and chests near. It shows the result and the levels first and works only after your yes. You pay the levels, nothing costing 40 or more in survival is done, and the anvil wears down as in the game.
+
+## The grindstone
+
+Since 6.19 the crafting agent also works a grindstone near you. “Take the enchantments off this sword” takes off everything but curses and drops the experience at the grindstone; an enchanted book with nothing left turns plain. “Join my two pickaxes” makes one of them with both durabilities and 5% more, but every enchantment except curses is gone from both. The agent shows what comes off and the experience first, and works only after your yes. It costs no levels and never wears the grindstone down.
+
+When both an anvil and a grindstone are near and you ask to join two items, the agent asks which: the anvil keeps the enchantments for levels, the grindstone costs nothing and drops some experience but takes them off.
 
 ## Who may use them
 
