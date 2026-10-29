@@ -6,6 +6,7 @@ Allay answers by looking into the game through tools, instead of guessing. Each 
 
 - **What to do next, which sword is better, how many hits for this creeper.** Allay reads your status, inventory, statistics, and advancements, and knows the game's formulas.
 - **This server's recipes and rules.** Recipes come from the server, game rules from the world. Mods' items, data packs' recipes and brews, and plugins' own items count too, found by name in any language the game has or by id (“How do I brew the Potion of Infestation?”, «как сделать банку Red Bull?»). Allay never says a thing doesn't exist until it looked on this server.
+- **Recipes no grid shows.** Fireworks, copying written books, maps, and banners, decorating a shield, dyeing leather, tipped arrows, decorated pots, and recoloring shulker boxes and bundles, as the game makes them. “Make me the best firework” or “a red and gold star that crackles” gets a design from every color, shape, and effect the game has, and a crafting agent crafts it from your things.
 - **What you're missing.** “What do I need for a beacon?” or “can I make 4 pistons?”: since 6.19 Allay counts your inventory, the ender chest, and the chests around, crafts the parts on the way in its head (planks, sticks, ingots from blocks), and tells you what's short. Nothing is taken. Smelted things, like glass, it lists as missing, since a furnace makes them.
 - **The server's plugins, mods, and data packs.** Questions about graves, claims, or AFK get answers for the plugin and version that really run. `tools.server.hidden_plugins` leaves some out, such as an anti-cheat.
 - **The server's commands.** “What commands do the plugins have?” or “how do I set a home?”: since 6.16 Allay reads the commands you may run here, the game's, plugins', and mods', with the plugin or mod each comes from and its usage, and gives you a button for one you can run. Commands you can't run, and hidden plugins' commands, never reach it. `/askx` takes a plugin's command only from that list, and checks every command before it runs any (see [Asking Allay](Asking-Allay#three-ways-to-ask)). Plugins and mods with an [expansion](Expansions) add tools and advice of their own.
@@ -38,13 +39,14 @@ Ask for the way to a death point, a village, a cherry grove, or a place Allay re
 
 - The trail lasts as long as you ask or the walk needs, and goes out once you arrive.
 - It comes in a dozen looks, from flames to hearts.
+- The action bar shows an arrow that turns with your view and the blocks left, so you find the way even with the spot behind you. While Allay writes an answer, its status takes the bar.
 - `/allay cancel` hides it.
 
 **The way to another player** follows them as they run. Allay sees other players only as your locator bar shows them: a name, a distance, and a direction. Whoever hides from the bar by crouching, a pumpkin, or invisibility is hidden from Allay too.
 
 ## It marks blocks for you
 
-“Where's my redstone?” lights up the chests that hold it, with what's inside written over them. “Where do I put torches?” puts glowing ghost torches on the dark spots where mobs could spawn.
+“Where's my redstone?” lights up the chests that hold it, with what's inside written over them, and Allay tells you which way to turn to see the nearest.
 
 - Only you see the marks.
 - They go out after their time (30 seconds by default), on `/allay cancel`, or when you place a block on a ghost.
@@ -78,10 +80,6 @@ Bigger builds come in parts. Ask to turn or move the draft, or to check it again
 
 “Why doesn't my door open?” reads the machine you look at: dust power, repeater delays, comparators, pistons, torches. The game's rules point at the fault, like dust running past the door, a burned-out torch, or a jammed piston, and red marks show where. Only in places you may build.
 
-## A farm check
-
-Allay scans the farm around you: crops by stage, farmland, animals, and spawners.
-
 ## Places, goals, and reminders
 
 - **Places:** “remember there's an arrow trader here” keeps a memory with the spot. Allay knows the dimension, so a bastion remembered in the Nether stays in the Nether, and finds places nearest first. Since 6.7 the backend keeps them with the rest of the player's memories (Allay Server 6.9).
@@ -95,6 +93,6 @@ Allay reads potions from the server's brewing recipes, the game's, data packs', 
 
 ## Operator tools
 
-For operators only, Allay can give items (up to 576, with enchantments), teleport, change the game mode, heal, apply effects, and set the time and weather. The assistant gets these tools only when the asker is an operator, and the plugin checks again before running one. A regular player can't talk it into a sword. `tools.operator.enabled: false` turns them all off.
+For operators only, Allay can give items (up to 576, with enchantments; potions and tipped arrows of any type, fireworks to your design, and plugins' items with a recipe), teleport (to a structure too: without a height it lands on the ground and warns of lava or a fall), change the game mode, heal (harmful effects too), apply effects, and set the time and weather (the overworld's, from the Nether or the End). Each says what really happened: a plugin that kept the weather or the game mode, a stronger effect you already had. The assistant gets these tools only when the asker is an operator, and the plugin checks again before running one. A regular player can't talk it into a sword. `tools.operator.enabled: false` turns them all off.
 
 **Next:** [Automation agents](Automation-agents)

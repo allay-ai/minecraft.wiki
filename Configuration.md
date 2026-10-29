@@ -82,8 +82,9 @@ Times are in seconds.
 | `tools.point_to.default_seconds` | `30` | How long a way trail lasts when nobody says |
 | `tools.point_to.follow_seconds` | `180` | The same for a trail to another player |
 | `tools.point_to.max_seconds` | `600` | The longest trail (10–3600) |
+| `tools.point_to.action_bar` | `true` | An arrow toward the spot and the blocks left in the action bar while a trail runs; an answer's status comes first |
 | `tools.show_marks.default_seconds`, `max_seconds` | `30`, `600` | How long marks stay; at most (10–3600) |
-| `tools.show_marks.max_marks` | `64` | Marks at once (1–256) |
+| `tools.show_marks.max_marks` | `64` | Marks at once (1–64) |
 | `tools.show_marks.radius` | `48` | How far from the player a mark may be (8–128) |
 | `tools.locate_biome_radius` | `2048` | The biome search radius in blocks (64–6400); it runs on the main thread |
 | `tools.villager_radius` | `32` | How far to look for villagers (8–64) |

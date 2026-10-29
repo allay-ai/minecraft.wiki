@@ -21,7 +21,7 @@ A step of another kind goes to a helper agent. A brewing agent short of glass bo
 - Blocks within 32 blocks (`automation.radius`, at most 52).
 - Furnaces, brewing stands, and crafting tables in plain sight: a wall of opaque blocks hides one; glass, leaves, and slabs don't. Since 6.19 a step aside counts: a pillar or post you could walk around, up to 2 blocks, hides nothing.
 - Never the inside of a shulker box item. A placed shulker box is a chest like any other.
-- A chest someone has open stays out. A chest a hopper feeds, like a sorter's input, only takes things in.
+- A chest someone has open stays out. A chest a hopper drains (one under it) is never taken from or rearranged; one hoppers only feed, like a sorter's output, can be taken from (since 6.21), and things go into any of them. Sorting and grouping leave every chest with a hopper alone.
 
 If you or anyone else takes what an agent counts on, it stops and says so.
 
@@ -37,7 +37,7 @@ Then say what to do:
 - **Sort** each chest, or **group** everything by category across them.
 - **Move** what you name into a chest, from other chests, your inventory, or every chest around: “put all my wood into this chest”, “take 32 coal there”.
 - **Stash:** “put my loot away” puts your inventory into the chests that already hold each item, or that a sign or an item frame names. Your hotbar stays.
-- **Take:** “get me 64 iron”, “6 lapis and 8 coal”, or “top my torches up to a stack” takes it out of the chests around.
+- **Take:** “get me 64 iron”, “6 lapis and 8 coal”, or “top my torches up to a stack” takes it out of the chests around. When the chests hold fewer, the agent hands the rest to a crafting agent, which makes it from blocks or parts: 20 lapis from 5 loose and a couple of lapis blocks (since 6.21). It names the chests it passed over and why.
 
 The agent reads the signs and item frames on chests, and asks when a sign doesn't say enough. Names work as in an inventory layout: “all the iron” means raw iron, ingots, nuggets, and blocks, and “except the enchanted” leaves those alone. Copper chests, barrels, and placed shulker boxes count too.
 
@@ -75,7 +75,10 @@ Taking the bottles out of a stand mid-brew stops the agent.
 - Parts are made on the way, four levels deep (since 6.19; three before): sticks from planks, planks from logs, ingots from iron blocks.
 - What needs a furnace first, like iron armor from raw iron, goes to a furnaces agent: the crafting agent breaks raw ore blocks into raw ore, hands the smelting over, and crafts the rest when it's done (since 6.19). Tools and armor are never melted down.
 - A smithing table turns diamond gear into netherite in place, keeping its enchantments, name, and wear. Without a diamond piece, the agent crafts one from diamonds first (since 6.19).
-- Ingredients come from your inventory, bundles, the ender chest, and the chests around, never from inside shulker boxes. Only server recipes count, and only plain ingredients, or a plugin's own items where its recipe asks for them; nothing comes from nowhere.
+- One request crafts the whole order, up to a full inventory, at once: crafting is instant, so the agent never waits between crafts (since 6.21).
+- Fireworks to your description: colors, shapes (small or large ball, star, creeper face, burst), fades, trails, crackle, and how high they fly, from your paper, gunpowder, dyes, and the shape items (since 6.21).
+- A recipe that takes its own result works: one netherite upgrade template and 7 diamonds make two (since 6.21).
+- Ingredients come from your inventory, the ender chest when one stands near, and the chests around, with the bundles in each of them (since 6.21 in the ender chest and chests too), never from inside shulker boxes. When something you lack waits in your ender chest with none near, the agent asks you to stand by one. Only server recipes count, and only plain ingredients, or a plugin's own items where its recipe asks for them; nothing comes from nowhere.
 - Plugins', mods', and data packs' items craft by their ids from their own recipes, such as Red Bull's empty can (`redbull:empty_can`) or a whole can, its parts made on the way (since 6.18).
 - Water bottles fill from glass bottles at water or a cauldron within 8 blocks, a level a bottle, as in the game; glass bottles are crafted from glass when there are none. A recipe that wants a water bottle gets one the same way (since 6.18).
 - What's left over goes back.
