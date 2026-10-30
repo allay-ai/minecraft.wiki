@@ -79,7 +79,7 @@ Times are in seconds.
 | `tools.operator.<tool>` | `true` | `give_item`, `teleport`, `set_gamemode`, `heal`, `apply_effect`, `set_time`, `set_weather`; operators only |
 | `tools.reminders.max_pending` | `10` | Reminders one player can have waiting |
 | `tools.goals.max_per_player` | `5` | Goals one player can have at once |
-| `tools.point_to.default_seconds` | `30` | How long a way trail lasts when nobody says |
+| `tools.point_to.default_seconds` | `30` | The shortest a way trail to a spot lasts when nobody says; a far spot gets about a second for every two blocks, up to `max_seconds` |
 | `tools.point_to.follow_seconds` | `180` | The same for a trail to another player |
 | `tools.point_to.max_seconds` | `600` | The longest trail (10–3600) |
 | `tools.point_to.action_bar` | `true` | An arrow toward the spot and the blocks left in the action bar while a trail runs; an answer's status comes first |
