@@ -79,10 +79,11 @@ Times are in seconds.
 | `tools.operator.<tool>` | `true` | `give_item`, `teleport`, `set_gamemode`, `heal`, `apply_effect`, `set_time`, `set_weather`; operators only |
 | `tools.reminders.max_pending` | `10` | Reminders one player can have waiting |
 | `tools.goals.max_per_player` | `5` | Goals one player can have at once |
-| `tools.point_to.default_seconds` | `30` | The shortest a way trail to a spot lasts when nobody says; a far spot gets about a second for every two blocks, up to `max_seconds` |
-| `tools.point_to.follow_seconds` | `180` | The same for a trail to another player |
-| `tools.point_to.max_seconds` | `600` | The longest trail (10–3600) |
-| `tools.point_to.action_bar` | `true` | An arrow toward the spot and the blocks left in the action bar while a trail runs; an answer's status comes first |
+| `tools.point_to.idle_seconds` | `60` | A way trail to a spot that nobody timed, a way button’s too, lasts while you get closer, and goes out this long after you stop (10–`max_seconds`). Since 6.23.0; `default_seconds` before it is ignored |
+| `tools.point_to.follow_seconds` | `180` | How long a trail to another player lasts when nobody says |
+| `tools.point_to.max_seconds` | `600` | The longest any trail lasts (10–3600) |
+| `tools.point_to.bar` | `boss_bar` | What shows the way besides the particles, each with an arrow, the blocks left, and how far up or down: `boss_bar` (a bar that shrinks as you get there and stays while Allay answers), `action_bar` (a line above the hotbar, which an answer's status takes while it runs), `both`, or `off`. Since 6.23.0; before it, `action_bar: true` or `false`, and `false` alone still turns the bars off |
+| `tools.point_to.bar_color` | `blue` | The boss bar's color when Allay picks none: `pink`, `blue`, `red`, `green`, `yellow`, `purple`, or `white` |
 | `tools.show_marks.default_seconds`, `max_seconds` | `30`, `600` | How long marks stay; at most (10–3600) |
 | `tools.show_marks.max_marks` | `64` | Marks at once (1–64) |
 | `tools.show_marks.radius` | `48` | How far from the player a mark may be (8–128) |

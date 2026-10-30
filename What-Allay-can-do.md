@@ -35,11 +35,12 @@ Allay looks only into containers you could open yourself. See [Integrations](Int
 
 ## It shows the way
 
-Ask for the way to a death point, a village, a cherry grove, or a place Allay remembers for you. The compass points there and a particle trail leads you.
+Ask for the way to a death point, a village, a cherry grove, or a place Allay remembers for you. The compass points there, in the Nether and the End too, and a particle trail leads you. Up a hill the trail climbs over the ground instead of running into it.
 
-- The trail lasts as long as you ask or the walk needs, and goes out once you arrive.
+- The trail lasts as long as you ask, or, when you don’t say, while you keep getting closer. It goes out once you arrive, and the compass goes back to normal.
+- When a trail goes out on the way, **[Continue the way]** under the note shows the rest without another question.
 - It comes in a dozen looks, from flames to hearts.
-- The action bar shows an arrow that turns with your view and the blocks left, so you find the way even with the spot behind you. While Allay writes an answer, its status takes the bar.
+- A boss bar shrinks as you get there. It shows an arrow that turns with your view, the blocks left, and how far up or down the spot lies, so you find the way even with the spot behind you or under your feet. It stays while Allay answers. Allay picks its color, or the server's `bar_color` does; a server can put the same line above the hotbar instead.
 - `/allay cancel` hides it.
 
 **The way to another player** follows them as they run. Allay sees other players only as your locator bar shows them: a name, a distance, and a direction. Whoever hides from the bar by crouching, a pumpkin, or invisibility is hidden from Allay too.
