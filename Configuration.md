@@ -111,10 +111,10 @@ Times are in seconds.
 | `automation.chests.gap` | `6` | “All nearby” reaches chests across gaps of up to this many blocks; more reaches further and takes longer |
 | `automation.chests.max` | `64` | Chests one agent may take at once (1–256) |
 | `automation.chests.undo_minutes` | `5` | How long **[Put back]** works |
-| `automation.max_tasks` | `2` | Agents one player may run at once, helpers included |
+| `automation.max_tasks` | `2` | Agents one player may run at once, helpers included (1–8; above 4 needs Allay Server 6.22) |
 | `automation.max_minutes` | `30` | An agent stops after this long |
 | `automation.max_wakes` | `40` | Requests to the model one agent may make; this bounds its cost |
-| `automation.max_wait_seconds` | `600` | The longest an agent sleeps before it looks again |
+| `automation.max_wait_seconds` | `600` | The longest an agent sleeps before it looks again (10–3600 seconds; above 600 needs Allay Server 6.22). An agent never sleeps less than 10 seconds |
 | `automation.radius` | `32` | How far its furnaces, stands, tables, and chests may be (4–52) |
 | `automation.pause_distance` | `64` | It pauses while its player is farther than this from where it started |
 | `automation.line_of_sight` | `true` | Furnaces, stands, and tables must be in plain sight, from where you stand or a step aside (up to 2 blocks, around a pillar) |
