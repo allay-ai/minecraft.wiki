@@ -7,7 +7,7 @@
 3. The plugin runs the tool on the server thread and posts the result back.
 4. The answer streams into the chat, with buttons.
 
-The protocol is [docs/protocol-v2.md](https://github.com/allay-ai/server/blob/master/docs/protocol-v2.md) in Allay Server. Change both sides together. When a backend has no v2, the plugin falls back to v1.
+The protocol is the [Plugin protocol](https://github.com/allay-ai/server/wiki/Plugin-protocol) in Allay Server's wiki. Change both sides together. When a backend has no v2, the plugin falls back to v1.
 
 ## Six modules
 
