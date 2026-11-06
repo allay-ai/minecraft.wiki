@@ -81,7 +81,7 @@ Times are in seconds.
 | `tools.goals.max_per_player` | `5` | Goals one player can have at once |
 | `tools.point_to.idle_seconds` | `60` | A way trail to a spot that nobody timed, a way button’s too, lasts while you get closer, and goes out this long after you stop (10–`max_seconds`). Since 6.23.0; `default_seconds` before it is ignored |
 | `tools.point_to.follow_seconds` | `180` | How long a trail to another player lasts when nobody says |
-| `tools.point_to.max_seconds` | `600` | The longest any trail lasts (10–3600) |
+| `tools.point_to.max_seconds` | `720` | The longest a trail Allay draws with `point_to` lasts (10–3600). A way button's trail has no cap and goes out only after `idle_seconds` without getting closer. Before 6.25.0 the default was `600`, and it capped way buttons too |
 | `tools.point_to.bar` | `boss_bar` | What shows the way besides the particles, each with an arrow, the blocks left, and how far up or down: `boss_bar` (a bar that shrinks as you get there and stays while Allay answers), `action_bar` (a line above the hotbar, which an answer's status takes while it runs), `both`, or `off`. Since 6.23.0; before it, `action_bar: true` or `false`, and `false` alone still turns the bars off |
 | `tools.point_to.bar_color` | `blue` | The boss bar's color when Allay picks none: `pink`, `blue`, `red`, `green`, `yellow`, `purple`, or `white` |
 | `tools.show_marks.default_seconds`, `max_seconds` | `30`, `600` | How long marks stay; at most (10–3600) |
