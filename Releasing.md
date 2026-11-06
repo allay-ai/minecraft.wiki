@@ -10,7 +10,7 @@ Releases come from the “Release” workflow on GitHub, run by hand or by the w
    Its `changelog` field overrides the section, and one of the two must be there.
 3. **Watch it** with `gh run watch`.
 
-The workflow builds with `-PreleaseVersion`, runs the tests, tags `vX.Y.Z`, and attaches each jar to a GitHub release twice, with its version and without: `allay-spigot-X.Y.Z.jar`, `allay-fabric-X.Y.Z.jar`, and `allay-neoforge-X.Y.Z.jar`, so `releases/latest/download/allay-spigot.jar`, `allay-fabric.jar`, and `allay-neoforge.jar` always fetch the newest ones. On Modrinth the plugin goes up as `X.Y.Z+spigot` and the mods as `X.Y.Z+fabric` and `X.Y.Z+neoforge` (`tools/modrinth_mods.py`). Its `deploy` job then ships the release to Moonlands.
+The workflow builds with `-PreleaseVersion`, runs the tests, tags `vX.Y.Z`, and attaches each jar to a GitHub release twice, with its version and without: `allay-spigot-X.Y.Z.jar`, `allay-fabric-X.Y.Z.jar`, and `allay-neoforge-X.Y.Z.jar`, so `releases/latest/download/allay-spigot.jar`, `allay-fabric.jar`, and `allay-neoforge.jar` always fetch the newest ones. On Modrinth the plugin goes up as `X.Y.Z+spigot` and the mods as `X.Y.Z+fabric` and `X.Y.Z+neoforge` (`tools/modrinth.py`, which gives each its environment). Its `deploy` job then ships the release to Moonlands.
 
 Never delete or re-tag a published release.
 
@@ -29,6 +29,6 @@ A version goes to Maven Central once and stays: check everything before you run 
 
 ## Modrinth and Hangar
 
-Both stores call the project “Allay AI”: [`allay-ai`](https://modrinth.com/project/allay-ai) on Modrinth since 6.18.1, and [`MairwunNx/AllayAI`](https://hangar.papermc.io/MairwunNx/AllayAI) on Hangar, Paper only, since 6.18.1. `-f modrinth=true -f hangar=true` publishes there after the GitHub release, and each upload syncs `MODRINTH.md` as the project's description. The tokens are the `MODRINTH_TOKEN` and `HANGAR_TOKEN` secrets, which MairwunNx/infrastructure sets from its `secrets.toml`. A store that failed in the workflow takes the same version by hand: check out the tag, then run `./gradlew :spigot:modrinth` or `./gradlew publishPluginPublicationToHangar` with `-PreleaseVersion=X.Y.Z -PchangelogFile=<notes>` and the token in the environment.
+Both stores call the project “Allay AI”: [`allay-ai`](https://modrinth.com/project/allay-ai) on Modrinth since 6.18.1, and [`MairwunNx/AllayAI`](https://hangar.papermc.io/MairwunNx/AllayAI) on Hangar, Paper only, since 6.18.1. `-f modrinth=true -f hangar=true` publishes there after the GitHub release, and each upload syncs `MODRINTH.md` as the project's description. The tokens are the `MODRINTH_TOKEN` and `HANGAR_TOKEN` secrets, which MairwunNx/infrastructure sets from its `secrets.toml`. A store that failed in the workflow takes the same version by hand: check out the tag, then run `python3 -I tools/modrinth.py --version X.Y.Z --notes <notes> --jars <folder with the release's jars>` or `./gradlew publishPluginPublicationToHangar -PreleaseVersion=X.Y.Z -PchangelogFile=<notes>`, with the token in the environment.
 
 **Next:** [Development](Development)
