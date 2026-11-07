@@ -41,6 +41,8 @@ Then say what to do:
 
 The agent reads the signs and item frames on chests, and asks when a sign doesn't say enough. Names work as in an inventory layout: “all the iron” means raw iron, ingots, nuggets, and blocks, and “except the enchanted” leaves those alone. Copper chests, barrels, and placed shulker boxes count too.
 
+**Your ender chest** counts as well, since 6.26, while you stand by an ender chest, as in the game: “put the iron blocks into my ender chest”, “get my diamonds out of the ender chest”, “sort my ender chest”. You don't pick it, and **[All nearby]** never adds it to a plan; a left click on an ender chest while picking does. Furnaces and brewing stands can put their output there too.
+
 Every change is planned, checked, and written in one tick, or nothing moves. **[Put back]** undoes the last five changes, one by one, for 5 minutes, as long as nobody touched those chests since.
 
 ## Furnaces

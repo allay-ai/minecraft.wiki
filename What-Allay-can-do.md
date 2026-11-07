@@ -35,7 +35,7 @@ Allay looks only into containers you could open yourself. See [Integrations](Int
 
 ## It shows the way
 
-Ask for the way to a death point, a village, a cherry grove, or a place Allay remembers for you. The compass points there, in the Nether and the End too, and a particle trail leads you. Up a hill the trail climbs over the ground instead of running into it.
+Ask for the way to a death point, a village, a cherry grove, or a place Allay remembers for you. The compass points there, in the Nether and the End too, and a particle trail leads you. Up a hill the trail climbs over the ground instead of running into it. It runs low and starts a couple of blocks ahead of you, so nothing flies into your face, not even in a boat on still water.
 
 - The trail lasts as long as you ask, or, when you don’t say, while you keep getting closer. It goes out once you arrive, and the compass goes back to normal.
 - When a trail goes out on the way, **[Continue the way]** under the note shows the rest without another question.
