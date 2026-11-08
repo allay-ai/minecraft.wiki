@@ -26,7 +26,7 @@ Everything a player reads lives in `plugins/Allay/lang/<language>.yml`: status v
 1. Edit the line in each language you use.
 2. Run `/allay reload`.
 
-A key missing from a file comes from the default language, then from English. An empty string turns a message off. Texts take `{name}` placeholders and `{papi:…}` tags, see [Integrations](Integrations#placeholderapi).
+A key missing from a file comes from the default language, then from English. Since 6.29 a release's new wording reaches your copy by itself, for every line you never changed: Allay keeps what each bundled file said in `lang/.bundled/` and compares. Lines you edited stay yours. A copy from before 6.29 keeps all its lines once more; from the next release on, the untouched ones follow. An empty string turns a message off. Texts take `{name}` placeholders and `{papi:…}` tags, see [Integrations](Integrations#placeholderapi).
 
 ## Add a language
 
