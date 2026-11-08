@@ -83,7 +83,7 @@ Bigger builds come in parts. Ask to turn or move the draft, or to check it again
 
 ## Places, goals, and reminders
 
-- **Places:** “remember there's an arrow trader here” keeps a memory with the spot. Allay knows the dimension, so a bastion remembered in the Nether stays in the Nether, and finds places nearest first. Since 6.7 the backend keeps them with the rest of the player's memories (Allay Server 6.9).
+- **Places:** “remember there's an arrow trader here” keeps a memory with the spot. Allay knows the dimension, so a bastion remembered in the Nether stays in the Nether, and finds places nearest first. Since 6.7 the backend keeps them with the rest of the player's memories (Allay Server 6.9). Since Allay Server 6.27 a place has a kind (a farm, a portal, a villager) and an area (“my farm, 20 by 20”), the places near you are always in Allay's mind, and memories get titles, tags, and pins.
 - **Goals:** “set a goal to collect 16 diamonds” shows a boss bar at the top of the screen. Up to 5 goals at once.
 - **Reminders:** “remind me in 5 minutes”, from 1 to 120 minutes. Up to 10 at once; a restart or leaving the server drops them.
 - **A ping:** a sound and particles over you that everyone nearby sees and hears.
