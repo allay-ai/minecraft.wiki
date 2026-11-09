@@ -33,7 +33,7 @@ With [Plan](https://modrinth.com/plugin/plan), Allay adds its own block to Plan'
 - **Each player's page:** whether chat mode is on (also a column in the players table), the language Allay talks to them in, their goals with progress, how many reminders they have waiting, and since 6.31 their questions by command (also a column), tokens read and written, and average and median answer times.
 - **The server's “Plugins Overview”:** who pays for the model, how many players use chat mode, a pie of chat mode on and off, and since 6.31 the same question, token, and answer time numbers for everyone. With a subscription, its plan, the paid-until date, and how much of the limit is used, as a percentage.
 
-Plan's labels are in English, since its panel is for admins. Allay never shows a key, a license, or prices there. Graphs and statistics need Plan 5.9 or newer.
+Plan's labels are in English, since its panel is for admins. Allay never shows a key or a license there; since 6.31 it shows what the model cost, in US dollars, for the server and each player. Graphs and statistics need Plan 5.9 or newer.
 
 ## WorldAPI
 
