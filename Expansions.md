@@ -158,7 +158,7 @@ Declare them as fields and hand them to a tool with `args(...)`. Read them with 
 | `group(name, description, Fields)` | One object with the arguments `Fields` declares | `Values` |
 | `groups(name, description, maxItems, Fields)` | A list of such objects | `List<Values>` |
 
-An argument is optional until `.required()`. A missing optional one reads as null, or as `.orElse(value)`. A missing required one, or a value of the wrong kind, refuses the call with a reason the model reads, like “count must be a whole number” or “cans[1].can is required”, before your code runs.
+An argument is optional until `.required()`. It's declared once and shared by every tool that lists it, so a tool that needs it otherwise says so on itself: `tool("spawn", "…", ::spawn).args(type, level).required(type)` or `.orElse(radius, 16)`. A missing optional one reads as null, or as `.orElse(value)`. A missing required one, or a value of the wrong kind, refuses the call with a reason the model reads, like “count must be a whole number” or “cans[1].can is required”, before your code runs.
 
 Fields of nested objects live in an `ArgGroup` of their own:
 
