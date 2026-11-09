@@ -37,14 +37,14 @@ Plan's labels are in English, since its panel is for admins. Allay never shows a
 
 ## WorldAPI
 
-With [WorldAPI](https://modrinth.com/plugin/worldapi) 3.4 or newer, Allay shares its numbers (since 6.31) at `/api/v1/extensions/allay/`. It keeps them in `usage.json`, and erasing a player's data erases theirs.
+With [WorldAPI](https://modrinth.com/plugin/worldapi) 4.5 or newer, Allay shares its numbers at `/api/v1/extensions/allay/` (since 6.31, with WorldAPI 3.4 or newer until 6.32). `GET /api/v1/extensions` lists each path's parameters and the shape of a leaderboard. It keeps them in `usage.json`, and erasing a player's data erases theirs.
 
 | Path | What it gives |
 |---|---|
 | `stats` | All-time questions, by command too (`ask`, `askall`, `askx`), answers, tokens read and written, average and median seconds from asking to the last word, and how many players asked |
-| `players` | Players by questions asked, each with the same numbers, with `?limit=1..500` |
+| `players` | Players by questions asked, each with the same numbers, with `?limit=1..500` (50 by default) |
 | `players/{player}` | One player's numbers, by UUID or name |
-| `leaderboards/{board}` | `questions`, `input_tokens`, or `output_tokens`, shaped as WorldAPI's own leaderboards, with `?limit=1..500` |
+| `leaderboards/{board}` | `questions`, `input_tokens`, or `output_tokens`, shaped as WorldAPI's own leaderboards, with `?limit=1..500` (50 by default) |
 
 Every path is public. Cost in US dollars shows only to tokens with `players:private`, also as the `cost` board. Each release carries `allay.json`, a Grafana dashboard over these paths: import it and pick an [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source whose URL is your WorldAPI's `/api/v1`.
 
