@@ -140,6 +140,7 @@ Times are in seconds.
 | `privacy.policy_url` | empty | The privacy policy the notice links to. Empty: allay.chat's, or no link with `server.token` (a backend of your own) |
 | `askall.cooldown_seconds` | `30` | How long a player waits between two public questions |
 | `time.zone` | `Europe/Moscow` | The players' default IANA time zone; each can tell Allay theirs |
+| `metrics` | `true` | `false` turns off bStats on Spigot and Paper at the next start (since 6.31); see [Integrations](Integrations#bstats) |
 | `blocked_commands` | `ban`, `op`, `stop`, `reload`… | Commands `/askx` and command buttons never run, whatever the request; `search_commands` shows them with `may_run: false` |
 
 **Next:** [Languages](Languages)

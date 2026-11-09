@@ -30,10 +30,27 @@ Allay fills only the tags the text itself holds: a `%` or a `{papi:…}` in a pl
 
 With [Plan](https://modrinth.com/plugin/plan), Allay adds its own block to Plan's pages:
 
-- **Each player's page:** whether chat mode is on (also a column in the players table), the language Allay talks to them in, their goals with progress, and how many reminders they have waiting.
-- **The server's “Plugins Overview”:** who pays for the model, how many players use chat mode, and a pie of chat mode on and off. With a subscription, its plan, the paid-until date, and how much of the limit is used, as a percentage.
+- **Each player's page:** whether chat mode is on (also a column in the players table), the language Allay talks to them in, their goals with progress, how many reminders they have waiting, and since 6.31 their questions by command (also a column), tokens read and written, and average and median answer times.
+- **The server's “Plugins Overview”:** who pays for the model, how many players use chat mode, a pie of chat mode on and off, and since 6.31 the same question, token, and answer time numbers for everyone. With a subscription, its plan, the paid-until date, and how much of the limit is used, as a percentage.
 
 Plan's labels are in English, since its panel is for admins. Allay never shows a key, a license, or prices there. Graphs and statistics need Plan 5.9 or newer.
+
+## WorldAPI
+
+With [WorldAPI](https://modrinth.com/plugin/worldapi) 3.4 or newer, Allay shares its numbers (since 6.31) at `/api/v1/extensions/allay/`. It keeps them in `usage.json`; erasing a player's data erases theirs.
+
+| Path | What it gives |
+|---|---|
+| `stats` | All-time questions, by command too (`ask`, `askall`, `askx`), answers, tokens read and written, average and median seconds from asking to the last word, and how many players asked |
+| `players` | Players by questions asked, each with the same numbers; `?limit=1..500` |
+| `players/{player}` | One player's numbers, by UUID or name |
+| `leaderboards/{board}` | `questions`, `input_tokens`, or `output_tokens`, shaped as WorldAPI's own leaderboards; `?limit=1..500` |
+
+Every path is public. Cost in US dollars shows only to tokens with `players:private`, also as the `cost` board. Each release carries `allay.json`, a Grafana dashboard over these paths: import it and pick an [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source whose URL is your WorldAPI's `/api/v1`.
+
+## bStats
+
+The plugin for Spigot and Paper reports to [bStats](https://bstats.org) (since 6.31): players' languages and how Allay picked them, hosted or byok and whose API, allay.chat or a backend of your own, and questions, tokens, cost, and answer times. `metrics: false` in `config.yml` or bStats' own `plugins/bStats/config.yml` turns it off. The mods don't report.
 
 ## Vanish plugins
 
