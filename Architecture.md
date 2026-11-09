@@ -31,7 +31,7 @@ A license made in a player's own game becomes Solo (Allay Server 6.12): it answe
 ## Rules the code keeps
 
 - **Spigot API only**, so one jar runs on Spigot and Paper. The exception is windows (the consent notice and the age question): Paper has its own dialog API instead of Spigot's, so `spigot/src/paper/` draws them there, compiled against paper-api and loaded only on Paper.
-- **Threads.** Bukkit calls happen on the server thread; network calls never do.
+- **Threads.** Bukkit calls happen on the server thread, and network calls never do.
 - **Privacy.** Tools see only the asker and the world around them. Other players reach the model only as the asker's locator bar shows them.
 - **Operator tools** are checked three times: the registry offers them only to operators, the backend client refuses them for anyone else, and the tool checks `isOp()` once more. Automation agents never get them.
 - **Chest changes** are planned in memory, checked, and written in one tick, or nothing moves.

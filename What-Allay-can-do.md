@@ -17,10 +17,10 @@ Allay answers by looking into the game through tools, instead of guessing. Each 
 
 One look covers whatever is under the crosshair:
 
-- a block and what it drops;
-- a container and its contents;
-- an enchanting table and its bookshelves;
-- a mob and the hits it takes;
+- a block and what it drops,
+- a container and its contents,
+- an enchanting table and its bookshelves,
+- a mob and the hits it takes,
 - a villager and its trades.
 
 ## It knows your things
@@ -40,7 +40,7 @@ Ask for the way to a death point, a village, a cherry grove, or a place Allay re
 - The trail lasts as long as you ask, or, when you don’t say, while you keep getting closer. It goes out once you arrive, and the compass goes back to normal.
 - When a trail goes out on the way, **[Continue the way]** under the note shows the rest without another question.
 - It comes in a dozen looks, from flames to hearts.
-- A boss bar shrinks as you get there. It shows an arrow that turns with your view, the blocks left, and how far up or down the spot lies, so you find the way even with the spot behind you or under your feet. It stays while Allay answers. Allay picks its color, or the server's `bar_color` does; a server can put the same line above the hotbar instead.
+- A boss bar shrinks as you get there. It shows an arrow that turns with your view, the blocks left, and how far up or down the spot lies, so you find the way even with the spot behind you or under your feet. It stays while Allay answers. Allay picks its color, or the server's `bar_color` does, and a server can put the same line above the hotbar instead.
 - `/allay cancel` hides it.
 
 **The way to another player** follows them as they run. Allay sees other players only as your locator bar shows them: a name, a distance, and a direction. Whoever hides from the bar by crouching, a pumpkin, or invisibility is hidden from Allay too.
@@ -85,7 +85,7 @@ Bigger builds come in parts. Ask to turn or move the draft, or to check it again
 
 - **Places:** “remember there's an arrow trader here” keeps a memory with the spot. Allay knows the dimension, so a bastion remembered in the Nether stays in the Nether, and finds places nearest first. Since 6.7 the backend keeps them with the rest of the player's memories (Allay Server 6.9). Since Allay Server 6.27 a place has a kind (a farm, a portal, a villager) and an area (“my farm, 20 by 20”), the places near you are always in Allay's mind, and memories get titles, tags, and pins.
 - **Goals:** “set a goal to collect 16 diamonds” shows a boss bar at the top of the screen. Up to 5 goals at once.
-- **Reminders:** “remind me in 5 minutes”, from 1 to 120 minutes. Up to 10 at once; a restart or leaving the server drops them.
+- **Reminders:** “remind me in 5 minutes”, from 1 to 120 minutes. Up to 10 at once. A restart or leaving the server drops them.
 - **A ping:** a sound and particles over you that everyone nearby sees and hears.
 
 ## Brewing, enchanting, and the anvil

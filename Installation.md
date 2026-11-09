@@ -4,7 +4,7 @@
 
 - Spigot or Paper 26.3, or a fork of them, like Purpur, for the plugin. Or Fabric 26.3 with [Fabric API](https://modrinth.com/mod/fabric-api), or NeoForge 26.3, for the mod, on a dedicated server or in your own game.
 - Java 25.
-- An Allay backend. Allay talks to `https://allay.chat` out of the box; you can also run your own [Allay Server](https://github.com/allay-ai/server).
+- An Allay backend. Allay talks to `https://allay.chat` out of the box. You can also run your own [Allay Server](https://github.com/allay-ai/server).
 - Optional on Spigot and Paper: [GriefPrevention](https://modrinth.com/plugin/griefprevention), [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi), and [Plan](https://modrinth.com/plugin/plan). On Fabric: [Flan](https://modrinth.com/mod/flan) or another claims mod behind Common Protection API, [Text Placeholder API](https://modrinth.com/mod/placeholder-api), [LuckPerms](https://modrinth.com/mod/luckperms), [Plan](https://modrinth.com/plugin/plan), and [Vanish](https://modrinth.com/mod/vanish). On NeoForge: [Flan](https://modrinth.com/mod/flan) or [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims), [Placeholder API NeoForge](https://modrinth.com/mod/placeholder-api-neoforge), [LuckPerms](https://modrinth.com/mod/luckperms), and [Vanishmod](https://modrinth.com/mod/vanishmod). See [Integrations](Integrations).
 
 Every release is on [GitHub](https://github.com/allay-ai/minecraft/releases/latest). The plugin for Paper is also on [Hangar](https://hangar.papermc.io/MairwunNx/AllayAI), and the plugin and both mods go on Modrinth as [Allay AI](https://modrinth.com/project/allay-ai) once its review there ends.
@@ -45,12 +45,12 @@ On its first start Allay writes `plugins/Allay/config.yml` and the texts in `plu
 
 ## Install a mod: Fabric or NeoForge
 
-The same Allay as a mod, with every tool, window, and automation agent the plugin has. Pick the jar for your loader; both behave alike.
+The same Allay as a mod, with every tool, window, and automation agent the plugin has. Pick the jar for your loader. Both behave alike.
 
 ### On a dedicated server
 
 - **Fabric 26.3:** put [`allay-fabric.jar`](https://github.com/allay-ai/minecraft/releases/latest/download/allay-fabric.jar) and [Fabric API](https://modrinth.com/mod/fabric-api) into `mods/`.
-- **NeoForge 26.3:** put [`allay-neoforge.jar`](https://github.com/allay-ai/minecraft/releases/latest/download/allay-neoforge.jar) into `mods/`; it needs nothing else.
+- **NeoForge 26.3:** put [`allay-neoforge.jar`](https://github.com/allay-ai/minecraft/releases/latest/download/allay-neoforge.jar) into `mods/`. It needs nothing else.
 
 Kotlin is inside Allay's jar, and players need nothing on their side. Restart the server.
 
@@ -120,7 +120,7 @@ Nothing to set up: `server.url` already points at `https://allay.chat`. You pay 
 
 Run [Allay Server](https://github.com/allay-ai/server) next to Minecraft, and there's no billing at all.
 
-1. Start Allay Server with `SELFHOSTED=1` and a `PLUGIN_TOKEN` of 24 characters or more, as its [self-hosting guide](https://github.com/allay-ai/server/wiki/Self-hosting-with-Docker) shows. Without `SELFHOSTED` the backend wants a license; without the token it answers no plugin.
+1. Start Allay Server with `SELFHOSTED=1` and a `PLUGIN_TOKEN` of 24 characters or more, as its [self-hosting guide](https://github.com/allay-ai/server/wiki/Self-hosting-with-Docker) shows. Without `SELFHOSTED` the backend wants a license, and without the token it answers no plugin.
 2. In `plugins/Allay/config.yml` (`config/allay/config.yml` with the mod), point `server.url` at it and put the same token in `server.token`. In the same compose file that's the service name and port:
    ```yaml
    server:

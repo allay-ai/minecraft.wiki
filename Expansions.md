@@ -6,7 +6,7 @@ Allay finds most things by itself. It reads the server's registries and recipes,
 
 ## What you get
 
-- **Tools.** The model calls `x_<your id>_<tool name>` with arguments from your schema; your code runs on the server thread and returns data, now or, for work on the network or a database, later from its own thread. A player sees a line “Asking Your Plugin” and your short summary under it.
+- **Tools.** The model calls `x_<your id>_<tool name>` with arguments from your schema. Your code runs on the server thread and returns data, now or, for work on the network or a database, later from its own thread. A player sees a line “Asking Your Plugin” and your short summary under it.
 - **Items and recipes.** Names in every language the game has, a description, and crafting, cooking, stonecutting, and brewing recipes. `search_items`, `get_recipes`, and `get_brewing_recipe` answer with them.
 - **Prompt lines.** Up to 2000 characters the model reads under “## Your Plugin's plugin prompt”: what your plugin adds and how to help players with it.
 
@@ -199,14 +199,14 @@ Allay reads your tools, items, and prompt when you register and on `/allay reloa
 
 | Part | What Allay takes |
 |---|---|
-| `name()` | 1–32 lower-case letters, digits, and underscores. The model sees `x_<id>_<name>`; your expansion's `id()` is 1–24 of the same |
+| `name()` | 1–32 lower-case letters, digits, and underscores. The model sees `x_<id>_<name>`, and your expansion's `id()` is 1–24 of the same |
 | `description()` | 1–1000 characters of English for the model: what it does, what the result holds, and when to call it. The model reads only this before it calls |
 | `parameters()` | A `Schema`: `Schema.arguments().string("can", "The can's id", true).integer("count", "How many, 1 to 64", false, 1, 64)`, with `number` and `string` bounds, `object` and `objects` (a list of objects, read back with `call.args().objects(…)`) since 1.1, or `Schema.json("{…}")` with a JSON Schema object, up to 4000 characters. `Schema.none()` for no arguments |
-| `access()` | `READ` (reads the game; the default), `OWN` (changes only the asker's own things), or `OPERATOR` (anything else; operators only) |
-| `permission()` | A permission the asker must also have, like `mana.allay`; where no permissions plugin or mod answers, everyone has it |
-| `offeredTo(asker)` | Whether to offer the tool to this asker now, beyond access and permission: only in your worlds, only while they hold your item. Asked on the server thread when a question starts and before each call; keep it quick. An exception counts as no. True by default; since 1.2 |
-| `inPublic()` | Whether the tool may run in a question everyone online reads (`/askall`); false by default |
-| `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language, at most 60 characters. Name things in the result in `call.asker().language()` (since 1.3), the language Allay answers in, like `ru_ru`; `locale()` is their game's, which may differ. Throw `ToolException("…")` with a short reason the model can act on. Return `ToolResult.later(stage)` for an answer that comes later (since 1.1, below) |
+| `access()` | `READ` (reads the game, the default), `OWN` (changes only the asker's own things), or `OPERATOR` (anything else, operators only) |
+| `permission()` | A permission the asker must also have, like `mana.allay`. Where no permissions plugin or mod answers, everyone has it |
+| `offeredTo(asker)` | Whether to offer the tool to this asker now, beyond access and permission: only in your worlds, only while they hold your item. Asked on the server thread when a question starts and before each call, so keep it quick. An exception counts as no. True by default. Since 1.2 |
+| `inPublic()` | Whether the tool may run in a question everyone online reads (`/askall`). False by default |
+| `run(call)` | Runs on the server thread. Return `ToolResult.of(map)` with strings, numbers, booleans, lists, and maps, and `.summary("…")`, a line under the tool in the asker's language, at most 60 characters. Name things in the result in `call.asker().language()` (since 1.3), the language Allay answers in, like `ru_ru`. `locale()` is their game's, which may differ. Throw `ToolException("…")` with a short reason the model can act on. Return `ToolResult.later(stage)` for an answer that comes later (since 1.1, below) |
 
 Keep results small: the model pays for every character on every step, and Allay cuts a result over 8000 characters. Use ids (`redbull:original`), absolute coordinates, and numbers rather than prose. Keep the call quick: it holds the server thread, and Allay gives up after `http.tool_timeout` seconds.
 
@@ -231,7 +231,7 @@ The arguments come as the model wrote them. `call.args()` answers null for a mis
 ### What Allay checks for you
 
 - A tool runs only inside a question, after the player agreed to Allay's notice, and only when the backend offered it in that question.
-- `OPERATOR` tools are offered to operators only and checked again before each call; automation agents never get them. Only `READ` tools run in `/askx`, and none run for the console or an automation agent.
+- `OPERATOR` tools are offered to operators only and checked again before each call, and automation agents never get them. Only `READ` tools run in `/askx`, and none run for the console or an automation agent.
 - Your `permission()` and `offeredTo(asker)` are checked before the tool is offered and again before it runs.
 - An exception other than `ToolException` reaches the model as “failed”, and the server's log names your tool.
 

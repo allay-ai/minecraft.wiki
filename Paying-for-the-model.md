@@ -27,7 +27,7 @@ On `allay.chat` your own key costs nothing extra, up to 20 questions a minute an
 
 The backend answers on its own key and models, and you pay in Telegram Stars.
 
-1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a **[Pay in Telegram]** button; the console gets the plain link. The link works once and for 24 hours.
+1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a **[Pay in Telegram]** button, and the console gets the plain link. The link works once and for 24 hours.
 2. Pick a plan in the bot and pay with Stars:
 
    | Plan | Stars | Period |

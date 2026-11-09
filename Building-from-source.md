@@ -13,7 +13,7 @@ You need JDK 25, and Gradle downloads it when it's missing.
    ```
 3. Take the plugin from `spigot/build/libs/allay-spigot-dev.jar`, the Fabric mod from `fabric/build/libs/allay-fabric-dev.jar`, and the NeoForge mod from `neoforge/build/libs/allay-neoforge-dev.jar`. Every dependency is inside each, relocated under `chat.allay.libs`.
 
-Nothing in the repository holds the version. Local builds are `dev`, CI builds on `master` and pull requests are `dev-<sha>`, and releases pass `-PreleaseVersion=X.Y.Z`. NeoForge wants a number, so its jar says `0.0.0-dev` where the others say `dev`; Allay itself still calls it `dev`.
+Nothing in the repository holds the version. Local builds are `dev`, CI builds on `master` and pull requests are `dev-<sha>`, and releases pass `-PreleaseVersion=X.Y.Z`. NeoForge wants a number, so its jar says `0.0.0-dev` where the others say `dev`, though Allay itself still calls it `dev`.
 
 ## Check it on a real server
 
@@ -42,7 +42,7 @@ python3 -I .claude/scripts/neoforge_smoke.py --game 26.3 --mod neoforge/build/li
   --expect "Allay dev is on" --command "allay status"
 ```
 
-`./gradlew :fabric:runClientGameTest` and `./gradlew :neoforge:runClientGameTest` open a game window, create a singleplayer world, and check Allay there; `./gradlew :fabric:runClient` and `./gradlew :neoforge:runClient` open the game to try it by hand.
+`./gradlew :fabric:runClientGameTest` and `./gradlew :neoforge:runClientGameTest` open a game window, create a singleplayer world, and check Allay there. `./gradlew :fabric:runClient` and `./gradlew :neoforge:runClient` open the game to try it by hand.
 
 A real question needs a backend and a player: point `server.url` at a backend and ask `/ask` once.
 

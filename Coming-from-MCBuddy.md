@@ -16,6 +16,6 @@ Allay is MCBuddy under a new name, from 4.0.0 on. Allay 6.7 no longer moves MCBu
 
 ## What follows the new name
 
-- Texts you left as they were: the backend's address (mcbuddy.ru is gone; it's allay.chat now), the book author, the default sounds, and the lines of `lang/` you never changed.
+- Texts you left as they were: the backend's address (allay.chat now, since mcbuddy.ru is gone), the book author, the default sounds, and the lines of `lang/` you never changed.
 - Lines you changed stay yours, with MCBuddy and `/buddy` renamed.
 - `/buddy` is `/allay` now, with the same subcommands and window.
