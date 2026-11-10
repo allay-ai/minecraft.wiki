@@ -8,6 +8,7 @@
 - [Asking Allay](Asking-Allay)
 - [What Allay can do](What-Allay-can-do)
 - [Automation agents](Automation-agents)
+- [Builds](Builds)
 - [Commands and permissions](Commands-and-permissions)
 - [Configuration](Configuration)
 - [Languages](Languages)

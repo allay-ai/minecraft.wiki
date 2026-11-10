@@ -124,6 +124,15 @@ Times are in seconds.
 | `automation.pause_distance` | `64` | It pauses while its player is farther than this from where it started |
 | `automation.line_of_sight` | `true` | Furnaces, stands, and tables must be in plain sight, from where you stand or a step aside (up to 2 blocks, around a pillar) |
 
+## Builds
+
+| Key | Default | What it sets |
+|---|---|---|
+| `building.enabled` | `true` | `false`: no [builds](Builds) at all |
+| `building.keep_minutes` | `30` | A downloaded build stays in memory this long after its last use (1–240) |
+| `building.tiers` | `default` only | Tier → `max_blocks`, `max_size`, `blocks_per_second`, `pause_distance`, `park_hours`, given by `allay.build.<tier>`. [Builds](Builds#for-server-owners) explains each |
+| `tools.enabled.build`, `tools.enabled.construct` | `true` | The preview, and the builder's own tool |
+
 ## Spending
 
 | Key | Default | What it sets |

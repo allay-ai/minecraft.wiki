@@ -65,6 +65,10 @@ Say how the rest should lie: “iron first”, “food in the last row”, “bu
 
 Ask Allay to remember the layout, and next time “sort my inventory” is enough. **[Put back]** under the answer undoes a sort for 5 minutes.
 
+## It builds
+
+“Find me a modern villa” searches Allay's catalog of real builds by their authors and shows one in front of you as a preview only you see. Move it, turn it, swap its materials, see what it takes, and say “build it”: the builder places it from your blocks and waits for what's short. [Builds](Builds) has the details.
+
 ## It debugs redstone
 
 “Why doesn't my door open?” reads the machine you look at: dust power, repeater delays, comparators, pistons, torches. The game's rules point at the fault, like dust running past the door, a burned-out torch, or a jammed piston, and red marks show where. Only in places you may build.

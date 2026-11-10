@@ -51,6 +51,9 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 | `allay.chat` | everyone | Chat mode and its tip |
 | `allay.automation` | everyone | [Automation agents](Automation-agents) at all |
 | `allay.automation.chests`, `.furnaces`, `.brewing`, `.crafting` | everyone | Each kind of agent, which also needs `allay.automation` |
+| `allay.build` | everyone | [Builds](Builds): the preview and the builder |
+| `allay.build.<tier>` | nobody | A tier of `building.tiers`, the first one held in the file's order |
+| `allay.build.unlimited` | operators | Builds past every tier's size limits |
 | `allay.askx` | operators | `/askx` and `!` in chat mode |
 | `allay.askall.nocooldown` | operators | Asking everyone without the cooldown |
 | `allay.reload` | operators | `/allay reload` |
