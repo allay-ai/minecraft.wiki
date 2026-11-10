@@ -9,7 +9,19 @@ Automation agents do the chores at your base. Ask in chat, like “sort my chest
 3. **It waits for free.** Furnaces and brewing stands take time. An agent sleeps until they're done, and sleeping costs nothing.
 4. **It ends with a report.** Labels over chests show what went where.
 
-An agent stays near you: it pauses while you're more than 64 blocks from where it started. Each player runs up to 2 agents at once, each for at most 30 minutes.
+An agent stays near you: it pauses while you're more than 64 blocks from where it started. Each player runs up to 2 agents at once, each working for at most 30 minutes. Pauses, waits for your items, and restarts don't count toward that.
+
+### Leaving and restarts
+
+Since 6.35 an agent doesn't end when you leave or the server restarts (with Allay Server 6.31 or newer). It goes to Allay's server as it is, and comes back when you join again: “back to work.” Furnaces and stands keep going on their own meanwhile, and the agent counts what they made while it was away. It takes back what it set aside, and finishes or carries on from there. When the Allay server itself is out of reach, an agent doesn't stop either: it says so once and goes on when the server is back, for up to `automation.park_hours`.
+
+### Waiting for your items
+
+When the job needs something only you can get, something mined, found, farmed, or traded, the agent says what and how many, and asks whether to wait. Say yes, and go get it: while it waits it holds none of your 2 agent slots, its time stands still, and you may go far from the base and start other agents. It reminds you every 10 minutes what's still missing. Bring it to the base, into your inventory or a chest there, and the agent carries on by itself. “Don't wait” or “take stone bricks instead of cobblestone” works at any time, and **[Stop]** under its line or `/allay cancel` stops it. After 24 hours (`automation.park_hours`) it gives up.
+
+### Where agents take from
+
+From your inventory and the chests around that you may open. Since 6.35 not from your ender chest until you allow it: the agent asks first. “Take only from these chests” makes it ask you to click them, and then it uses only those. Helpers take from the same.
 
 ### Helper agents
 
@@ -80,7 +92,7 @@ Taking the bottles out of a stand mid-brew stops the agent.
 - One request crafts the whole order, up to a full inventory, at once: crafting is instant, so the agent never waits between crafts (since 6.21).
 - Fireworks to your description: colors, shapes (small or large ball, star, creeper face, burst), fades, trails, crackle, and how high they fly, from your paper, gunpowder, dyes, and the shape items (since 6.21).
 - A recipe that takes its own result works: one netherite upgrade template and 7 diamonds make two (since 6.21).
-- Ingredients come from your inventory, the ender chest when one stands near, and the chests around, with the bundles in each of them (since 6.21 in the ender chest and chests too), never from inside shulker boxes. When something you lack waits in your ender chest with none near, the agent asks you to stand by one. Only server recipes count, and only plain ingredients, or a plugin's own items where its recipe asks for them. Nothing comes from nowhere.
+- Ingredients come from your inventory, the ender chest when you allowed it and one stands near, and the chests around, with the bundles in each of them (since 6.21 in the ender chest and chests too), never from inside shulker boxes. When something you lack waits in your ender chest, the agent asks whether it may use it, or asks you to stand by one. Only server recipes count, and only plain ingredients, or a plugin's own items where its recipe asks for them. Nothing comes from nowhere.
 - Plugins', mods', and data packs' items craft by their ids from their own recipes, such as Red Bull's empty can (`redbull:empty_can`) or a whole can, its parts made on the way (since 6.18).
 - Water bottles fill from glass bottles at water or a cauldron within 8 blocks, a level a bottle, as in the game. Glass bottles are crafted from glass when there are none. A recipe that wants a water bottle gets one the same way (since 6.18).
 - What's left over goes back.

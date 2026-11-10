@@ -115,9 +115,11 @@ Times are in seconds.
 | `automation.chests.max` | `64` | Chests one agent may take at once (1–256) |
 | `automation.chests.undo_minutes` | `5` | How long **[Put back]** works |
 | `automation.max_tasks` | `2` | Agents one player may run at once, helpers included (1–8, above 4 needs Allay Server 6.22) |
-| `automation.max_minutes` | `30` | An agent stops after this long |
+| `automation.max_minutes` | `30` | An agent stops after working this long. Since 6.35 pauses, waits for items, and restarts don't count |
 | `automation.max_wakes` | `40` | Requests to the model one agent may make, which bounds its cost |
 | `automation.max_wait_seconds` | `600` | The longest an agent sleeps before it looks again (10–3600 seconds, above 600 needs Allay Server 6.22). An agent never sleeps less than 10 seconds |
+| `automation.remind_minutes` | `10` | How often an agent waiting for items tells its player what's still missing (1–120). Since 6.35 |
+| `automation.park_hours` | `24` | How long an agent waits for items, or for a lost Allay server, before it gives up (1–168). Since 6.35 |
 | `automation.radius` | `32` | How far its furnaces, stands, tables, and chests may be (4–52) |
 | `automation.pause_distance` | `64` | It pauses while its player is farther than this from where it started |
 | `automation.line_of_sight` | `true` | Furnaces, stands, and tables must be in plain sight, from where you stand or a step aside (up to 2 blocks, around a pillar) |
