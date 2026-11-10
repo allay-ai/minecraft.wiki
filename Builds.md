@@ -37,6 +37,7 @@ Say “build it”, and the builder takes over: an automation agent that places 
 - **Clearing the site.** First it clears the box of the world's own ground, stone, plants, and trees, top down, so nothing falls into a hole. A tree goes whole, its leaves too. What drops goes to your inventory, then the chests it builds from, then at your feet. Under the build's own lot the world's ground stays.
 - **As the game would.** Fences, panes, bars, and walls join what stands beside them, stairs turn into corners, and doors come whole, as when you place them yourself, even where an older schematic didn't save it.
 - **Spots in the way.** What a player built stays: the builder leaves the spot and goes on. At the end it tells you where those spots are, and builds them once you cleared them.
+- **The bar on top** shows how far it got, in percent and blocks.
 - **While you're away,** it pauses. When you leave the game or the server restarts, it comes back with you and goes on where it stood.
 
 Tell the agent what you want on the way: “pause”, “go on”, “leave out the glass”, “spruce instead of oak from here”. `/allay cancel` stops it: what it placed and what it took stay.
@@ -44,6 +45,8 @@ Tell the agent what you want on the way: “pause”, “go on”, “leave out 
 One builder per player at a time, beside your other agents.
 
 ## For server owners
+
+Builds are off until you turn them on with `building.enabled: true` in `config.yml`. While they're off, Allay offers none of their tools, and a player who asks hears where they're turned on. On, they add about 1 300 tokens to each question of a player who may build: the catalog's search, the preview tool, and how to use them. The builder's agent carries its own 800 or so on each of its wakes.
 
 `building` in `config.yml` sets limits by tier, given by the permission `allay.build.<tier>`:
 
