@@ -60,6 +60,6 @@ When you ask for detail, Allay may write a long answer as a book. **[Take the bo
 
 ## Your time zone
 
-Allay sees your date and time with every question. Everyone starts in `time.zone` from the config. Tell Allay where you are (“I'm in Berlin”), or pick it in the `/allay` window, and it remembers.
+Allay sees your date and time with every question. Until you pick yours, it takes your country's (by the address you play from; the capital's in a country of many zones), or `time.zone` from the config when it can't tell. Click the clock in the `/allay` window: it shows your country's zones with the time in each, and every other country a click away. Or tell Allay where you are (“I'm in Yekaterinburg”). Automatic in that window goes back to your country's zone.
 
 **Next:** [What Allay can do](What-Allay-can-do)
