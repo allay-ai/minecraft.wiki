@@ -1,5 +1,7 @@
 # Automation agents
 
+Where they stand among Allay's agents: [Agent hierarchy](Agent-hierarchy).
+
 Automation agents do the chores at your base. Ask in chat, like “sort my chests by category” or “smelt all my raw gold evenly”, and Allay hands the job to an agent that works in the background while you keep playing.
 
 ## How an agent works

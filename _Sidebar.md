@@ -19,6 +19,7 @@
 
 - [Building from source](Building-from-source)
 - [Architecture](Architecture)
+- [Agent hierarchy](Agent-hierarchy)
 - [Releasing](Releasing)
 - [Development](Development)
 - [Expansions](Expansions)
