@@ -46,9 +46,11 @@ Times are in seconds.
 
 | Key | Default | What it sets |
 |---|---|---|
-| `http.call_timeout` | `300` | The whole question, from asking to the last word |
+| `http.call_timeout` | `300` | One connection of a question. With Allay Server 6.31 or newer a longer answer reads on in the next connection |
 | `http.connect_timeout`, `read_timeout`, `write_timeout` | `10`, `300`, `10` | Connection timeouts |
 | `http.tool_timeout` | `10` | How long a game tool may run before Allay gets an error |
+| `http.reconnect_seconds` | `240` | How long a question waits for a lost backend before the player hears it's unreachable, 30–600. Allay reconnects every 1, 2, 4, 8, then 15 seconds, and each answer it gets starts the wait over. Since 6.35 |
+| `http.stream_idle_seconds` | `60` | An answer's stream silent this long counts as dropped and reconnects, 20–600. Keep it above the backend's `SSE_PING_MS` (15 s). Since 6.35 |
 | `http.max_idle_connections`, `keep_alive_duration`, `max_requests_per_host` | `5`, `300`, `5` | The connection pool |
 | `http.follow_redirects`, `retry_on_connection_failure`, `compression_enabled` | `true` | Client behavior |
 | `http.logging` | `false` | Log each request's method, URL, and status, never the body |
