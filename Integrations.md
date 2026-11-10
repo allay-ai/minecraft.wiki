@@ -7,7 +7,7 @@ Allay works alone. Each plugin or mod below is optional. With it installed, Alla
 With [GriefPrevention](https://modrinth.com/plugin/griefprevention), Allay respects claims:
 
 - **Containers** reach Allay, glow, and take part in automation only when the asker could open them: outside a claim, or with container trust in it.
-- **Redstone and drafts** read the world only where the asker may build: outside claims, or with build trust.
+- **Redstone** is read only where the asker may build: outside claims, or with build trust.
 
 Without GriefPrevention, every container counts. Either way, an unopened structure chest never does, since Paper's anti-xray hides it.
 
@@ -66,7 +66,7 @@ Their `/askall` or `?` question stays private, with a line telling them why: eve
 
 The mod works with these mods, each optional:
 
-- **Claims: [Flan](https://modrinth.com/mod/flan), [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims), and any claims mod behind [Common Protection API](https://github.com/Patbox/common-protection-api)**, like GOML. They play GriefPrevention's part: containers need the right to open containers in a claim, redstone and drafts the right to build. On a dedicated server the game's spawn protection counts for building too. [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims) counts the same way, through its own check of a hand on the block. Without one, nothing is claimed, and an unopened structure chest still stays closed.
+- **Claims: [Flan](https://modrinth.com/mod/flan), [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims), and any claims mod behind [Common Protection API](https://github.com/Patbox/common-protection-api)**, like GOML. They play GriefPrevention's part: containers need the right to open containers in a claim, redstone the right to build. On a dedicated server the game's spawn protection counts for building too. [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims) counts the same way, through its own check of a hand on the block. Without one, nothing is claimed, and an unopened structure chest still stays closed.
 - **[Text Placeholder API](https://modrinth.com/mod/placeholder-api)** plays PlaceholderAPI's part. Allay adds `%allay:chat_mode%`, `%allay:thinking%`, `%allay:goals%`, and `%allay:language%`, with the same values, chat mode and thinking as `yes` or `no`. `{papi:…}` in `lang/` takes Text Placeholder API's ids, like `{papi:player:name}`. A name without a colon reads its first `_` as one, so `{papi:player_name}` works too.
 - **[Plan](https://modrinth.com/plugin/plan)** for Fabric shows the same block as on Bukkit.
 - **[LuckPerms](https://modrinth.com/mod/luckperms)**, or any mod behind fabric-permissions-api, gives Allay's permissions as on Bukkit. Without one, operators (level 2) get everything and everyone else what the plugin gives by default. The owner of a singleplayer world also links and reloads.

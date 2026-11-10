@@ -65,18 +65,6 @@ Say how the rest should lie: “iron first”, “food in the last row”, “bu
 
 Ask Allay to remember the layout, and next time “sort my inventory” is enough. **[Put back]** under the answer undoes a sort for 5 minutes.
 
-## Drafts of builds (experimental)
-
-Drafts are off by default: they cost many tokens and often come out wrong. Turn on `tools.enabled.show_draft` to try them.
-
-“How do I build a small oak house?” or “draw me a sugar cane farm” puts the build in front of you as glowing ghosts, layer by layer, up to 20×15×20.
-
-1. Each block you place goes out.
-2. A wrong block turns red and says what belongs there.
-3. When a layer is done, the next lights up. A bar counts.
-
-Bigger builds come in parts. Ask to turn or move the draft, or to check it against what you built. Drafts work only where you may build.
-
 ## It debugs redstone
 
 “Why doesn't my door open?” reads the machine you look at: dust power, repeater delays, comparators, pistons, torches. The game's rules point at the fault, like dust running past the door, a burned-out torch, or a jammed piston, and red marks show where. Only in places you may build.

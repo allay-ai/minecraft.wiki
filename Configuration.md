@@ -74,7 +74,7 @@ Times are in seconds.
 
 | Key | Default | What it sets |
 |---|---|---|
-| `tools.enabled.<tool>` | `true` (`show_draft`: `false`) | Switches a tool off. A switched-off tool is never offered to Allay. The config file lists every tool with a line on what it does |
+| `tools.enabled.<tool>` | `true` | Switches a tool off. A switched-off tool is never offered to Allay. The config file lists every tool with a line on what it does |
 | `tools.operator.enabled` | `true` | `false`: Allay changes nothing, even for operators |
 | `tools.operator.<tool>` | `true` | `give_item`, `teleport`, `set_gamemode`, `heal`, `apply_effect`, `set_time`, `set_weather`, for operators only |
 | `tools.reminders.max_pending` | `10` | Reminders one player can have waiting |

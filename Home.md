@@ -6,7 +6,7 @@ Allay is an AI helper for Spigot and Paper servers. Players ask it with `/ask` o
 2. [Paying for the model](Paying-for-the-model): your own key, a subscription, or your own backend, and limits per player.
 3. [First steps](First-steps): the first question and what to check.
 4. [Asking Allay](Asking-Allay): `/ask`, `/askall`, `/askx`, chat mode, buttons, memory.
-5. [What Allay can do](What-Allay-can-do): seeing, finding, marks, the way, sorting, drafts, redstone, places and goals.
+5. [What Allay can do](What-Allay-can-do): seeing, finding, marks, the way, sorting, redstone, places and goals.
 6. [Automation agents](Automation-agents): chests, furnaces, brewing, crafting, and helper agents.
 7. [Commands and permissions](Commands-and-permissions)
 8. [Configuration](Configuration): every key of `config.yml`.
