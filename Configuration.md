@@ -152,7 +152,7 @@ Times are in seconds.
 | `privacy.consent` | `true` | Before a player's first question, Allay shows what it sends and keeps and asks them to agree, in a window with buttons (since 6.8, in chat before). Nothing about them reaches the backend before they do. The backend keeps the answer (Allay Server 6.1 and newer. An older one can't, and Allay asks nobody). `false` works only with a backend of your own (`server.token`): allay.chat's players always get the notice, and the age question where the law sets an age of consent |
 | `privacy.policy_url` | empty | The privacy policy the notice links to. Empty: allay.chat's, or no link with `server.token` (a backend of your own) |
 | `askall.cooldown_seconds` | `30` | How long a player waits between two public questions |
-| `time.zone` | `Europe/Moscow` | The players' default IANA time zone. Each can tell Allay theirs |
+| `time.zone` | `auto` | The players' time zone until they tell Allay theirs: `auto` is the server machine's own (since 6.37; `Europe/Moscow` before), or an IANA zone like `Europe/Berlin` |
 | `metrics` | `true` | `false` turns off bStats on Spigot and Paper at the next start (since 6.31). See [Integrations](Integrations#bstats) |
 | `blocked_commands` | `ban`, `op`, `stop`, `reload`… | Commands `/askx` and command buttons never run, whatever the request. `search_commands` shows them with `may_run: false` |
 
