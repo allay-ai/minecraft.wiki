@@ -34,7 +34,9 @@ Say “build it”, and the builder takes over: an automation agent that places 
 - **Water and lava.** Water sources and waterlogged blocks need a water bucket at hand, which the builder keeps. A lava source takes a lava bucket, and the empty bucket comes back to you.
 - **Tools.** Farmland takes a hoe's use and a path a shovel's, from the worst tool you have and the most worn one first.
 - **In creative,** it takes nothing.
-- **Spots in the way.** Where something of the world stands, the builder leaves the spot and goes on. At the end it tells you where those spots are, and builds them once you cleared them.
+- **Clearing the site.** First it clears the box of the world's own ground, stone, plants, and trees, top down, so nothing falls into a hole. A tree goes whole, its leaves too. What drops goes to your inventory, then the chests it builds from, then at your feet. Under the build's own lot the world's ground stays.
+- **As the game would.** Fences, panes, bars, and walls join what stands beside them, stairs turn into corners, and doors come whole, as when you place them yourself, even where an older schematic didn't save it.
+- **Spots in the way.** What a player built stays: the builder leaves the spot and goes on. At the end it tells you where those spots are, and builds them once you cleared them.
 - **While you're away,** it pauses. When you leave the game or the server restarts, it comes back with you and goes on where it stood.
 
 Tell the agent what you want on the way: “pause”, “go on”, “leave out the glass”, “spruce instead of oak from here”. `/allay cancel` stops it: what it placed and what it took stay.
