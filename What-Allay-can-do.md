@@ -86,7 +86,7 @@ Allay reads the server's chat of the last 72 hours (since 6.38, with Allay Serve
 
 - “What did he just write?”, “translate what Steve said”, “what were they talking about while I was away?”
 - “Who swore the most today, and how many times?”, “is this player aggressive?”, “is what he offers a scam?”: Allay counts or reads the lines and says what it bases its view on.
-- “Tell him I have no diamonds”: Allay writes the reply in the language of his message and adds a **Reply** button. A private message gets a private reply. “Send it” or “write to him” sends it at once.
+- “Tell him I have no diamonds”: Allay writes the reply in the language of his message and adds a **Reply** button. A private message gets a private reply. “Send it” or “write to him” sends it at once, as several lines when it's longer than the game's 256 characters. It goes out as if you typed it, so the server's mutes and chat filters count: a muted player can't talk through Allay.
 
 Each player reads the public chat, the local lines they saw, and their own private messages, never anyone else's, and an answer everyone sees reads the public chat only. The backend keeps the lines sealed for 72 hours. Players learn about it from `/allay privacy`. `tools.enabled.chat_history: false` turns it off, and `/allay chathistory reset` erases what's kept.
 
