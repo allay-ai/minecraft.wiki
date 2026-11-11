@@ -40,6 +40,7 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 | `/allay locale [player]` | `allay.admin` | Which language a player reads Allay in, and why: their IP's country, their game's language, or the default |
 | `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: a link to everything Allay keeps about them, good for 24 hours and shown only to you, to hand to them (Allay 6.7 with Allay Server 6.9, before it a file in `exports/`) |
 | `/allay privacy erase <player\|uuid>` | `allay.admin` | For a player who asks to be forgotten: erases it all, as their own `/allay privacy erase` does. Only players this server has seen, or a UUID |
+| `/allay chathistory reset` | `allay.admin` | Erases everything Allay keeps of this server's chat for the chat history, the last 72 hours of every player, after `confirm`. The chat itself stays. Allay 6.38 with Allay Server 6.34 |
 | `/allay init` | `allay.admin` | On a self-hosted backend (Allay Server 5.7+), a one-time link to its web admin panel, where you create the first account. Once the panel has one (Allay Server 5.10+), a link that sets a new password for a forgotten one. Either link works once, for 30 minutes, and goes only to you |
 
 ## Permissions

@@ -80,6 +80,16 @@ Ask Allay to remember the layout, and next time “sort my inventory” is enoug
 - **Reminders:** “remind me in 5 minutes”, from 1 to 120 minutes. Up to 10 at once. A restart or leaving the server drops them.
 - **A ping:** a sound and particles over you that everyone nearby sees and hears.
 
+## The server's chat
+
+Allay reads the server's chat of the last 72 hours (since 6.38, with Allay Server 6.34), so you can ask about it:
+
+- “What did he just write?”, “translate what Steve said”, “what were they talking about while I was away?”
+- “Who swore the most today, and how many times?”, “is this player aggressive?”, “is what he offers a scam?”: Allay counts or reads the lines and says what it bases its view on.
+- “Tell him I have no diamonds”: Allay writes the reply in the language of his message and adds a **Reply** button. A private message gets a private reply. “Send it” or “write to him” sends it at once.
+
+Each player reads the public chat, the local lines they saw, and their own private messages, never anyone else's, and an answer everyone sees reads the public chat only. The backend keeps the lines sealed for 72 hours. Players learn about it from `/allay privacy`. `tools.enabled.chat_history: false` turns it off, and `/allay chathistory reset` erases what's kept.
+
 ## Brewing, enchanting, and the anvil
 
 Allay reads potions from the server's brewing recipes, the game's, data packs', and mods' alike, checks what you have for brewing, and plans the anvil with the books and items you really have, for the item you name or the one your books improve, wherever it lies: no need to take it in hand. The windows under the answer show it step by step. See [Asking Allay](Asking-Allay#buttons-and-windows). To have the brewing or the anvil done for you, ask an [automation agent](Automation-agents).

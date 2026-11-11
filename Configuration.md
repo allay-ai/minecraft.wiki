@@ -92,6 +92,11 @@ Times are in seconds.
 | `tools.locate_biome_radius` | `2048` | The biome search radius in blocks (64–6400). It runs on the main thread |
 | `tools.villager_radius` | `32` | How far to look for villagers (8–64) |
 | `tools.locate_structure_radius` | `64` | The structure search radius in chunks. It runs on the main thread, so keep it small |
+| `tools.enabled.chat_history` | `true` | The [chat history](What-Allay-can-do#the-servers-chat): Allay keeps the server's chat on its backend for 72 hours, sealed, so players can ask what someone wrote. `false` sends nothing and Allay doesn't see the chat. Since 6.38 |
+| `tools.enabled.send_message` | `true` | Allay sends a line to the chat or a private message for a player who asks it to. Since 6.38 |
+| `tools.chat_history.private_commands` | `[msg, tell, w, whisper, m, pm, dm, t, emsg, etell, ewhisper, message]` | Commands that send a private message, the player's name first: they go into the chat history as private messages. `[]` keeps them out |
+| `tools.chat_history.reply_commands` | `[r, reply, er, ereply]` | Commands that answer the last private message |
+| `tools.chat_history.whisper_command` | `msg` | What Allay runs as the player to send a private message: `<command> <player> <text>`, so Essentials or another chat plugin formats it as usual |
 | `tools.server.hidden_plugins` | `[]` | Plugins or mods `get_server` and `search_commands` leave out, by name or mod id, such as an anti-cheat: their commands never reach Allay, and `/askx` treats them as unknown |
 
 `scan_nearby_containers`, `find_item`, `look_at`, and `show_marks` see only containers the player could open. See [Integrations](Integrations#griefprevention).
