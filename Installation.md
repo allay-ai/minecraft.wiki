@@ -132,4 +132,14 @@ Run [Allay Server](https://github.com/allay-ai/server) next to Minecraft, and th
 
 `/allay status` then says the backend is self-hosted, and nobody needs to pay or link anything.
 
+## After an update
+
+Replace the jar and restart: your `config.yml`, `lang/`, and `license.key` stay. Since 6.39 Allay then tells you what the update brought.
+
+- **The log** gets one line at the first start of a new version, like `Allay 6.39.0: 1 new feature – https://github.com/allay-ai/minecraft/releases/tag/v6.39.0`.
+- **Operators** see a short message once, at their next join: how many new features, improvements, and fixes, up to three main points in their language, and **[Full list]**, every change on GitHub. Whoever skipped versions gets them in one message. In singleplayer and a LAN world, the world's owner sees it.
+- **[Don't show again]** stops it for you, `ui.whats_new: false` in `config.yml` for everyone, and `allay.notify.updates` decides who gets it.
+
+A fresh install says nothing. Allay remembers the version in `whats-new.json`, and who saw which version in `whats-new.bin`, sealed like the other files about players.
+
 **Next:** [Paying for the model](Paying-for-the-model)

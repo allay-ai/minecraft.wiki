@@ -2,7 +2,7 @@
 
 Releases come from the “Release” workflow on GitHub, run by hand or by the weekly autopilot.
 
-1. **Write the notes.** Add a “## X.Y.Z” section to `CHANGELOG.md` and push. Patch for fixes, minor for features, major for breaking changes.
+1. **Write the notes.** Add a “## X.Y.Z” section to `CHANGELOG.md` and push. Patch for fixes, minor for features, major for breaking changes. Since 6.37.0 its points go under “### New”, “### Improved”, “### Fixed”, and “### Updated” (dependencies), and a version with any of the first three gets one to three short points for players in each of `whats-new/en.md`, `ru.md`, `es.md`, `pt.md`, and `de.md`: they make the message operators get after an update ([Installation](Installation#after-an-update)). The build checks both and fails on a slip, so a release can't go out without them.
 2. **Run the workflow:**
    ```shell
    gh workflow run release.yml -R allay-ai/minecraft -f version=X.Y.Z
