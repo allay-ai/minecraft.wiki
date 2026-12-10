@@ -140,6 +140,8 @@ Replace the jar and restart: your `config.yml`, `lang/`, and `license.key` stay.
 - **Operators** see a short message once, at their next join: how many new features, improvements, and fixes, up to three main points in their language, and **[Full list]**, every change on GitHub. Whoever skipped versions gets them in one message. In singleplayer and a LAN world, the world's owner sees it.
 - **[Don't show again]** stops it for you, `ui.whats_new: false` in `config.yml` for everyone, and `allay.notify.updates` decides who gets it.
 
-A fresh install says nothing. Allay remembers the version in `whats-new.json`, and who saw which version in `whats-new.bin`, sealed like the other files about players.
+Allay also tells you when a newer version is out. At start and every 12 hours it reads the newest release's `whats-new.json` from GitHub, off the server thread. A newer version gets one line in the log, like `Allay 6.40.0 is out, this server runs 6.39.0: 2 new features – …`, and the same operators hear of it once at their next join: what every version since yours adds up to, its main points, and **[Download]**. With an unpinned jar in Docker, a restart is all it takes. A network error or a firewall says nothing. GitHub sees your server's address, so `releases.check: false` turns the request off, and `releases.url` takes a mirror of the file for a server without GitHub.
+
+A fresh install says nothing. Allay remembers the version in `whats-new.json`, and who saw which version or heard of which release in `whats-new.bin`, sealed like the other files about players.
 
 **Next:** [Paying for the model](Paying-for-the-model)

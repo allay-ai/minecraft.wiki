@@ -151,6 +151,13 @@ Times are in seconds.
 
 [Paying for the model](Paying-for-the-model#limits-per-player) explains the split.
 
+## Newer releases
+
+| Key | Default | What it sets |
+|---|---|---|
+| `releases.check` | `true` | At start and every 12 hours, read the newest release's `whats-new.json` from GitHub and tell the log and `allay.notify.updates` players when a newer Allay is out (Allay 6.39). GitHub sees the server's address. `false` never asks. See [Installation](Installation#after-an-update) |
+| `releases.url` | `https://github.com/allay-ai/minecraft/releases/latest/download/whats-new.json` | Where to read it: a mirror of the same file works |
+
 ## Everything else
 
 | Key | Default | What it sets |
