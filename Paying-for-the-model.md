@@ -42,7 +42,7 @@ When the trial is spent or over, players read that it ended, and admins get **[S
    |---|---|---|
    | Week | 150 ⭐ | 7 days |
    | Month | 500 ⭐ | 30 days, renews by itself |
-   | Year | 10 000 ⭐ | 365 days, the limit refills every 30 days |
+   | Year | 5000 ⭐ | 365 days for the price of 10 months: the whole year's limit from day one, up to two months' worth in each 30 days |
 
 3. Run `/allay status`. It shows the plan, the date it's paid until, and a bar of how much of this period's limit is used.
 
@@ -74,7 +74,7 @@ With the Fabric or NeoForge mod in your own game, a singleplayer world or a LAN 
 |---|---|---|---|
 | Solo week | 50 ⭐ | 7 days | $0.25 |
 | Solo month | 150 ⭐ | 30 days, renews by itself | $1 |
-| Solo year | 3000 ⭐ | 365 days | $2 every 30 days |
+| Solo year | 1500 ⭐ | 365 days | $12 for the year, up to $2 in each 30 days |
 
 The license lives in `config/allay/license.key` of your game, so every world uses it. Whoever pays can hand it to another player in the bot's `/status` once every 30 days. Another player in your LAN world gets a note that the license is taken.
 
