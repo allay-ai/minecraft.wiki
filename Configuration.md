@@ -68,6 +68,7 @@ Times are in seconds.
 | `ui.chat_status.enabled` | `false` | Also say “asking the assistant…” in chat |
 | `ui.book_author` | `Allay` | The author of the books Allay writes |
 | `ui.whats_new` | `true` | After an update, players with `allay.notify.updates` see what's new once, at their next join (Allay 6.39). `false` turns it off for everyone. The log's line at the first start stays. See [Installation](Installation#after-an-update) |
+| `ui.quota_tip_minutes` | `60` | With the subscription: when the limit is 80% used or more, admins (and a singleplayer world's owner) see a gray line under an answer with **[Subscribe]**, at most once in this many minutes each (Allay 6.40). `0` never shows it. See [Paying for the model](Paying-for-the-model#when-the-limit-runs-low) |
 | `ui.sounds.enabled` | `true` | Sounds at all |
 | `ui.sounds.success_*`, `error_*`, `thinking_*` | the allay's own sounds | `_sound`, `_volume`, and `_pitch` for the answer, an error, and thinking. Any of the game's sounds, by its Bukkit name (`ENTITY_ALLAY_ITEM_GIVEN`) or its id (`entity.allay.item_given`). A volume of 1.0 is the mob's own |
 | `ui.sounds.pitch_variation` | `0.1` | Each sound's pitch moves by up to this, so answers don't all sound the same |

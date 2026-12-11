@@ -114,7 +114,9 @@ The backend runs the AI model, and the plugin runs the game tools. Choose one of
 
 ### The hosted backend (`allay.chat`)
 
-Nothing to set up: `server.url` already points at `https://allay.chat`. You pay for the model with a subscription or bring your own key, as [Paying for the model](Paying-for-the-model) explains.
+Nothing to set up: `server.url` already points at `https://allay.chat`. A new server starts with a short free trial, then pays for the model with a subscription or brings its own key, as [Paying for the model](Paying-for-the-model) explains.
+
+On a BungeeCord or Velocity network, install Allay on each game server (not on the proxy) and copy one `license.key` to all of them, so one subscription serves the whole network. [Paying for the model](Paying-for-the-model#a-network-of-servers) has the details.
 
 ### Your own backend (Allay Server)
 
