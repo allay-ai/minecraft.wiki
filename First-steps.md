@@ -12,6 +12,6 @@ You installed Allay and picked how to pay. Now check that it answers.
 4. **Open the window.** `/allay` opens the settings window: chat mode and its tip, your time zone and language, memory, starting over, full privacy, and “My data”.
 5. **Tell your players.** They need nothing but `/ask`. Asking “what can you do?” makes Allay explain its own commands and settings, as this player has them.
 
-If an answer doesn't come, an operator gets a hint under the error with what to fix. See the [FAQ](FAQ) for the common cases.
+If an answer doesn’t come, an operator gets a hint under the error with what to fix. See the [FAQ](FAQ) for the common cases.
 
 **Next:** [Asking Allay](Asking-Allay)

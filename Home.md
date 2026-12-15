@@ -1,4 +1,4 @@
-Allay is an AI helper for Spigot and Paper servers. Players ask it with `/ask` or in chat mode, and it answers from their real game: their inventory, what they look at, the chests around them, and this server's recipes and plugins. The plugin runs the game tools, and an Allay backend (the hosted `allay.chat` or your own [Allay Server](https://github.com/allay-ai/server)) runs the model.
+Allay is an AI helper for Spigot and Paper servers. Players ask it with `/ask` or in chat mode, and it answers from the game itself: their inventory, what they look at, the chests around them, and this server’s recipes and plugins. The plugin runs the game tools, and an Allay backend (the hosted `allay.chat` or your own [Allay Server](https://github.com/allay-ai/server)) runs the model.
 
 ## For players and server owners
 

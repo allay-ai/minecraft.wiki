@@ -1,6 +1,6 @@
 # Building from source
 
-You need JDK 25, and Gradle downloads it when it's missing.
+You need JDK 25, and Gradle downloads it when it’s missing.
 
 1. Clone the repository:
    ```shell
@@ -17,7 +17,7 @@ Nothing in the repository holds the version. Local builds are `dev`, CI builds o
 
 ## Check it on a real server
 
-The build runs every module's tests, and both mods' game tests on a real server with real players. To see the plugin start on Paper, run the smoke script. It downloads Paper and the Modrinth plugins into `~/.cache/paper-smoke` and fails on any error about the plugin:
+The build runs every module’s tests, and both mods’ game tests on a real server with real players. To see the plugin start on Paper, run the smoke script. It downloads Paper and the Modrinth plugins into `~/.cache/paper-smoke` and fails on any error about the plugin:
 
 ```shell
 python3 -I .claude/scripts/paper_smoke.py --game 26.3 --plugin spigot/build/libs/allay-spigot-dev.jar \
@@ -34,7 +34,7 @@ python3 -I .claude/scripts/fabric_smoke.py --game 26.3 --mod fabric/build/libs/a
   --expect "Allay dev is on" --command "allay status"
 ```
 
-The NeoForge mod's script installs NeoForge from maven.neoforged.net once into `~/.cache/neoforge-smoke` and takes the mods from Modrinth:
+The NeoForge mod’s script installs NeoForge from maven.neoforged.net once into `~/.cache/neoforge-smoke` and takes the mods from Modrinth:
 
 ```shell
 python3 -I .claude/scripts/neoforge_smoke.py --game 26.3 --mod neoforge/build/libs/allay-neoforge-dev.jar \

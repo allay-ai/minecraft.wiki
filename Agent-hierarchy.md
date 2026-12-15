@@ -1,6 +1,6 @@
 # Agent hierarchy
 
-Allay works through agents: the chat you talk to, and the agents it starts for work that takes longer than one answer. This page names them, so the wiki, the code, and the owner mean the same thing. The code needn't mirror the tree class by class.
+Allay works through agents: the chat you talk to, and the agents it starts for work that takes longer than one answer. This page names them, so the wiki, the code, and the owner mean the same thing. The code needn’t mirror the tree class by class.
 
 ```
 Agent
@@ -24,11 +24,11 @@ An automation agent does one kind of work in the world: its kind is its task (`c
 
 - it works near where it started, from your inventory and the chests you may open, and from your ender chest only once you allow it;
 - it may start one helper of another kind, which is an automation agent too: a brewing agent short of glass bottles hands the glass to a furnaces agent;
-- it waits for your items without holding a slot, and comes back after you leave or the server restarts, with its work state kept by Allay's server;
+- it waits for your items without holding a slot, and comes back after you leave or the server restarts, with its work state kept by Allay’s server;
 - each player runs up to `automation.max_tasks` of them at once, each working for at most `automation.max_minutes`.
 
-Anvil and grindstone work belong to the crafting task. The building task is the builder of [Builds](Builds): at most one per player, outside `automation.max_tasks`, `max_minutes`, and `max_wakes`. Its player's tier in `building.tiers` bounds it instead.
+Anvil and grindstone work belong to the crafting task. The building task is the builder of [Builds](Builds): at most one per player, outside `automation.max_tasks`, `max_minutes`, and `max_wakes`. Its player’s tier in `building.tiers` bounds it instead.
 
 ## User custom agents
 
-Planned: an agent for a job of your own that changes nothing in the world, such as counting what a build needs or planning a farm. It won't be an automation agent: no tools that move items, no furnaces, no slots of `automation.max_tasks`.
+Planned: an agent for a job of your own that changes nothing in the world, such as counting what a build needs or planning a farm. It won’t be an automation agent: no tools that move items, no furnaces, no slots of `automation.max_tasks`.
