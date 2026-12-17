@@ -72,11 +72,11 @@ Behind BungeeCord or Velocity, one subscription can serve the whole network: cop
 
 With the Fabric or NeoForge mod in your own game, a singleplayer world or a LAN world you host, `/allay link` works without cheats and makes a Solo license. It answers you alone, with a smaller limit for a smaller price:
 
-| Plan | Stars | Period | Limit |
-|---|---|---|---|
-| Solo week | 50 ⭐ | 7 days | $0.25 |
-| Solo month | 150 ⭐ | 30 days, renews by itself | $1 |
-| Solo year | 1500 ⭐ | 365 days | $12 for the year, up to $2 in each 30 days |
+| Plan | Stars | Period |
+|---|---|---|
+| Solo week | 50 ⭐ | 7 days |
+| Solo month | 150 ⭐ | 30 days, renews by itself |
+| Solo year | 1500 ⭐ | 365 days, the whole year’s limit from day one, at most two months’ worth in each 30 days |
 
 The license lives in `config/allay/license.key` of your game, so every world uses it. Whoever pays can hand it to another player in the bot’s `/status` once every 30 days. Another player in your LAN world gets a note that the license is taken.
 
