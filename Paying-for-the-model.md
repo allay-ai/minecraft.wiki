@@ -25,7 +25,7 @@ On `allay.chat` your own key costs nothing extra, up to 20 questions a minute an
 
 ## A subscription (`hosted`, the default)
 
-The backend answers on its own key and models, and you pay in Telegram Stars.
+The backend answers on its own key and models, and you pay by card on `allay.chat` or in Telegram Stars.
 
 ### The trial
 
@@ -35,14 +35,16 @@ When the trial is spent or over, players read that it ended, and admins get **[S
 
 ### Paying
 
-1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a **[Pay in Telegram]** button, and the console gets the plain link. The link works once and for 24 hours.
-2. Pick a plan in the bot and pay with Stars:
+1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a button with the link, and the console gets the plain link. With Allay Server 6.37 the link opens your server’s pay page on `allay.chat`: it works for 24 hours however often you open it, and the next `/allay link` replaces it. Before 6.37 it opened the Telegram bot and worked once.
+2. The page shows the server, its trial or plan, the limit used, and every server on the license. Pay a month or a year by card through Polar, without Telegram, or press **Pay with Stars** and pay in the bot:
 
-   | Plan | Stars | Period |
+   | Plan | Price | Period |
    |---|---|---|
    | Week | 150 ⭐ | 7 days |
-   | Month | 500 ⭐ | 30 days, renews by itself |
-   | Year | 5000 ⭐ | 365 days for the price of 10 months: the whole year’s limit from day one, up to two months’ worth in each 30 days |
+   | Month | 500 ⭐ or €7 by card | 30 days, renews by itself |
+   | Year | 5000 ⭐ or €70 by card | 365 days for the price of 10 months: the whole year’s limit from day one, up to two months’ worth in each 30 days. By card it renews every year |
+
+   A card subscription stops in Polar’s portal, which the page links to. Lost `license.key`? On the new link’s page, **I already have a subscription** moves a card subscription to the new license by the email and the order number from Polar’s receipt.
 
 3. Run `/allay status`. It shows the plan, the date it’s paid until, and a bar of how much of this period’s limit is used.
 

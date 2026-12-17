@@ -36,7 +36,7 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 |---|---|---|
 | `/allay reload` | `allay.reload` | Reloads the settings and the languages |
 | `/allay status` | `allay.admin` | Who pays for the model, in a window for a player (Allay 6.9): your key, masked, or the subscription with its plan, paid-until date, and limit |
-| `/allay link` | `allay.admin` | A one-time link to pay for the subscription in Telegram, valid for 24 hours |
+| `/allay link` | `allay.admin` | A link to the server’s pay page on `allay.chat`, by card or in Telegram Stars, valid for 24 hours (Allay Server 6.37; before it a one-time link to the Telegram bot) |
 | `/allay locale [player]` | `allay.admin` | Which language a player reads Allay in, and why: their IP’s country, their game’s language, or the default |
 | `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: a link to everything Allay keeps about them, good for 24 hours and shown only to you, to hand to them (Allay 6.7 with Allay Server 6.9, before it a file in `exports/`) |
 | `/allay privacy erase <player\|uuid>` | `allay.admin` | For a player who asks to be forgotten: erases it all, as their own `/allay privacy erase` does. Only players this server has seen, or a UUID |
