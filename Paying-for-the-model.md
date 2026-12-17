@@ -31,11 +31,11 @@ The backend answers on its own key and models, and you pay by card on `allay.cha
 
 On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days. Nothing to set up: install Allay and ask. `/allay status` shows the trial’s bar like a plan’s. A server that already tried Allay, from the same address or under the same name and MOTD, shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial.
 
-When the trial is spent or over, players read that it ended, and admins get **[Subscribe]** under it. When very many servers try Allay at once, a new trial may wait: players then read when to look in again, in hours, and admins get the same button. Since 6.40 Allay sends the server’s player count with its name and MOTD, which helps `allay.chat` recognise it.
+When the trial is spent or over, players read that it ended, and admins get **[Subscribe]** under it. When very many servers try Allay at once, a new trial may wait: players then read when to look in again, in hours, and admins get the same button. Since 7.0 Allay sends the server’s player count with its name and MOTD, which helps `allay.chat` recognise it.
 
 ### Paying
 
-1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a button with the link, and the console gets the plain link. With Allay Server 6.37 the link opens your server’s pay page on `allay.chat`: it works for 24 hours however often you open it, and the next `/allay link` replaces it. Before 6.37 it opened the Telegram bot and worked once.
+1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a button with the link, and the console gets the plain link. With Allay Server 7.0 the link opens your server’s pay page on `allay.chat`: it works for 24 hours however often you open it, and the next `/allay link` replaces it. Before 6.37 it opened the Telegram bot and worked once.
 2. The page shows the server, its trial or plan, the limit used, and every server on the license. Pay a month or a year by card through Polar, without Telegram, or press **Pay with Stars** and pay in the bot:
 
    | Plan | Price | Period |
@@ -56,11 +56,11 @@ Each plan has a usage limit per period. Allay checks the subscription every 5 mi
 
 When the subscription lapses, players get a short, friendly note instead of an answer, and operators also get a link to pay. To pay again, run `/allay link`: it keeps the same license.
 
-For 30 minutes after `/allay link` Allay checks every 20 seconds instead of every 5 minutes (since 6.40), so you hear of the payment within moments. Questions work again as soon as the payment lands, whatever the check says.
+For 30 minutes after `/allay link` Allay checks every 20 seconds instead of every 5 minutes (since 7.0), so you hear of the payment within moments. Questions work again as soon as the payment lands, whatever the check says.
 
 ### When the limit runs low
 
-Since 6.40 `allay.chat` tells the plugin after every answer how much of the limit is used. From 80% on, admins (and the owner of a singleplayer world) see a gray line under their answer, “Allay’s limit on this server is running out”, or “Allay’s trial … is running out” during the trial, with a green **[Subscribe]** that runs `/allay link`. Each admin sees it at most once an hour; `ui.quota_tip_minutes` in `config.yml` changes that, and `0` turns it off. Players never see it.
+Since 7.0 `allay.chat` tells the plugin after every answer how much of the limit is used. From 80% on, admins (and the owner of a singleplayer world) see a gray line under their answer, “Allay’s limit on this server is running out”, or “Allay’s trial … is running out” during the trial, with a green **[Subscribe]** that runs `/allay link`. Each admin sees it at most once an hour; `ui.quota_tip_minutes` in `config.yml` changes that, and `0` turns it off. Players never see it.
 
 ### A network of servers
 
