@@ -36,13 +36,10 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 |---|---|---|
 | `/allay panel` | `allay.admin` or `allay.panel.view` | Since 7.0, everything an operator needs in a chest. On `allay.chat`: the plan or the trial, the limit in percent, **Change the plan**, **Top up the limit**, **Restore a purchase**, and **Open the server control panel**. With your own key: the key, masked, the model, and what the key spent. On your own backend: whether it answers and its version, the models and the plugin’s limits, **Reload**, and **Open the Allay panel**. Payment links come in a window only you see. The console gets the same lines and a link. See [Paying for the model](Paying-for-the-model#the-panel) |
 | `/allay reload` | `allay.reload` | Reloads the settings and the languages |
-| `/allay status` | `allay.admin` | Who pays for the model, in a window for a player (Allay 6.9): your key, masked, or the subscription with its plan, paid-until date, and limit |
-| `/allay link` | `allay.admin` | A link to the server’s pay page on `allay.chat`, by card or in Telegram Stars, valid for 24 hours (Allay Server 7.0; before it a one-time link to the Telegram bot) |
 | `/allay locale [player]` | `allay.admin` | Which language a player reads Allay in, and why: their IP’s country, their game’s language, or the default |
 | `/allay privacy export <player\|uuid>` | `allay.admin` | For a player who asks: a link to everything Allay keeps about them, good for 24 hours and shown only to you, to hand to them (Allay 6.7 with Allay Server 6.9, before it a file in `exports/`) |
 | `/allay privacy erase <player\|uuid>` | `allay.admin` | For a player who asks to be forgotten: erases it all, as their own `/allay privacy erase` does. Only players this server has seen, or a UUID |
 | `/allay chathistory reset` | `allay.admin` | Erases everything Allay keeps of this server’s chat for the chat history, the last 72 hours of every player, after `confirm`. The chat itself stays. Allay 6.38 with Allay Server 6.34 |
-| `/allay init` | `allay.admin` | On a self-hosted backend (Allay Server 5.7+), a one-time link to its web admin panel, where you create the first account. Once the panel has one (Allay Server 5.10+), a link that sets a new password for a forgotten one. Either link works once, for 30 minutes, and goes only to you |
 
 ## Permissions
 
@@ -60,7 +57,7 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 | `allay.askall.nocooldown` | operators | Asking everyone without the cooldown |
 | `allay.reload` | operators | `/allay reload` |
 | `allay.notify.updates` | operators | What’s new after an update, once, at the next join (Allay 6.39). The owner of a singleplayer or LAN world has it too. See [Installation](Installation#after-an-update) |
-| `allay.admin` | operators | `/allay panel` with its purchases, `/allay status`, `link`, `locale`, and `init`, notes about the subscription, and the hint under an error that a payment or `config.yml` fixes |
+| `allay.admin` | operators | `/allay panel` with its purchases, `/allay locale`, `/allay privacy export` and `erase` for another player, `/allay chathistory reset`, notes about the subscription, and the hint under an error that a payment or `config.yml` fixes |
 | `allay.panel.view` | operators | `/allay panel` without purchases: the chest, and the server control panel read-only (Allay 7.0) |
 | `allay.quota.<tier>` | nobody | A tier of `quota.tiers`, see [Paying for the model](Paying-for-the-model#limits-per-player) |
 | `allay.model.<tier>` | nobody | A model of `models`, see [Paying for the model](Paying-for-the-model#limits-per-player) |

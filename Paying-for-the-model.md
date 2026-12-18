@@ -59,8 +59,6 @@ A plan sold both ways asks how to pay, the way you paid last first. For an opera
 
    A card subscription stops in Polar’s portal, which the server control panel links to. Lost `license.key`? On the new server, **Restore a purchase** opens restoring in the server control panel: a card subscription moves by the email and the order number from Polar’s receipt, Stars through Allay’s bot.
 
-   `/allay link` still gives the server’s pay page for 24 hours, as before 7.0.
-
 3. Within moments `/allay panel` shows the plan, the date it’s paid until, and how much of this period’s limit is used.
 
 ### Changing the plan and topping up
@@ -85,13 +83,13 @@ Since 7.0 `allay.chat` tells the plugin after every answer how much of the limit
 
 ### A network of servers
 
-Behind BungeeCord or Velocity, one subscription can serve the whole network: copy the same `license.key` into Allay’s folder on every server (`plugins/Allay/`, or `config/allay/` for the mods). They share the plan’s limit, and `allay.chat` takes up to its per-license number of servers. Give each a `server.name` so the admin panel tells them apart. A server that should pay on its own gets a license of its own: delete its `license.key` and run `/allay link` there.
+Behind BungeeCord or Velocity, one subscription can serve the whole network: copy the same `license.key` into Allay’s folder on every server (`plugins/Allay/`, or `config/allay/` for the mods). They share the plan’s limit, and `allay.chat` takes up to its per-license number of servers. Give each a `server.name` so the admin panel tells them apart. A server that should pay on its own gets a license of its own: delete its `license.key` and run `/allay panel` there.
 
 ⚠️ **Keep `license.key` to yourself.** Whoever has it uses your subscription. Back it up with the server, but don’t share it or commit it to a public repository. It never goes into the log, and `config.yml` doesn’t hold it, so you can share your config when asking for help.
 
 ### Solo, for your own world
 
-With the Fabric or NeoForge mod in your own game, a singleplayer world or a LAN world you host, `/allay link` works without cheats and makes a Solo license. It answers you alone, with a smaller limit for a smaller price:
+With the Fabric or NeoForge mod in your own game, a singleplayer world or a LAN world you host, `/allay panel` works without cheats and makes a Solo license. It answers you alone, with a smaller limit for a smaller price:
 
 | Plan | Stars | Period |
 |---|---|---|

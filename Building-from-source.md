@@ -31,7 +31,7 @@ The Fabric mod has its own, with the server from meta.fabricmc.net and the mods 
 ```shell
 python3 -I .claude/scripts/fabric_smoke.py --game 26.3 --mod fabric/build/libs/allay-fabric-dev.jar \
   --modrinth fabric-api --modrinth placeholder-api --modrinth luckperms \
-  --expect "Allay dev is on" --command "allay status"
+  --expect "Allay dev is on" --command "allay locale"
 ```
 
 The NeoForge mod’s script installs NeoForge from maven.neoforged.net once into `~/.cache/neoforge-smoke` and takes the mods from Modrinth:
@@ -39,7 +39,7 @@ The NeoForge mod’s script installs NeoForge from maven.neoforged.net once into
 ```shell
 python3 -I .claude/scripts/neoforge_smoke.py --game 26.3 --mod neoforge/build/libs/allay-neoforge-dev.jar \
   --modrinth luckperms --modrinth placeholder-api-neoforge \
-  --expect "Allay dev is on" --command "allay status"
+  --expect "Allay dev is on" --command "allay locale"
 ```
 
 `./gradlew :fabric:runClientGameTest` and `./gradlew :neoforge:runClientGameTest` open a game window, create a singleplayer world, and check Allay there. `./gradlew :fabric:runClient` and `./gradlew :neoforge:runClient` open the game to try it by hand.

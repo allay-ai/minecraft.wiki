@@ -130,9 +130,9 @@ Run [Allay Server](https://github.com/allay-ai/server) next to Minecraft, and th
      token: "the backend's PLUGIN_TOKEN"
    ```
 3. Run `/allay reload`.
-4. Run `/allay init` as an operator. It gives you a one-time link, valid for 30 minutes, to the backend’s admin panel, where you create the first account and set the model key.
+4. Run `/allay panel` as an operator and press **Open the Allay panel**. The first time it gives a one-time link, valid for 30 minutes, to the backend’s admin panel, where you create the first account and set the model key.
 
-`/allay panel` then shows your own backend, its version, and the plugin’s limits, and nobody needs to pay or link anything.
+From then on `/allay panel` shows your own backend, its version, and the plugin’s limits, and nobody needs to pay or link anything.
 
 ## After an update
 
