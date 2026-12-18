@@ -4,9 +4,9 @@
 
 Ask as an operator: the hint under the error says what to fix. Then:
 
-1. Run `/allay status`. It shows whether a key, a subscription, or a self-hosted backend serves the server.
+1. Run `/allay panel`. It shows whether a key, a subscription, or a self-hosted backend serves the server.
 2. With your own key, check that the model can call tools. Allay looks into the game through tools, so a model without them won’t work.
-3. With a subscription, check that it’s paid and under its limit. `/allay link` pays again with the same license.
+3. With a subscription, check that it’s paid and under its limit. `/allay panel` pays again with the same license.
 4. With your own backend, check `server.url`, that the backend runs with `SELFHOSTED=1`, and that `server.token` matches its `PLUGIN_TOKEN`. Allay Server 6.0 refuses a plugin without it.
 
 When the backend restarts or is busy, a question goes again up to 3 times, 15 seconds apart, and the asker sees “Allay is restarting or busy; trying again…”.
@@ -25,7 +25,7 @@ Only what the asker’s locator bar shows: a name, a distance, and a direction. 
 
 ## Is my key or license safe?
 
-Neither ever goes to the log or into chat, and `/allay status` shows a key masked. `license.key` stays out of `config.yml`, so you can share your config when asking for help. Don’t share `license.key` itself: whoever has it uses your subscription. `server.token` is a secret too: blank it before you share the config. The key and the token go only to the backend’s own address, never along a redirect to another one.
+Neither ever goes to the log or into chat, and `/allay panel` shows a key masked. `license.key` stays out of `config.yml`, so you can share your config when asking for help. Don’t share `license.key` itself: whoever has it uses your subscription. `server.token` is a secret too: blank it before you share the config. The key and the token go only to the backend’s own address, never along a redirect to another one.
 
 ## What does Allay keep about players?
 

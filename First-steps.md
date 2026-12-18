@@ -2,7 +2,7 @@
 
 You installed Allay and picked how to pay. Now check that it answers.
 
-1. **Check the backend.** Run `/allay status` as an operator. It shows your key (masked), the subscription with its limit, or that the backend is self-hosted.
+1. **Check the backend.** Run `/allay panel` as an operator. It shows your key (masked), the subscription with its limit, or that the backend is self-hosted.
 2. **Ask something.** Type:
    ```
    /ask how do I craft a beacon?

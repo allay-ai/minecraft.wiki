@@ -96,7 +96,7 @@ Allay keeps its files in `config/allay/`: `config.yml`, `lang/`, `license.key`, 
 Put the jars into the `mods/` folder of your game with Fabric Loader or NeoForge for 26.3, and open a world. Allay runs on your game’s own server, also when you open the world to LAN, and answers there as it does on a dedicated server.
 
 - `config/allay/` in your game folder holds the settings and the license for every world, so you link once. A world keeps only its own server id in its save.
-- You own the world, so `/allay link`, `/allay status`, and `/allay reload` work for you with cheats off. Operator tools, like giving items, need cheats on.
+- You own the world, so `/allay panel` and `/allay reload` work for you with cheats off. Operator tools, like giving items, need cheats on.
 - A license made in your own game is a Solo license: it answers you alone and buys the cheaper Solo plans, as [Paying for the model](Paying-for-the-model#solo-for-your-own-world) says.
 
 ### With the mod on other servers
@@ -132,7 +132,7 @@ Run [Allay Server](https://github.com/allay-ai/server) next to Minecraft, and th
 3. Run `/allay reload`.
 4. Run `/allay init` as an operator. It gives you a one-time link, valid for 30 minutes, to the backend’s admin panel, where you create the first account and set the model key.
 
-`/allay status` then says the backend is self-hosted, and nobody needs to pay or link anything.
+`/allay panel` then shows your own backend, its version, and the plugin’s limits, and nobody needs to pay or link anything.
 
 ## After an update
 

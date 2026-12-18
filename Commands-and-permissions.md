@@ -34,6 +34,7 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 
 | Command | Permission | What it does |
 |---|---|---|
+| `/allay panel` | `allay.admin` or `allay.panel.view` | Since 7.0, everything an operator needs in a chest. On `allay.chat`: the plan or the trial, the limit in percent, **Change the plan**, **Top up the limit**, **Restore a purchase**, and **Open the server control panel**. With your own key: the key, masked, the model, and what the key spent. On your own backend: whether it answers and its version, the models and the plugin’s limits, **Reload**, and **Open the Allay panel**. Payment links come in a window only you see. The console gets the same lines and a link. See [Paying for the model](Paying-for-the-model#the-panel) |
 | `/allay reload` | `allay.reload` | Reloads the settings and the languages |
 | `/allay status` | `allay.admin` | Who pays for the model, in a window for a player (Allay 6.9): your key, masked, or the subscription with its plan, paid-until date, and limit |
 | `/allay link` | `allay.admin` | A link to the server’s pay page on `allay.chat`, by card or in Telegram Stars, valid for 24 hours (Allay Server 7.0; before it a one-time link to the Telegram bot) |
@@ -59,7 +60,8 @@ Buttons in answers run `/allay do <id>`. An id works only for the player who got
 | `allay.askall.nocooldown` | operators | Asking everyone without the cooldown |
 | `allay.reload` | operators | `/allay reload` |
 | `allay.notify.updates` | operators | What’s new after an update, once, at the next join (Allay 6.39). The owner of a singleplayer or LAN world has it too. See [Installation](Installation#after-an-update) |
-| `allay.admin` | operators | `/allay status`, `link`, `locale`, and `init`, notes about the subscription, and the hint under an error that a payment or `config.yml` fixes |
+| `allay.admin` | operators | `/allay panel` with its purchases, `/allay status`, `link`, `locale`, and `init`, notes about the subscription, and the hint under an error that a payment or `config.yml` fixes |
+| `allay.panel.view` | operators | `/allay panel` without purchases: the chest, and the server control panel read-only (Allay 7.0) |
 | `allay.quota.<tier>` | nobody | A tier of `quota.tiers`, see [Paying for the model](Paying-for-the-model#limits-per-player) |
 | `allay.model.<tier>` | nobody | A model of `models`, see [Paying for the model](Paying-for-the-model#limits-per-player) |
 

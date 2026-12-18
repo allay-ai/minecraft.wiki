@@ -17,11 +17,11 @@ Bring a key from [OpenRouter](https://openrouter.ai) or any other OpenAI-compati
        search_model: ""      # empty: no web search; on OpenRouter, say, "perplexity/sonar"
    ```
 2. Run `/allay reload`.
-3. Run `/allay status`. It shows the API, the models, and the key with all but its ends hidden.
+3. Run `/allay panel`. Its chest shows the API, the models, the key with all but its ends hidden, and what the key spent this month and in all, in US dollars, as the server counted it.
 
 Allay looks into the game through tools, so a model that can’t call them won’t work. When a question fails, the note under it tells an operator what to change.
 
-On `allay.chat` your own key costs nothing extra, up to 20 questions a minute and 2000 a day per server. Since 6.0 `allay.chat` still wants to know which server asks: on the first question Allay gets a free license as the server’s identity and keeps it in `license.key`. It pays for nothing, and `/allay status` shows it. A key from before 5.0 in `http.custom_headers` (`X-OpenRouter-Token`) keeps working as your own OpenRouter key.
+On `allay.chat` your own key costs nothing extra, up to 20 questions a minute and 2000 a day per server. Since 6.0 `allay.chat` still wants to know which server asks: on the first question Allay gets a free license as the server’s identity and keeps it in `license.key`. It pays for nothing, and **Open the server control panel** in `/allay panel` uses it. A key from before 5.0 in `http.custom_headers` (`X-OpenRouter-Token`) keeps working as your own OpenRouter key.
 
 ## A subscription (`hosted`, the default)
 
@@ -29,14 +29,27 @@ The backend answers on its own key and models, and you pay by card on `allay.cha
 
 ### The trial
 
-On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days. Nothing to set up: install Allay and ask. `/allay status` shows the trial’s bar like a plan’s. A server that already tried Allay, from the same address or under the same name and MOTD, shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial.
+On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days. Nothing to set up: install Allay and ask. `/allay panel` shows the trial’s bar like a plan’s, and when it ends. A server that already tried Allay, from the same address or under the same name and MOTD, shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial.
 
 When the trial is spent or over, players read that it ended, and admins get **[Subscribe]** under it. When very many servers try Allay at once, a new trial may wait: players then read when to look in again, in hours, and admins get the same button. Since 7.0 Allay sends the server’s player count with its name and MOTD, which helps `allay.chat` recognise it.
 
+### The panel
+
+Since 7.0 everything about paying lives in one chest: run `/allay panel`. A server without a license gets one first, saved in `plugins/Allay/license.key`. The chest shows the plan or the trial, the date it’s paid until, and the limit as a bar in percent, with “+N %” for a bonus from your last plan and for top-ups. Under them sit **Choose a plan** (or **Change the plan**), **Top up the limit**, **Restore a purchase**, and **Open the server control panel**, the server’s own page on `allay.chat`.
+
+No tile sells anything itself. Each brings a window with **Open** and **Copy**, shown only to you and never written to the log:
+
+- **By card**: the link opens the server control panel with your pick, and Polar takes the payment. You need no Telegram.
+- **Telegram Stars**: the link opens Telegram’s payment form at once, without a talk with the bot. Whoever pays becomes the server’s payer in Allay’s bot.
+
+A plan sold both ways asks how to pay, the way you paid last first. For an operator in Russia or Belarus by IP only Stars show, since Polar takes no buyers there. Only the country’s two letters reach `allay.chat`. A link into the server control panel works once and for 10 minutes. After you sign in, a bookmark opens it for 7 days.
+
+`allay.panel.view` sees the chest without the tiles that buy, and opens the server control panel read-only. The console gets the same lines and the panel’s link.
+
 ### Paying
 
-1. Run `/allay link`. The plugin gets a license, saves it in `plugins/Allay/license.key`, and shows a button with the link, and the console gets the plain link. With Allay Server 7.0 the link opens your server’s pay page on `allay.chat`: it works for 24 hours however often you open it, and the next `/allay link` replaces it. Before 6.37 it opened the Telegram bot and worked once.
-2. The page shows the server, its trial or plan, the limit used, and every server on the license. Pay a month or a year by card through Polar, without Telegram, or press **Pay with Stars** and pay in the bot:
+1. Run `/allay panel` and press **Choose a plan**.
+2. Pick a plan, then the card or Stars:
 
    | Plan | Price | Period |
    |---|---|---|
@@ -44,9 +57,17 @@ When the trial is spent or over, players read that it ended, and admins get **[S
    | Month | 500 ⭐ or €7 by card | 30 days, renews by itself |
    | Year | 5000 ⭐ or €70 by card | 365 days for the price of 10 months: the whole year’s limit from day one, up to two months’ worth in each 30 days. By card it renews every year |
 
-   A card subscription stops in Polar’s portal, which the page links to. Lost `license.key`? On the new link’s page, **I already have a subscription** moves a card subscription to the new license by the email and the order number from Polar’s receipt.
+   A card subscription stops in Polar’s portal, which the server control panel links to. Lost `license.key`? On the new server, **Restore a purchase** opens restoring in the server control panel: a card subscription moves by the email and the order number from Polar’s receipt, Stars through Allay’s bot.
 
-3. Run `/allay status`. It shows the plan, the date it’s paid until, and a bar of how much of this period’s limit is used.
+   `/allay link` still gives the server’s pay page for 24 hours, as before 7.0.
+
+3. Within moments `/allay panel` shows the plan, the date it’s paid until, and how much of this period’s limit is used.
+
+### Changing the plan and topping up
+
+While a plan runs, **Change the plan** lists the others with what the switch gives: “+N % to its limit from what’s left of yours” and the new limit against today’s. The new plan starts today, and what’s left of the old one becomes a bonus on top of it ([Allay Server’s rules](https://github.com/allay-ai/server/wiki/Who-pays-for-the-model#switching-plans)).
+
+**Top up the limit** sells a one-off top-up for the running plan’s tier, each shown as “+N % to the limit”. It’s spent after the plan’s own limit, only while the plan runs, for up to 365 days, and doesn’t extend the plan.
 
 Each plan has a usage limit per period. Allay checks the subscription every 5 minutes and tells operators online:
 
@@ -54,13 +75,13 @@ Each plan has a usage limit per period. Allay checks the subscription every 5 mi
 - when the limit passes 80% and 100%;
 - three days before a subscription that doesn’t renew runs out, with a **[Renew]** button.
 
-When the subscription lapses, players get a short, friendly note instead of an answer, and operators also get a link to pay. To pay again, run `/allay link`: it keeps the same license.
+When the subscription lapses, players get a short, friendly note instead of an answer, and operators also get a button that opens `/allay panel`. Paying again keeps the same license.
 
-For 30 minutes after `/allay link` Allay checks every 20 seconds instead of every 5 minutes (since 7.0), so you hear of the payment within moments. Questions work again as soon as the payment lands, whatever the check says.
+For 30 minutes after a payment link Allay checks every 20 seconds instead of every 5 minutes (since 7.0), so you hear of the payment within moments. Questions work again as soon as the payment lands, whatever the check says.
 
 ### When the limit runs low
 
-Since 7.0 `allay.chat` tells the plugin after every answer how much of the limit is used. From 80% on, admins (and the owner of a singleplayer world) see a gray line under their answer, “Allay’s limit on this server is running out”, or “Allay’s trial … is running out” during the trial, with a green **[Subscribe]** that runs `/allay link`. Each admin sees it at most once an hour; `ui.quota_tip_minutes` in `config.yml` changes that, and `0` turns it off. Players never see it.
+Since 7.0 `allay.chat` tells the plugin after every answer how much of the limit is used. From 80% on, admins (and the owner of a singleplayer world) see a gray line under their answer, “Allay’s limit on this server is running out”, or “Allay’s trial … is running out” during the trial, with a green **[Subscribe]** that opens `/allay panel`. Each admin sees it at most once an hour; `ui.quota_tip_minutes` in `config.yml` changes that, and `0` turns it off. Players never see it.
 
 ### A network of servers
 
@@ -82,7 +103,7 @@ The license lives in `config/allay/license.key` of your game, so every world use
 
 ## Your own backend
 
-An [Allay Server](https://github.com/allay-ai/server) started with `SELFHOSTED=1` has no billing: it answers every plugin that sends its `PLUGIN_TOKEN` on its own key. Point `server.url` at it and put the token in `server.token`, as [Installation](Installation#your-own-backend-allay-server) shows, and there’s nothing to pay or link. `/allay status` says so.
+An [Allay Server](https://github.com/allay-ai/server) started with `SELFHOSTED=1` has no billing: it answers every plugin that sends its `PLUGIN_TOKEN` on its own key. Point `server.url` at it and put the token in `server.token`, as [Installation](Installation#your-own-backend-allay-server) shows, and there’s nothing to pay or link. `/allay panel` then shows whether the backend answers and its version, the models and the limits below by tier, what this month cost, **Reload** for whoever has `allay.reload`, and **Open the Allay panel**: its sign-in, the setup link while it has no account, or, under **Forgot the password?**, a recovery link.
 
 ## Limits per player
 
@@ -114,7 +135,7 @@ Nobody books money they don’t use. A player’s limit is what’s open of the 
 - with one regular player around, it’s 75% and 25%;
 - a third player makes it 60%, 20%, and 20%.
 
-There’s no guarantee, only a fair split. A player with several tiers gets the biggest weight, and operators get the biggest there is. Whoever reaches their limit hears when more comes: tomorrow with `daily`, else next month. Spending lives in `plugins/Allay/quota.json`.
+There’s no guarantee, only a fair split. A player with several tiers gets the biggest weight, and operators get the biggest there is. Whoever reaches their limit hears when more comes: tomorrow with `daily`, else next month. Spending lives in `plugins/Allay/quota.json`. Since 7.0 it counts with the quota off too, so `/allay panel` shows what a key or a backend of your own spent this month.
 
 A weight that isn’t a number above 0 makes the config wrong. Allay then answers nobody, tells admins what’s wrong when they join, and asks players to talk to an admin.
 
