@@ -17,6 +17,12 @@ The protocol is the [Plugin protocol](https://github.com/allay-ai/server/wiki/Pl
 - **`modcore`** is what both mods share: the game without a loader, built against NeoForm’s Minecraft (the game’s own names since 26.1). `Mod` builds the core’s `Allay` for each server the game starts, a dedicated one or the one under a singleplayer world, from `ModPlatform` and `ModGame`, and drops it when that server stops. Its tools, windows, and automation mirror `spigot` file by file, with the same names, arguments, and results. The game’s events reach Allay through `Hooks`: the loader’s events where there are some, narrow mixins where there are none, the same on both loaders. What only the asker may see, like marks and drafts, goes to their client alone as packets. The integrations sit here too, each asked only when its mod is loaded. The game tests live here as well (`src/gametest`), and both mods run them.
 - **`fabric`** and **`neoforge`** are the mods, thin adapters around `modcore`. Each sets a `Loader` (`OnFabric`, `OnNeoForge`): the mod list, the config folder, Allay’s version, the loader’s own ingredients, and its permissions API. Its `AllayMod` hands the loader’s events to `Mod` and `Hooks`, and its client part answers on servers without Allay. Fabric adds Plan, which has no NeoForge build.
 
+## Where new code goes
+
+Whatever can run without the game goes into `core`, with its tests there, even when only one platform calls it today: texts, JSON, maths, decisions, and the state of a job. Code that needs the game is written twice, in `spigot` and in `modcore`, in files with the same name, so the model can’t tell where it runs. What the two copies share without the game moves into `core` again.
+
+A difference between the mod loaders goes into `Loader`, never into `modcore`’s code. A chest window that only shows Allay’s own buttons is laid out in `core` and drawn by each platform, like `/allay panel`.
+
 ## Adding a platform
 
 A new mod loader is one more adapter next to `fabric` and `neoforge`, built from the same version. It brings:
