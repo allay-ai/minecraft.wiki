@@ -46,6 +46,8 @@ A plan sold both ways asks how to pay, the way you paid last first. For an opera
 
 `allay.panel.view` sees the chest without the tiles that buy, and opens the server control panel read-only. The console gets the same lines and the panel’s link.
 
+The server control panel is your server’s page in the browser, in English, Russian, or Spanish. It shows the plan and what the last day, week, and month used, usage by day, players with their bans, the license’s servers, the license with every way to buy, and who has the panel open. With `allay.admin` you block and unblock players on this server and clear a player’s conversation with Allay. Nobody there reads what players asked or what Allay answered. More in the backend’s wiki: [The server control panel](https://github.com/allay-ai/server/wiki/Admin-panel-and-settings#the-server-control-panel).
+
 ### Paying
 
 1. Run `/allay panel` and press **Choose a plan**.
