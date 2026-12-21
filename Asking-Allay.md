@@ -38,6 +38,7 @@ Chat mode stays on between visits, and the plugin reminds you when you join. Aft
 - A chat line appears for each tool Allay uses, with its result under it.
 - Allay sounds like an allay: a curious hum while it works, a happy chortle with the answer, a soft sigh when something fails.
 - When the connection to Allay’s server drops, the action bar reads “Reconnecting”, and after the third failed try a line in chat says so, with **[Cancel]** if you’d rather not wait. Allay keeps trying for up to 4 minutes, and the answer goes on where it stopped, without asking twice. Only after that you hear the server is unreachable.
+- When the server already has many questions in work, a new one waits its turn, and the action bar shows its place in line. It starts by itself once a place frees up, and **[Cancel]** takes it out of the line. A question that waits more than 2 minutes ends with a note to try again shortly.
 - `/allay cancel` stops the question. Only one question per player runs at a time.
 
 ## Buttons and windows
