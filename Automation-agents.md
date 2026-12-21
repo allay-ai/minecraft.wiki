@@ -109,6 +109,12 @@ Since 6.19 the crafting agent also works a grindstone near you. “Take the ench
 
 When both an anvil and a grindstone are near and you ask to join two items, the agent asks which: the anvil keeps the enchantments for levels, the grindstone costs nothing and drops some experience but takes them off.
 
+## When you die, leave, or erase your data
+
+While you’re dead or away, a job’s output never goes into your inventory: smelted items wait in the furnaces, finished potions in the stands, so the death screen takes nothing. A round that needs the stand drops its potions at it. The agent tells you to collect them when you’re back.
+
+`/allay privacy erase`, `/allay privacy withdraw`, and an admin’s `/allay privacy erase <player>` stop your agents first, so no wake still out keeps anything about you. An agent wakes only while you still agree to Allay’s notice.
+
 ## Who may use them
 
 Everyone, by default. Each kind needs `allay.automation` and its own permission: `allay.automation.chests`, `.furnaces`, `.brewing`, or `.crafting`. Take them away from regular players with your permission plugin to keep automation for, say, VIPs. `automation.*` in [Configuration](Configuration#automation) switches kinds off and sets the limits.

@@ -26,7 +26,11 @@ Everything a player reads lives in `plugins/Allay/lang/<language>.yml`: status v
 1. Edit the line in each language you use.
 2. Run `/allay reload`.
 
-A key missing from a file comes from the default language, then from English. Since 6.29 a release’s new wording reaches your copy by itself, for every line you never changed: Allay keeps what each bundled file said in `lang/.bundled/` and compares. Lines you edited stay yours. A copy from before 6.29 keeps all its lines once more. From the next release on, the untouched ones follow. An empty string turns a message off. Texts take `{name}` placeholders and `{papi:…}` tags, see [Integrations](Integrations#placeholderapi).
+A key missing from a file comes from the default language, then from English. Since 6.29 a release’s new wording reaches your copy by itself, for every line you never changed: Allay keeps what each bundled file said in `lang/.bundled/` and compares. Lines you edited stay yours. A copy from before 6.29 keeps all its lines once more. From the next release on, the untouched ones follow. From 6.29 to 6.36 new wording reached a copy for one start only, and the next start took the old text for yours. Since 6.37 that no longer happens, but a copy that already fell back keeps its old texts: delete its file in `lang/` and run `/allay reload` (or restart) to get the new ones. An empty string turns a message off. Texts take `{name}` placeholders and `{papi:…}` tags, see [Integrations](Integrations#placeholderapi).
+
+## Names of things
+
+Item, potion, and recipe names in Allay’s answers (`search_items`, `get_recipes`, the anvil plan) come in the language Allay talks to the player in, the one they picked or the one their country gave them, not in their game’s language. A plugin’s or mod’s own language files count, so its items show translated when its jar ships those names. Languages other than English that the server doesn’t ship come from Mojang’s files (`catalog.download`, `catalog.languages` in [Configuration](Configuration#expansions-and-finding-things)).
 
 ## Add a language
 

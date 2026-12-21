@@ -75,6 +75,8 @@ Each plan has a usage limit per period. Allay checks the subscription every 5 mi
 - when the limit passes 80% and 100%;
 - three days before a subscription that doesn’t renew runs out, with a **[Renew]** button.
 
+Allay remembers which of these notes operators already got in `subscription.json` in its folder, so a restart doesn’t repeat them.
+
 When the subscription lapses, players get a short, friendly note instead of an answer, and operators also get a button that opens `/allay panel`. Paying again keeps the same license.
 
 For 30 minutes after a payment link Allay checks every 20 seconds instead of every 5 minutes (since 7.0), so you hear of the payment within moments. Questions work again as soon as the payment lands, whatever the check says.
@@ -87,7 +89,7 @@ Since 7.0 `allay.chat` tells the plugin after every answer how much of the limit
 
 Behind BungeeCord or Velocity, one subscription can serve the whole network: copy the same `license.key` into Allay’s folder on every server (`plugins/Allay/`, or `config/allay/` for the mods). They share the plan’s limit, and `allay.chat` takes up to its per-license number of servers. Give each a `server.name` so the admin panel tells them apart. A server that should pay on its own gets a license of its own: delete its `license.key` and run `/allay panel` there.
 
-⚠️ **Keep `license.key` to yourself.** Whoever has it uses your subscription. Back it up with the server, but don’t share it or commit it to a public repository. It never goes into the log, and `config.yml` doesn’t hold it, so you can share your config when asking for help.
+⚠️ **Keep `license.key` to yourself.** Whoever has it uses your subscription. Allay writes it readable and writable only by the user the server runs as (`rw-------`), so other users on the machine can’t read it. Back it up with the server, but don’t share it or commit it to a public repository. It never goes into the log, and `config.yml` doesn’t hold it, so you can share your config when asking for help.
 
 ### Solo, for your own world
 
