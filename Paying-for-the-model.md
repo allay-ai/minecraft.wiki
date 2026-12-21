@@ -59,7 +59,7 @@ The server control panel is your server’s page in the browser, in English, Rus
    | Month | 500 ⭐ or €7 by card | 30 days, renews by itself |
    | Year | 5000 ⭐ or €70 by card | 365 days for the price of 10 months: the whole year’s limit from day one, up to two months’ worth in each 30 days. By card it renews every year |
 
-   A card subscription stops in Polar’s portal, which the server control panel links to. Lost `license.key`? On the new server, **Restore a purchase** opens restoring in the server control panel: a card subscription moves by the email and the order number from Polar’s receipt, Stars through Allay’s bot.
+   A card subscription stops in Polar’s portal, which the server control panel links to. Lost `license.key`? On the new server, **Restore a purchase** opens restoring in the server control panel: a card subscription moves by the payer’s email and the order’s ID from Polar’s customer portal (the invoice number doesn’t work), Stars through Allay’s bot.
 
 3. Within moments `/allay panel` shows the plan, the date it’s paid until, and how much of this period’s limit is used.
 
