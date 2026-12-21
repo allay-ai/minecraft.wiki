@@ -29,7 +29,7 @@ The backend answers on its own key and models, and you pay by card on `allay.cha
 
 ### The trial
 
-On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days. Nothing to set up: install Allay and ask. `/allay panel` shows the trial’s bar like a plan’s, and when it ends. A server that already tried Allay from the same address shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial. A new server under the same name and MOTD as one that had a trial gets no trial at all, since anyone can copy those from a server list. If that’s a mistake, ask support for a trial of your own.
+On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days, enough for about 20 questions. Nothing to set up: install Allay and ask. `/allay panel` shows the trial’s bar like a plan’s, and when it ends. A server that already tried Allay from the same address shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial. A new server under the same name and MOTD as one that had a trial gets no trial at all, since anyone can copy those from a server list. If that’s a mistake, ask support for a trial of your own.
 
 When the trial is spent or over, players read that it ended, and admins get **[Subscribe]** under it. When very many servers try Allay at once, a new trial may wait: players then read when to look in again, in hours, and admins get the same button. Since 7.0 Allay sends the server’s `max-players` with its name and MOTD, which helps `allay.chat` recognise it.
 
