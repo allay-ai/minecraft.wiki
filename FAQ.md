@@ -9,7 +9,7 @@ Ask as an operator: the hint under the error says what to fix. Then:
 3. With a subscription, check that it’s paid and under its limit. `/allay panel` pays again with the same license.
 4. With your own backend, check `server.url`, that the backend runs with `SELFHOSTED=1`, and that `server.token` matches its `PLUGIN_TOKEN`. Allay Server 6.0 refuses a plugin without it.
 
-When the backend restarts or is busy, a question goes again up to 3 times, 15 seconds apart, and the asker sees “Allay is restarting or busy; trying again…”.
+When the backend restarts or the connection drops, Allay keeps reconnecting for `http.reconnect_seconds` (4 minutes by default). After a few failed tries the asker reads that the Allay server isn’t answering yet, with **[Cancel]**, and the answer comes by itself once it’s back. See [Configuration](Configuration).
 
 ## Players get “Allay is set up wrong on this server”
 
