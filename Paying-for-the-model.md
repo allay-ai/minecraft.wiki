@@ -29,9 +29,9 @@ The backend answers on its own key and models, and you pay by card on `allay.cha
 
 ### The trial
 
-On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days. Nothing to set up: install Allay and ask. `/allay panel` shows the trial’s bar like a plan’s, and when it ends. A server that already tried Allay, from the same address or under the same name and MOTD, shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial.
+On `allay.chat` a new server tries Allay for free before it pays: its first question starts a small trial budget for 7 days. Nothing to set up: install Allay and ask. `/allay panel` shows the trial’s bar like a plan’s, and when it ends. A server that already tried Allay from the same address shares that trial’s remainder and end instead of starting a new one, so reinstalling doesn’t bring a new trial. A new server under the same name and MOTD as one that had a trial gets no trial at all, since anyone can copy those from a server list. If that’s a mistake, ask support for a trial of your own.
 
-When the trial is spent or over, players read that it ended, and admins get **[Subscribe]** under it. When very many servers try Allay at once, a new trial may wait: players then read when to look in again, in hours, and admins get the same button. Since 7.0 Allay sends the server’s player count with its name and MOTD, which helps `allay.chat` recognise it.
+When the trial is spent or over, players read that it ended, and admins get **[Subscribe]** under it. When very many servers try Allay at once, a new trial may wait: players then read when to look in again, in hours, and admins get the same button. Since 7.0 Allay sends the server’s `max-players` with its name and MOTD, which helps `allay.chat` recognise it.
 
 ### The panel
 
@@ -58,6 +58,10 @@ The server control panel is your server’s page in the browser, in English, Rus
    | Week | 150 ⭐ | 7 days |
    | Month | 500 ⭐ or €7 by card | 30 days, renews by itself |
    | Year | 5000 ⭐ or €70 by card | 365 days for the price of 10 months: the whole year’s limit from day one, up to two months’ worth in each 30 days. By card it renews every year |
+   | Advanced month | 1200 ⭐ or €19 by card | 30 days, renews by itself |
+   | Advanced year | 10 000 ⭐ or €190 by card | 365 days, the whole year’s limit from day one, up to two months’ worth in each 30 days. By card it renews every year |
+
+   Basic plans answer on the backend’s everyday model. Advanced plans think deeper on a stronger one, so the same money buys fewer questions ([Basic and Advanced](https://github.com/allay-ai/server/wiki/Who-pays-for-the-model#basic-and-advanced)).
 
    A card subscription stops in Polar’s portal, which the server control panel links to. Lost `license.key`? On the new server, **Restore a purchase** opens restoring in the server control panel: a card subscription moves by the payer’s email and the order’s ID from Polar’s customer portal (the invoice number doesn’t work), Stars through Allay’s bot.
 
@@ -98,10 +102,12 @@ With the Fabric or NeoForge mod in your own game, a singleplayer world or a LAN 
 | Plan | Stars | Period |
 |---|---|---|
 | Solo week | 50 ⭐ | 7 days |
-| Solo month | 150 ⭐ | 30 days, renews by itself |
-| Solo year | 1500 ⭐ | 365 days, the whole year’s limit from day one, at most two months’ worth in each 30 days |
+| Solo month | 150 ⭐ or €3 by card | 30 days, renews by itself |
+| Solo year | 1500 ⭐ or €25 by card | 365 days, the whole year’s limit from day one, at most two months’ worth in each 30 days. By card it renews every year |
+| Solo Advanced month | 400 ⭐ or €7 by card | 30 days, renews by itself |
+| Solo Advanced year | 4000 ⭐ or €65 by card | 365 days, the whole year’s limit from day one, at most two months’ worth in each 30 days. By card it renews every year |
 
-The license lives in `config/allay/license.key` of your game, so every world uses it. Whoever pays can hand it to another player in the bot’s `/status` once every 30 days. Another player in your LAN world gets a note that the license is taken.
+The license lives in `config/allay/license.key` of your game, so every world uses it. Whoever pays can hand it to another player once every 30 days, in the bot’s `/status` or on the License page of the server control panel. Another player in your LAN world gets a note that the license is taken.
 
 ## Your own backend
 
